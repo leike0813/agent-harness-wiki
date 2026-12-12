@@ -121,6 +121,7 @@ sections:
       - ref-agy-configuration-settings-preset-default-20261212
       - ref-agy-configuration-sandbox-blocked-paths-20261212
       - ref-agy-configuration-changelog-acp-permissions-20261212
+      - ref-agy-configuration-cli-ref-nonworkspace-20261212
   - section_id: config-defaults
     surface_ids: [cli]
     source_refs:
@@ -276,6 +277,7 @@ questions:
           - ref-agy-configuration-settings-preset-default-20261212
           - ref-agy-configuration-sandbox-blocked-paths-20261212
           - ref-agy-configuration-changelog-acp-permissions-20261212
+          - ref-agy-configuration-cli-ref-nonworkspace-20261212
   - question_id: config.defaults
     answers:
       - surface_ids: [cli]
