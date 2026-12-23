@@ -2,9 +2,22 @@ schema_version: 2
 audit_id: audit-kiro-2c76049b-1cfc-487f-969a-feb0cdcd1c1d
 harness_id: kiro
 checked_at: 2026-12-12T18:04:56.941Z
+previous_audit_id: audit-kiro-z20261206
 status: changed
 review_status: pending
-pending_audit_refs: []
+pending_audit_refs:
+  - audit-kiro-e07643f7-d229-46b0-ab8f-8acdabebcfed
+  - audit-kiro-20261004t061205z
+  - audit-kiro-a0cd3d52-4e56-4a01-8aa5-13a6f3a8c8dc
+  - audit-kiro-a3dedb86-07df-4e85-b831-3ac6d9d341b1
+  - audit-kiro-7b3ca25c-7e98-45ec-9f5b-9d536fa84449
+  - audit-kiro-0454758c-ca7b-4769-b7c7-d0ce32db8267
+  - audit-kiro-bbdcf364-d967-47bd-ac37-0db53d885cf1
+  - audit-kiro-350adf7a-0376-480e-9dc5-a7262c3ba2e9
+  - audit-kiro-98f0f73b-962d-4f9e-a7d4-4634755c3885
+  - audit-kiro-aefe8a2e-4337-40fb-b885-f05e0c4edf32
+  - audit-kiro-e7a7dd1d-ecdf-4fcc-93c6-964387dd8162
+  - audit-kiro-z20261206
 checks:
   - source_id: source-kiro-docs-admin-permissions
     kind: official_documentation
@@ -326,6 +339,7 @@ impacts:
       - skills-loading
       - skills-collision
       - skills-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-skills-overview
       - ref-kiro-skills-diff
@@ -361,6 +375,7 @@ impacts:
       - mcp-lifecycle
       - mcp-capabilities
       - mcp-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-mcpfile-locations
       - ref-kiro-clicmd-mcp
@@ -400,6 +415,7 @@ impacts:
       - agents-invocation
       - agents-overrides
       - agents-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-subagents-how
       - ref-kiro-clicmd-agent
@@ -434,6 +450,7 @@ impacts:
       - providers-models
       - providers-requests
       - providers-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-models-regions
       - ref-kiro-mcpfile-oauth
@@ -470,6 +487,7 @@ impacts:
       - hooks-order
       - hooks-conditions
       - hooks-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-hooxtypes-availability
       - ref-kiro-hooxtypes-prompt
@@ -497,6 +515,7 @@ impacts:
       - plugins-discovery
       - plugins-api
       - plugins-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-powers-manifest
       - ref-kiro-powers-structure
@@ -527,6 +546,7 @@ impacts:
       - config-trust
       - config-defaults
       - config-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-permissions-scopes
       - ref-kiro-mcpfile-priority
@@ -569,6 +589,7 @@ impacts:
       - transcripts-index-and-specs
       - transcripts-export-cleanup
       - transcripts-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-kiro-lt-settings-history-mode
       - ref-kiro-lt-settings-session-index
@@ -594,10 +615,69 @@ impacts:
       - ref-kiro-lt-slash-spec
     cross_topic_links: []
     reason: 本轮观察到的来源变化涉及本节引用的证据；因独立复核被模型用量上限中断，本节保持当前 edition，待复核关闭后重新判定。
-pending_question_ids: []
+pending_question_ids:
+  - skills.roots
+  - skills.discovery
+  - skills.collision
+  - skills.format
+  - skills.extensions
+  - skills.loading
+  - skills.invocation
+  - skills.conditions
+  - skills.diagnostics
+  - mcp.entry
+  - mcp.definition
+  - mcp.transport
+  - mcp.auth
+  - mcp.lifecycle
+  - mcp.capabilities
+  - mcp.exposure
+  - mcp.diagnostics
+  - agents.entry
+  - agents.roles
+  - agents.invocation
+  - agents.overrides
+  - agents.limits
+  - agents.diagnostics
+  - providers.entry
+  - providers.auth
+  - providers.protocol
+  - providers.models
+  - providers.metadata
+  - providers.forwarding
+  - providers.responses
+  - providers.diagnostics
+  - hooks.events
+  - hooks.input
+  - hooks.output
+  - hooks.order
+  - hooks.conditions
+  - hooks.diagnostics
+  - plugins.package
+  - plugins.install
+  - plugins.discovery
+  - plugins.api
+  - plugins.lifecycle
+  - plugins.diagnostics
+  - config.overrides
+  - config.runtime
+  - config.trust
+  - config.defaults
+  - config.migration
+  - config.diagnostics
+  - transcripts.scope
+  - transcripts.location
+  - transcripts.naming
+  - transcripts.format
+  - transcripts.schema
+  - transcripts.lifecycle
+  - transcripts.database
+  - transcripts.archive
+  - transcripts.cleanup
+  - transcripts.diagnostics
 investigation_notes:
   - 本轮观察 16 份官方文档变化（27 份未变）；无 Git 源、无 npm 源。
-  - 隔离候选 /tmp/ahw-monitor-5ae17720-…/batch1/candidates/kiro
+  - 隔离候选在任务临时目录内完成（临时路径不写入审计记录）
     完成并自检通过（maintenance:candidates check exit 0，54 条新引用摘录字节级命中，13 个
     artifact/snapshot 与观察哈希一致，local_transcripts 判定未受影响并经复核确认为合理）。
   - 独立复核返回 changes_requested：custom_providers-v4 的 Auto 在 EU profile
@@ -609,3 +689,4 @@ investigation_notes:
     429（Token Plan 用量上限，2056）。复核确认的 A1（Auto 路由）在候选内仍为旧表述，故候选未集成，全部主题保持当前
     edition。
   - 按约定不替换模型；待模型用量恢复后重跑该产品的修复与复核。
+  - 审计记录更正（PR 独立复核）：本审计原先缺少 previous_audit_id 与 pending_audit_refs，且 pending_question_ids 为空；已按监控台账在预检阶段登记的快照补回先前未结案的审计链，并把本轮 8 个未解决 impact 覆盖的全部问题登记为待办，各 impact 另按已发布章节补记 surface_ids。候选仍未集成，status、review_status 与各 impact 的判定均未改变。

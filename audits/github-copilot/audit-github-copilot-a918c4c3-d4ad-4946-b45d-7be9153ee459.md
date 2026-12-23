@@ -2,8 +2,8 @@
 
 - 审计 ID：`audit-github-copilot-a918c4c3-d4ad-4946-b45d-7be9153ee459`
 - 前一轮：`audit-github-copilot-z20261206`（上一轮因模型用量上限阻塞，未做判定）
-- 状态：`changed`；复核状态：`pending`（需要独立复核）
-- 固定来源：冻结观察 `obs-github-copilot.json`（35 个来源，15 份官方文档变化 + 1 个 Git 源变化，npm 未变）；Git 源固定在工作区 `ws-ec33a3025ed1-74a3e2d5-df8f-496e-b350-14643e5cf553`（commit `ec33a3025ed18084949a1efb16dd63517bec88be`）
+- 状态：`changed`；复核状态：`pending`（7 个主题已完成两轮独立复核并切换；`local_transcripts` 的第三轮复验因既定模型用量上限中断，保持 v2）
+- 固定来源：冻结观察 `obs-github-copilot.json`（35 个来源，15 份官方文档变化 + 1 个 Git 源变化，npm 未变）；Git 源固定在协调者提供的只读工作区（工作区标识不写入审计记录，commit `ec33a3025ed18084949a1efb16dd63517bec88be`）
 
 ## 观察到的来源变化
 
@@ -73,8 +73,9 @@
 
 ## 候选改动
 
-- 新章节版次（均保留旧版）：`configuration-v6`、`custom_agents-v3`、`custom_providers-v3`、`hooks-v5`、`mcp-v5`、`native_plugins-v4`、`skills-v5`、`local_transcripts-v3`。
-- 新增 16 个快照（15 份文档 + 1 个 Git `source_revision`）、16 个 artifact（15 个 `archived_document` + 1 个 `git_source_file`）、59 条新引用；已发布的引用与快照一律保留。
+- 已切换的新章节版次（均保留旧版）：`configuration-v6`、`custom_agents-v3`、`custom_providers-v3`、`hooks-v5`、`mcp-v5`、`native_plugins-v4`、`skills-v5`。
+- 候选内已写但**未集成**：`local_transcripts-v3`——第三轮复验因既定模型返回 HTTP 429 中断，`registry/chapter-current.yaml` 仍为 `github-copilot-local_transcripts-v2`。
+- 新增 16 个快照（15 份文档 + 1 个 Git `source_revision`）、16 个 artifact（15 个 `archived_document` + 1 个 `git_source_file`）、59 条新引用；已发布的引用与快照一律保留。2026-12-23 的 PR 独立复核另补登 6 条引用，合计 65 条。
 - 归档原件写入 `archive/github-copilot/artifact-source-github-copilot-docs-<name>-<sha12>/source.md`（15 份，逐份 sha256 校验一致）。
 
 ## 自检
@@ -86,4 +87,8 @@
 
 ## 复核
 
-本轮推翻了已发布的配置规则并改变了跨主题的目录信任加载语义，按 Skill 属于需要独立复核的高影响结论；作者只做自检，未以自审替代独立复核，故 `review_status` 保持 `pending`，先前的 pending 审计链继续保留在 `pending_audit_refs`。
+本轮推翻了已发布的配置规则并改变了跨主题的目录信任加载语义，按 Skill 属于需要独立复核的高影响结论。7 个主题已经过两轮独立复核并切换（见上文两节）。`review_status` 仍为 `pending` 的原因是 `local_transcripts` 的第三轮复验因既定模型返回 HTTP 429 中断、该主题未集成，`pending_question_ids` 保留 `transcripts.lifecycle`；先前的 pending 审计链继续保留在 `pending_audit_refs`。
+
+## PR 独立复核后的更正（2026-12-23）
+
+PR 交付前的独立复核结论为需要更正后合入。已按复核意见修订 `custom_providers-v3`（补登 6 条新引用，本轮合计 65 条；补齐正文引用但未登记进小节 `source_refs` 的缺口；补入第四种 provider 类型 `local_model` 与最小 `providers.json` 示例），并把本报告的复核状态与 held 主题表述改为与审计 YAML 一致。审计的 `status`、`review_status` 与 `pending_question_ids` 均未改变，`local_transcripts` 仍未集成；该 held 候选带来的 6 条引用未被任何已发布章节引用，按 staged 证据保留，不删除。

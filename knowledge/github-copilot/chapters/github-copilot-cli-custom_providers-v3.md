@@ -11,10 +11,10 @@ sections:
     source_refs: [ref-github-copilot-byok-prereqs, ref-github-copilot-byok-requirements, ref-github-copilot-conc-models, ref-github-copilot-conc-models-extended, ref-github-copilot-conc-byok, ref-github-copilot-best-model, ref-github-copilot-admin-model, ref-github-copilot-cfgdir-models-allowlist, ref-github-copilot-auth-unauthenticated]
   - section_id: providers-entry-auth
     surface_ids: [cli]
-    source_refs: [ref-github-copilot-cfgdir-providers, ref-github-copilot-cmdref-env, ref-github-copilot-byok-configure, ref-github-copilot-cfgdir-user-settings, ref-github-copilot-byok-prereqs, ref-github-copilot-auth-unauthenticated, ref-github-copilot-auth-tokens, ref-github-copilot-auth-envvars, ref-github-copilot-progref-env, ref-github-copilot-auth-offline, ref-github-copilot-byok-offline, ref-github-copilot-cfgdir-providers-structure-20261212, ref-github-copilot-cfgdir-provider-fields-20261212, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-providers-apikeycommand-20261212, ref-github-copilot-cfgdir-provider-apikeycommand-20261212, ref-github-copilot-auth-storage-20261212, ref-github-copilot-auth-gh-fallback-20261212, ref-github-copilot-auth-trouble-token-20261212, ref-github-copilot-auth-trouble-keychain-20261212, ref-github-copilot-auth-trouble-no-creds-20261212]
+    source_refs: [ref-github-copilot-cfgdir-providers, ref-github-copilot-cmdref-env, ref-github-copilot-cfgdir-model-capabilities-20261212, ref-github-copilot-cfgdir-providers-example-20261212, ref-github-copilot-cfgdir-providers-example-intro-20261212, ref-github-copilot-cfgdir-provider-type-20261212, ref-github-copilot-cfgdir-provider-modelprovider-20261212, ref-github-copilot-cfgdir-models-availability-20261212, ref-github-copilot-byok-configure, ref-github-copilot-cfgdir-user-settings, ref-github-copilot-byok-prereqs, ref-github-copilot-auth-unauthenticated, ref-github-copilot-auth-tokens, ref-github-copilot-auth-envvars, ref-github-copilot-progref-env, ref-github-copilot-auth-offline, ref-github-copilot-byok-offline, ref-github-copilot-cfgdir-providers-structure-20261212, ref-github-copilot-cfgdir-provider-fields-20261212, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-providers-apikeycommand-20261212, ref-github-copilot-cfgdir-provider-apikeycommand-20261212, ref-github-copilot-auth-storage-20261212, ref-github-copilot-auth-gh-fallback-20261212, ref-github-copilot-auth-trouble-token-20261212, ref-github-copilot-auth-trouble-keychain-20261212, ref-github-copilot-auth-trouble-no-creds-20261212]
   - section_id: providers-protocol-models
     surface_ids: [cli]
-    source_refs: [ref-github-copilot-byok-providers, ref-github-copilot-byok-openai, ref-github-copilot-byok-azure, ref-github-copilot-byok-anthropic, ref-github-copilot-byok-configure, ref-github-copilot-byok-azure-env, ref-github-copilot-cmdref-models, ref-github-copilot-cmdref-models-20261003, ref-github-copilot-cmdref-options, ref-github-copilot-progref-model, ref-github-copilot-conc-models, ref-github-copilot-byok-requirements, ref-github-copilot-admin-model, ref-github-copilot-best-model, ref-github-copilot-conc-m365-models-20261212]
+    source_refs: [ref-github-copilot-byok-providers, ref-github-copilot-byok-openai, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-provider-type-20261212, ref-github-copilot-cfgdir-provider-baseurl-20261212, ref-github-copilot-cfgdir-models-availability-20261212, ref-github-copilot-cfgdir-provider-apikeycommand-20261212, ref-github-copilot-byok-azure, ref-github-copilot-byok-anthropic, ref-github-copilot-byok-configure, ref-github-copilot-byok-azure-env, ref-github-copilot-cmdref-models, ref-github-copilot-cmdref-models-20261003, ref-github-copilot-cmdref-options, ref-github-copilot-progref-model, ref-github-copilot-conc-models, ref-github-copilot-byok-requirements, ref-github-copilot-admin-model, ref-github-copilot-best-model, ref-github-copilot-conc-m365-models-20261212]
   - section_id: providers-metadata-forwarding
     surface_ids: [cli]
     source_refs: [ref-github-copilot-byok-configure, ref-github-copilot-byok-azure-env, ref-github-copilot-conc-models-extended, ref-github-copilot-cmdref-options, ref-github-copilot-cfgdir-user-settings, ref-github-copilot-cfgdir-repo-settings, ref-github-copilot-cfgdir-mdm-keys, ref-github-copilot-progref-model-precedence, ref-github-copilot-cfgdir-models-allowlist, ref-github-copilot-admin-model, ref-github-copilot-best-byok, ref-github-copilot-cfgdir-model-capabilities-20261212, ref-github-copilot-cfgdir-model-systemmessage-20261212]
@@ -27,7 +27,7 @@ questions:
       - surface_ids: [cli]
         section_id: providers-entry-auth
         status: answered
-        source_refs: [ref-github-copilot-cfgdir-providers, ref-github-copilot-cmdref-env, ref-github-copilot-byok-configure, ref-github-copilot-cfgdir-user-settings, ref-github-copilot-cfgdir-providers-structure-20261212, ref-github-copilot-cfgdir-provider-fields-20261212, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-providers-apikeycommand-20261212]
+        source_refs: [ref-github-copilot-cfgdir-providers, ref-github-copilot-cmdref-env, ref-github-copilot-cfgdir-model-capabilities-20261212, ref-github-copilot-cfgdir-providers-example-20261212, ref-github-copilot-byok-configure, ref-github-copilot-cfgdir-user-settings, ref-github-copilot-cfgdir-providers-structure-20261212, ref-github-copilot-cfgdir-provider-fields-20261212, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-providers-apikeycommand-20261212]
   - question_id: providers.auth
     answers:
       - surface_ids: [cli]
@@ -39,13 +39,13 @@ questions:
       - surface_ids: [cli]
         section_id: providers-protocol-models
         status: answered
-        source_refs: [ref-github-copilot-byok-providers, ref-github-copilot-byok-openai, ref-github-copilot-byok-azure, ref-github-copilot-byok-anthropic, ref-github-copilot-byok-configure]
+        source_refs: [ref-github-copilot-byok-providers, ref-github-copilot-byok-openai, ref-github-copilot-cfgdir-provider-type-20261212, ref-github-copilot-byok-azure, ref-github-copilot-byok-anthropic, ref-github-copilot-byok-configure]
   - question_id: providers.models
     answers:
       - surface_ids: [cli]
         section_id: providers-protocol-models
         status: partial
-        source_refs: [ref-github-copilot-byok-configure, ref-github-copilot-byok-azure-env, ref-github-copilot-cmdref-models, ref-github-copilot-cmdref-models-20261003, ref-github-copilot-cmdref-options, ref-github-copilot-progref-model, ref-github-copilot-conc-models, ref-github-copilot-byok-requirements, ref-github-copilot-conc-m365-models-20261212]
+        source_refs: [ref-github-copilot-byok-configure, ref-github-copilot-byok-azure-env, ref-github-copilot-cfgdir-model-fields-20261212, ref-github-copilot-cfgdir-models-availability-20261212, ref-github-copilot-cfgdir-provider-apikeycommand-20261212, ref-github-copilot-cmdref-models, ref-github-copilot-cmdref-models-20261003, ref-github-copilot-cmdref-options, ref-github-copilot-progref-model, ref-github-copilot-conc-models, ref-github-copilot-byok-requirements, ref-github-copilot-conc-m365-models-20261212]
   - question_id: providers.metadata
     answers:
       - surface_ids: [cli]
@@ -107,6 +107,39 @@ BYOK 与内置模型在能力面上有差异。
 能力元数据写在 `models[].capabilities` 里：`supports` 描述 `vision`、`toolCalls`、`streaming`、`reasoning_effort` 等特性，`limits` 描述 token 与图像上限；把某项写成 `true` 并不会给本来不支持该特性的模型加上它 [@ref-github-copilot-cfgdir-model-capabilities-20261212]。
 剩余缺口：登记来源仍没有 providers 配置结构的机器可读 schema，字段说明只以文档表格形式给出。
 
+最小可用的 `providers.json`（路径 `~/.copilot/providers.json`，或用 `COPILOT_PROVIDERS_CONFIG` 改路径；作用域是本机用户级）如下，取自官方示例并去掉可选的 `systemMessage` [@ref-github-copilot-cfgdir-providers-example-20261212]：
+
+```json
+{
+  "providers": [
+    {
+      "name": "local",
+      "type": "openai",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "modelProvider": "ollama"
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen3:8b",
+      "provider": "local",
+      "name": "Qwen 3 8B",
+      "maxPromptTokens": 6144,
+      "maxContextWindowTokens": 8192,
+      "maxOutputTokens": 2048,
+      "capabilities": {
+        "supports": {
+          "vision": false,
+          "toolCalls": true
+        }
+      }
+    }
+  ]
+}
+```
+
+示例里 `providers[].name` 与 `baseUrl` 始终必填 [@ref-github-copilot-cfgdir-provider-fields-20261212]；`type` 默认 `openai` [@ref-github-copilot-cfgdir-provider-type-20261212]；`modelProvider` 只是遥测标签，不改变连接协议或模型行为 [@ref-github-copilot-cfgdir-provider-modelprovider-20261212]。`models[].id` 与 `provider` 必填 [@ref-github-copilot-cfgdir-model-fields-20261212]；示例里的三项 token 预算是示例预算而非模型上限，按你服务器上配置的上下文调整 [@ref-github-copilot-cfgdir-providers-example-intro-20261212]；`capabilities.supports` 只声明模型本身具备的能力，写 `true` 不会给模型补上它没有的能力 [@ref-github-copilot-cfgdir-model-capabilities-20261212]。示例假设本机已装好 `qwen3:8b` [@ref-github-copilot-cfgdir-providers-example-intro-20261212]；改完文件后要重启 CLI 才加载 [@ref-github-copilot-cfgdir-models-availability-20261212]。
+
 **providers.auth**：前置条件是有 API key 或本地模型 [@ref-github-copilot-byok-prereqs]。
 凭据与端点通过环境变量提供如下，全部来自 BYOK 页的配置表 [@ref-github-copilot-byok-configure]：
 
@@ -136,7 +169,7 @@ BYOK 页补充说明：`export COPILOT_OFFLINE=true` 后启动 CLI 即可，但�
 
 ## 协议与模型 {#providers-protocol-models}
 
-**providers.protocol**：CLI 支持三种 provider 类型 [@ref-github-copilot-byok-providers]：
+**providers.protocol**：BYOK 页按环境变量入口列出三种 provider 类型 [@ref-github-copilot-byok-providers]：
 
 | 类型 | 兼容服务 |
 | ---- | -------- |
@@ -144,13 +177,15 @@ BYOK 页补充说明：`export COPILOT_OFFLINE=true` 后启动 CLI 即可，但�
 | `azure` | Azure OpenAI Service。 |
 | `anthropic` | Anthropic（Claude 模型）。 |
 
+`providers.json` 的 `providers[].type` 字段还接受第四种取值 `local_model`：由 CLI 托管、用 `llama-server` 提供的本地模型，该字段默认仍是 `openai` [@ref-github-copilot-cfgdir-provider-type-20261212]；此时 `baseUrl` 可以改写成 `.gguf` 模型文件路径 [@ref-github-copilot-cfgdir-provider-baseurl-20261212]。
+
 端点形态由 BYOK 页的三个连接示例给出。
 OpenAI 兼容：本地 Ollama 设 `COPILOT_PROVIDER_BASE_URL=http://localhost:11434`；远端 OpenAI 设 `COPILOT_PROVIDER_BASE_URL=https://api.openai.com/v1` 并附 `COPILOT_PROVIDER_API_KEY` [@ref-github-copilot-byok-openai]。
 Azure：base URL 形如 `https://YOUR-RESOURCE-NAME.openai.azure.com`，`COPILOT_PROVIDER_TYPE=azure`，另加 `COPILOT_PROVIDER_AZURE_API_VERSION` [@ref-github-copilot-byok-azure]。
 Anthropic：`COPILOT_PROVIDER_TYPE=anthropic`、`COPILOT_PROVIDER_BASE_URL=https://api.anthropic.com` 与 `COPILOT_PROVIDER_API_KEY` [@ref-github-copilot-byok-anthropic]。
 协议选择另有 `COPILOT_PROVIDER_WIRE_API`，用于指定通信所用的 API 协议 [@ref-github-copilot-byok-configure]。
 **非 BYOK 的另一条推理路径**：管理员为 Copilot CLI 开启 Microsoft 365 访问、并且你用 Microsoft Entra ID 登录之后，可以用 Microsoft 365 Copilot 许可里的模型；选中这些模型时，prompt 与上下文会发给 Microsoft 365 Copilot 服务而不是 GitHub，用量计入 Microsoft 365 Copilot 许可。CLI 把 Microsoft 365 Copilot 与 GitHub Copilot 的推理会话分开，一次会话只用一个推理服务；从 Microsoft 365 Copilot 切到 GitHub Copilot 会新开会话，而不是把原上下文带过去 [@ref-github-copilot-conc-m365-models-20261212]。
-文档没有把"兼容层/插件/原生接入"拆成三条独立通道来描述，上面三种类型即全部登记形态。
+文档没有把"兼容层/插件/原生接入"拆成三条独立通道来描述，登记形态就是上面这四种 `type` 取值；其中环境变量入口只能用到前三种。
 
 **providers.models**：模型标识是两层的。
 `COPILOT_PROVIDER_MODEL_ID` 是"广为人知的模型名"，CLI 用它识别模型能力与 token 限制；`COPILOT_PROVIDER_WIRE_MODEL` 是**实际发送给提供方 API 做推理的模型名**，对 Azure OpenAI 应填部署名（Azure 通过部署而非模型名路由请求）[@ref-github-copilot-byok-configure][@ref-github-copilot-byok-azure-env]。
@@ -162,7 +197,7 @@ Anthropic：`COPILOT_PROVIDER_TYPE=anthropic`、`COPILOT_PROVIDER_BASE_URL=https
 能力门槛：模型必须支持工具调用与流式输出，否则返回错误；建议上下文窗口至少 128k [@ref-github-copilot-byok-requirements]。
 
 文件入口下的模型条目本身已公开：`models` 数组里每项必填 `id` 与 `provider`，可选 `wireModel`、`modelId`、`name` 与三项 token 预算（`maxPromptTokens`、`maxContextWindowTokens`、`maxOutputTokens`）[@ref-github-copilot-cfgdir-model-fields-20261212]。
-缺口：登记来源没有描述 BYOK 模型的**发现/刷新机制**——没有列出模型清单的端点、没有"刷新自定义模型列表"的命令，也没有说明 `/model` 中 BYOK 条目是从 `providers.json`、环境变量还是向提供方查询得来。
+缺口：登记来源没有描述 BYOK 模型的**发现/刷新机制**——没有列出模型清单的端点，也没有"刷新自定义模型列表"的命令；可确认的是 `providers.json` 里声明的模型与订阅提供的模型一起可用、手工改完文件后要重启 CLI 才加载 [@ref-github-copilot-cfgdir-models-availability-20261212]，以及使用 `apiKeyCommand` 的 provider 不会被 CLI 询问模型列表、必须自己在 `models` 里声明 [@ref-github-copilot-cfgdir-provider-apikeycommand-20261212]。
 因此"列表和发现规则如何定义或刷新"按 partial 阅读；可确认的是内置模型列表会随企业开关变化 [@ref-github-copilot-admin-model]，以及企业自定义模型出现在 `/model` 底部 [@ref-github-copilot-best-model]。
 
 ## 能力元数据与参数转发 {#providers-metadata-forwarding}

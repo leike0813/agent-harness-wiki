@@ -108,6 +108,8 @@ sections:
       - ref-agy-skills-changelog-builtin
       - ref-agy-skills-changelog-dynamic
       - ref-agy-skills-changelog-standalone
+      - ref-agy-skills-doc-size-limits-20261212
+      - ref-agy-skills-changelog-builtin-budget-20261212
   - section_id: skills-migration
     surface_ids: [cli]
     source_refs:
@@ -234,6 +236,8 @@ questions:
           - ref-agy-skills-changelog-builtin
           - ref-agy-skills-changelog-dynamic
           - ref-agy-skills-changelog-standalone
+          - ref-agy-skills-doc-size-limits-20261212
+          - ref-agy-skills-changelog-builtin-budget-20261212
 ---
 
 ## 固定来源与共页边界 {#skills-scope}

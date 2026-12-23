@@ -10,6 +10,9 @@ sections:
     surface_ids: [cli]
     source_refs:
       - ref-agy-hooks-locations
+      - ref-agy-hooks-locations-20261212
+      - ref-agy-hooks-fields-20261212
+      - ref-agy-skills-plugin-staging-20261124
       - ref-agy-hooks-tools-20261212
       - ref-agy-hooks-matcher-20261212
       - ref-agy-hooks-cli-locations-20261212
@@ -27,7 +30,9 @@ sections:
     surface_ids: [cli]
     source_refs:
       - ref-agy-hooks-events
+      - ref-agy-hooks-events-20261212
       - ref-agy-hooks-fields
+      - ref-agy-hooks-fields-20261212
       - ref-agy-hooks-plugin-component
       - ref-agy-hooks-cl-plugin-list
   - section_id: hooks-contract
@@ -46,6 +51,8 @@ sections:
       - ref-agy-hooks-stop-out
       - ref-agy-hooks-cl-approval
       - ref-agy-hooks-handler
+      - ref-agy-hooks-sessionstart-20261212
+      - ref-agy-hooks-events
   - section_id: hooks-order
     surface_ids: [cli]
     source_refs:
@@ -83,7 +90,9 @@ questions:
         status: answered
         source_refs:
           - ref-agy-hooks-events
+          - ref-agy-hooks-events-20261212
           - ref-agy-hooks-fields
+          - ref-agy-hooks-fields-20261212
           - ref-agy-hooks-plugin-component
           - ref-agy-hooks-cl-plugin-list
   - question_id: hooks.entry
@@ -93,6 +102,9 @@ questions:
         status: answered
         source_refs:
           - ref-agy-hooks-locations
+          - ref-agy-hooks-locations-20261212
+          - ref-agy-hooks-fields-20261212
+          - ref-agy-skills-plugin-staging-20261124
           - ref-agy-hooks-tools-20261212
           - ref-agy-hooks-matcher-20261212
           - ref-agy-hooks-cli-locations-20261212
@@ -117,6 +129,7 @@ questions:
           - ref-agy-hooks-common-input-20261212
           - ref-agy-hooks-pretooluse-in-20261212
           - ref-agy-hooks-changelog-pretooluse-default-20261212
+          - ref-agy-hooks-sessionstart-20261212
   - question_id: hooks.output
     answers:
       - surface_ids: [cli]
@@ -130,6 +143,7 @@ questions:
           - ref-agy-hooks-stop-in
           - ref-agy-hooks-stop-out
           - ref-agy-hooks-cl-approval
+          - ref-agy-hooks-sessionstart-20261212
   - question_id: hooks.order
     answers:
       - surface_ids: [cli]
@@ -178,26 +192,31 @@ questions:
 
 CLI 把 Hook 定义为「拦截 agent 动作」的机制：在动作执行前或执行后立即介入，用于跑 pre-flight 检查或 post-generation 格式化器（例如写文件后跑 `prettier`）[@ref-agy-hooks-locations]。
 
-Hook 的配置文件是 `hooks.json`，可以从三个作用域加载 [@ref-agy-hooks-locations]：
+Hook 的配置文件是 `hooks.json`，可以从三个作用域加载 [@ref-agy-hooks-locations-20261212]：
 
 | 作用域 | 位置 | 生效范围 |
 | :-- | :-- | :-- |
 | 工作区级 | 项目根目录下的 `.agents/hooks.json` | 仅在该项目内生效 |
-| 全局级 | `~/.gemini/config/hooks.json`，或写在主配置文件 `~/.gemini/antigravity-cli/settings.json` 里 | 本机所有工作区 |
+| 全局级 | `~/.gemini/config/hooks.json` | 本机所有工作区 |
 | 插件级 | 插件包内的 `hooks.json` | 随插件启用而生效 |
 
-插件级 Hook 的来源是插件包：插件目录把 `hooks.json` 列为可选组件，语义是「在工具调用前后执行 shell 命令的事件处理器」[@ref-agy-hooks-plugin-component]；安装后 CLI 把插件资产落到 `~/.gemini/antigravity-cli/plugins/PLUGIN_NAME/` [@ref-agy-hooks-plugin-location]。
+全局入口在 2026-12-12 的快照里被收紧：只有 `~/.gemini/config/hooks.json` 会被加载，写在 `~/.gemini/antigravity-cli/settings.json` 里的 hooks 不会被加载 [@ref-agy-hooks-locations-20261212]。本章此前引用的 2026-09-30 旧快照仍把 `settings.json` 列为可选位置 [@ref-agy-hooks-locations]，按新快照配置时不要再写进 `settings.json`。
 
-文件格式是一个 JSON 对象，键是 Hook 名，值是「事件名到处理器数组」的映射 [@ref-agy-hooks-schema]。一个 Hook 名下的字段如下 [@ref-agy-hooks-fields]：
+插件级 Hook 的来源是插件包：插件目录把 `hooks.json` 列为可选组件，语义是「在工具调用前后执行 shell 命令的事件处理器」[@ref-agy-hooks-plugin-component]；安装后 CLI 把插件资产落到全局配置目录的 `~/.gemini/config/plugins/{plugin_name}/` [@ref-agy-skills-plugin-staging-20261124]。旧快照记录的 `~/.gemini/antigravity-cli/plugins/PLUGIN_NAME/` [@ref-agy-hooks-plugin-location] 已被这一路径取代。
+
+文件格式是一个 JSON 对象，键是 Hook 名，值是「事件名到处理器数组」的映射 [@ref-agy-hooks-schema]。一个 Hook 名下的字段如下 [@ref-agy-hooks-fields-20261212]：
 
 | 字段 | 类型 | 说明 |
 | :-- | :-- | :-- |
 | `enabled` | boolean | 可选。设为 `false` 可禁用该 Hook 而不删除定义，默认 `true` |
+| `SessionStart` | array | 新会话开始、首次模型调用之前运行一次的处理器 |
 | `PreToolUse` | array | 工具执行前运行的处理器 |
 | `PostToolUse` | array | 工具完成后运行的处理器 |
 | `PreInvocation` | array | 调用模型前运行的处理器 |
 | `PostInvocation` | array | 每次模型调用完成后立即运行 |
 | `Stop` | array | 执行循环终止时运行 |
+
+2026-09-30 的旧快照字段表没有 `SessionStart` [@ref-agy-hooks-fields]；按旧表写 `hooks.json` 不会报错，但这个事件是新快照才有的第一方字段。
 
 每个处理器（`hooks` 数组的元素）只有三个字段 [@ref-agy-hooks-handler]：
 
@@ -244,21 +263,22 @@ CLI 之外还有 `agy plugin` 子命令与 `/plugin` 斜杠命令用于管理插
 
 ## 第一方事件与触发时点 {#hooks-events}
 
-第一方事件共五个，触发时点与 matcher 目标如下 [@ref-agy-hooks-events]：
+第一方事件共六个，触发时点与 matcher 目标如下 [@ref-agy-hooks-events-20261212]：
 
 | 事件 | 触发时点 | matcher 目标 |
 | :-- | :-- | :-- |
+| `SessionStart` | 新会话开始、首次模型调用之前触发一次 | 不适用（忽略 matcher）|
 | `PreToolUse` | 工具执行之前 | 工具名（如 `run_command`）|
 | `PostToolUse` | 工具完成之后 | 工具名 |
 | `PreInvocation` | 调用模型之前 | 不适用（忽略 matcher）|
 | `PostInvocation` | 每次模型调用完成之后立即 | 不适用（忽略 matcher）|
 | `Stop` | 执行循环终止时 | 不适用（忽略 matcher）|
 
-字段表对五个事件的描述与此一致：`PreInvocation` 在 Antigravity 调用模型前运行，`PostInvocation` 在每次模型调用完成后立即运行，`Stop` 在执行循环终止时运行 [@ref-agy-hooks-fields]。
+字段表对六个事件的描述与此一致：`SessionStart` 的处理器在新会话开始、首次模型调用之前运行一次，`PreInvocation` 在 Antigravity 调用模型前运行，`PostInvocation` 在每次模型调用完成后立即运行，`Stop` 在执行循环终止时运行 [@ref-agy-hooks-fields-20261212]。2026-09-30 的旧快照只列五个事件、没有 `SessionStart` [@ref-agy-hooks-events] [@ref-agy-hooks-fields]。
 
 「同名的插件事件是否另有来源」：插件自带 `hooks.json`，官方把它定义为「在工具调用前后执行 shell 命令的事件处理器」[@ref-agy-hooks-plugin-component]，即插件级文件与工作区/全局用的是同一份格式与同类事件处理器，而不是另立一套文件格式；但固定来源没有单独定义「插件专属事件名或触发时点」，也没有逐项声明插件级支持哪些事件，因此插件级的事件集合只能按同一格式理解（属推断，未在来源中逐项声明）。差别在于加载作用域随插件启用与否。`/hooks` 命令的列举范围包含插件内置的 `hooks.json`：仓库 CHANGELOG 记录过它曾经漏列插件内的 Hook，后已修复为把启用插件捆绑的 Hook 一并列出 [@ref-agy-hooks-cl-plugin-list]。文档本身没有单独为「插件事件」定义名称或额外触发时点，因此除作用域外，固定来源没有给出插件 Hook 与其它两个作用域在事件语义上的差异。
 
-边界提醒：`PreInvocation`、`PostInvocation`、`Stop` 的 matcher 被忽略 [@ref-agy-hooks-events]，不要指望用 matcher 过滤这类事件。
+边界提醒：`SessionStart`、`PreInvocation`、`PostInvocation`、`Stop` 的 matcher 被忽略 [@ref-agy-hooks-events-20261212]，不要指望用 matcher 过滤这类事件。
 
 ## 输入、输出与阻断契约 {#hooks-contract}
 
@@ -280,6 +300,8 @@ Hook 通过 stdin 收 JSON、通过 stdout 回 JSON，字段名用 camelCase [@r
 关于工作目录与敏感内容：2026-12-12 的快照补上了 `cwd` 字段，但它的含义被限定为「agent 执行命令时的默认工作目录，而不是 Hook 进程自己的工作目录」，会话没有工作区时为空 [@ref-agy-hooks-common-input-20261212]。因此 Hook 进程自身在哪个目录启动、拿到哪些环境变量，官方页面仍然没有写明；`command` 只是「要执行的 shell 命令」[@ref-agy-hooks-handler]。换言之，输入通道（stdin JSON）里的工作目录是明确的，进程环境与进程 cwd 仍不是。`transcriptPath` 指向完整会话日志、`workspacePaths` 暴露工作区绝对路径，这属于会传给 Hook 的敏感面；文档没有说明对这些内容做脱敏、白名单或访问控制，需要运行观察才能判定实际边界。因此 `hooks.input` 记为 partial。
 
 各事件的具体输入与输出如下。
+
+**SessionStart（新会话开始）** [@ref-agy-hooks-sessionstart-20261212]。输入只有公共字段；输出可选 `injectSteps`，把步骤注入会话轨迹开头，schema 与 `PreInvocation` 的注入步相同 [@ref-agy-hooks-sessionstart-20261212]。旧快照没有这个事件 [@ref-agy-hooks-events]。
 
 **PreToolUse（工具执行前）** [@ref-agy-hooks-pretooluse-in]。输入：
 - `toolCall`：被提案的工具调用详情，含 `toolCall.id`（本次工具调用 ID，与 `PostToolUse` 里同一次调用的 `id` 对应）、`toolCall.name`（工具名）与 `toolCall.args`（传给工具的实参对象）[@ref-agy-hooks-pretooluse-in-20261212]；

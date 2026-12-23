@@ -2,9 +2,21 @@ schema_version: 2
 audit_id: audit-factory-droid-481b6894-af8e-4ec0-89cb-b442b83f7d37
 harness_id: factory-droid
 checked_at: 2026-12-12T18:04:23.703Z
+previous_audit_id: audit-factory-droid-z20261206
 status: changed
 review_status: pending
-pending_audit_refs: []
+pending_audit_refs:
+  - audit-factory-droid-a13bddc0-67d0-4107-bb78-be0210f27af2
+  - audit-factory-droid-20261004t061205z
+  - audit-factory-droid-10a55b44-2fba-4400-a413-0e55feb69eec
+  - audit-factory-droid-fc9e95f8-08af-4624-a262-5c9a3da55940
+  - audit-factory-droid-bdec1310-37d4-4bbe-93f4-fee45a4d0c98
+  - audit-factory-droid-d9960210-0249-475b-9615-bc6e45f12833
+  - audit-factory-droid-906a8ab3-2a87-4f2a-8133-da322763cd11
+  - audit-factory-droid-5afb4e3f-0bb3-4775-be0c-367061bc0567
+  - audit-factory-droid-d01578b0-7655-453b-8fa8-65a967ad201c
+  - audit-factory-droid-289cb332-e3ce-4625-a628-2a726e602b55
+  - audit-factory-droid-z20261206
 checks:
   - source_id: source-factory-droid-docs-skills
     kind: official_documentation
@@ -149,6 +161,7 @@ impacts:
       - skills-resolution
       - skills-invocation
       - skills-conditions
+    surface_ids: [cli]
     source_refs:
       - ref-fd-settings-disabled-skills
       - ref-fd-cli-slash
@@ -168,6 +181,7 @@ impacts:
       - mcp-entry
       - mcp-exposure
       - mcp-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-fd-cli-mcp-ref
       - ref-fd-settings-available
@@ -182,6 +196,7 @@ impacts:
       - agents.limits
     section_ids:
       - agents-limits
+    surface_ids: [cli]
     source_refs:
       - ref-fd-org-subagent-overrides-20261125
       - ref-fd-settings-subagent-autonomy
@@ -203,6 +218,7 @@ impacts:
       - providers-protocol
       - providers-metadata
       - providers-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-fd-models-custom
       - ref-fd-settings-where
@@ -230,6 +246,7 @@ impacts:
       - hooks-io
       - hooks-execution
       - hooks-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-fd-hooks-config
       - ref-fd-hooks-quickstart
@@ -254,6 +271,7 @@ impacts:
     section_ids:
       - plugins-install
       - plugins-discovery
+    surface_ids: [cli]
     source_refs:
       - ref-fd-org-plugins
     cross_topic_links: []
@@ -274,6 +292,7 @@ impacts:
       - config-trust
       - config-defaults
       - config-diagnostics
+    surface_ids: [cli]
     source_refs:
       - ref-fd-settings-where
       - ref-fd-settings-local
@@ -334,15 +353,52 @@ impacts:
     section_ids:
       - transcripts-record-scope
       - transcripts-retention-and-cleanup
+    surface_ids: [cli]
     source_refs:
       - ref-fd-settings-cloudsync-20261125
       - ref-fd-org-session-contents-20261125
     cross_topic_links: []
     reason: 本轮观察到的来源变化涉及本节引用的证据；因独立复核被模型用量上限中断，本节保持当前 edition，待复核关闭后重新判定。
-pending_question_ids: []
+pending_question_ids:
+  - skills.collision
+  - skills.loading
+  - skills.invocation
+  - skills.conditions
+  - mcp.entry
+  - mcp.lifecycle
+  - mcp.capabilities
+  - mcp.exposure
+  - mcp.diagnostics
+  - agents.overrides
+  - agents.limits
+  - providers.entry
+  - providers.auth
+  - providers.protocol
+  - providers.models
+  - providers.metadata
+  - providers.diagnostics
+  - hooks.events
+  - hooks.entry
+  - hooks.input
+  - hooks.output
+  - hooks.order
+  - hooks.conditions
+  - hooks.diagnostics
+  - plugins.install
+  - plugins.discovery
+  - config.sources
+  - config.overrides
+  - config.runtime
+  - config.trust
+  - config.defaults
+  - config.migration
+  - config.diagnostics
+  - transcripts.scope
+  - transcripts.archive
+  - transcripts.cleanup
 investigation_notes:
   - 本轮观察 7 份官方文档变化（12 份未变，含 git 源与 npm 源 unchanged）。
-  - 隔离候选 /tmp/ahw-monitor-5ae17720-…/batch1/candidates/factory-droid 完成并自检通过（550
+  - 隔离候选在任务临时目录内完成并自检通过（550
     个文件，136 个新文件、0 个已发布文件被改写，120 条新引用）。候选把 hooks 重写为 v2、configuration 重写为 v4，并新增
     runtimeSettingsPath / cloudItemPull / blockOnStartupLoad 等事实。
   - 该产品属高影响：hooks v2 推翻已发布 v1 的启动快照与 /hooks 复查生命周期、mcp__.* 匹配、idle_prompt
@@ -351,3 +407,4 @@ investigation_notes:
   - 独立复核在运行 55 分钟后因既定模型返回 HTTP 429（Token Plan
     用量上限，2056）中断，未产出逐题结论。因此候选未集成，全部主题保持当前 edition。
   - 按约定不替换模型；待模型用量恢复后重跑该产品的独立复核。
+  - 审计记录更正（PR 独立复核）：本审计原先缺少 previous_audit_id 与 pending_audit_refs，且 pending_question_ids 为空；已按监控台账在预检阶段登记的快照补回先前未结案的审计链，并把本轮 8 个未解决 impact 覆盖的全部问题登记为待办，各 impact 另按已发布章节补记 surface_ids。候选仍未集成，status、review_status 与各 impact 的判定均未改变。

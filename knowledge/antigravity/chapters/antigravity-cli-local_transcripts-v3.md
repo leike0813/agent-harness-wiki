@@ -45,6 +45,8 @@ sections:
       - ref-antigravity-lt-fork-concurrent-instance
       - ref-antigravity-lt-cmd-fork
       - ref-antigravity-lt-cli-flags-20261124
+      - ref-antigravity-lt-auto-title
+      - ref-antigravity-lt-db-row-growth
   - section_id: transcripts-conversation-database
     surface_ids: [cli]
     source_refs:
@@ -57,6 +59,7 @@ sections:
     surface_ids: [cli]
     source_refs:
       - ref-antigravity-lt-session-export
+      - ref-antigravity-lt-fork-concurrent-instance
       - ref-antigravity-lt-db-conversation-format
       - ref-antigravity-lt-deleted-conversation-recreated
       - ref-antigravity-lt-picker-delete-key
@@ -180,9 +183,9 @@ questions:
 
 固定来源范围与版本边界：
 
-- 源码来源 `source-agy-repo`（`https://github.com/google-antigravity/antigravity-cli.git`），本轮 pin 在 commit `274d81b9929aaa2b91a7266106d0d0b7f19adf52`，抓取时间 2026-10-06。该 commit 的仓库树只包含 `README.md`、`CHANGELOG.md`、`.github/` 与 `examples/`，**不包含 CLI 的实现源码**。因此本节的机制结论是「发行说明与文档所陈述的行为」，不是对实现代码的读解。
+- 源码来源 `source-agy-repo`（`https://github.com/google-antigravity/antigravity-cli.git`）。本章多数发行说明结论来自 commit `274d81b9929aaa2b91a7266106d0d0b7f19adf52`（抓取时间 2026-10-06）；本版另固定 2026-12-12 观察到的 commit `c41a9ac00a3e6f59dac39b694747df65e415c404`，只用于本版新增的一条 `CHANGELOG.md` 条目。两个 commit 的仓库树都只包含 `README.md`、`CHANGELOG.md`、`.github/` 与 `examples/`，**不包含 CLI 的实现源码**。因此本节的机制结论是「发行说明与文档所陈述的行为」，不是对实现代码的读解。
 - `CHANGELOG.md` 覆盖 1.0.2 至 1.2.17 的发行条目；每条结论都注明它所属的发行号。一个版本验证过不代表后续版本行为不变。
-- 官方文档来源：`source-agy-cli-reference-doc`（`https://antigravity.google/docs/cli/reference.md`）与 `source-agy-hooks-doc`（`https://antigravity.google/docs/hooks.md`）的 2026-11-24 快照，以及 `source-agy-repo` 的 `README.md`。旧文档快照的原件在本轮工作副本的 `archive/antigravity/` 下没有保留；2026-11-24 的两份原件已按新快照保留，引用摘录来自对应固定快照。与旧快照不一致或旧快照未覆盖的点在正文中逐项注明。
+- 官方文档来源：`source-agy-cli-reference-doc`（`https://antigravity.google/docs/cli/reference.md`）的 2026-09-30、2026-11-24 与本版新增的 2026-12-12 快照，`source-agy-hooks-doc`（`https://antigravity.google/docs/hooks.md`）的 2026-11-24 快照，以及 `source-agy-repo` 的 `README.md`。2026-11-24 与 2026-12-12 的原件保留在 `archive/antigravity/` 下，2026-09-30 快照的原件未保留；引用摘录来自对应固定快照。与旧快照不一致或旧快照未覆盖的点在正文中逐项注明。
 - 本文不写 `mappings/`：源码 commit 不能证明某个 npm 发行包的行为。
 
 ## 记录范围与开关 {#transcripts-recorded-content}

@@ -48,6 +48,7 @@ sections:
       - ref-agy-providers-custom-models-20261124
       - ref-agy-providers-models-table-20261212
       - ref-agy-providers-models-notes-20261212
+      - ref-agy-providers-cli-flags-20261124
   - section_id: providers-metadata
     surface_ids: [cli]
     source_refs:
@@ -213,7 +214,7 @@ questions:
           - ref-agy-providers-cli-flags-20261124
 ---
 
-本章的固定来源范围：官方文档快照取于 2026-09-30，`settings.md` 与 `models.md` 另有 2026-11-24 的新快照，均未注明适用软件版本；官方仓库提交 77b1aad 的登记文档、CHANGELOG 与示例。产品没有官方 npm 包，因此不存在软件版本映射，整章按 source_only 阅读。CLI 与 Antigravity 2.0、Antigravity IDE 共用若干官方页面（如 Settings 页以三个 tab 区块承载三个形态），本章只把 CLI tab 与 `/docs/cli/` 下的 CLI 专属页面写成 Antigravity CLI 的机制；属于 GUI 形态的描述会注明是共享目录还是其它形态。
+本章的固定来源范围：官方文档快照取于 2026-09-30，`settings.md`、`models.md` 与 `cli/reference.md` 另有 2026-11-24 的快照，本版再引入 2026-12-12 的 `settings.md`、`models.md` 与 `install.md` 快照，均未注明适用软件版本；官方仓库提交 77b1aad 的登记文档、CHANGELOG 与示例。产品没有官方 npm 包，因此不存在软件版本映射，整章按 source_only 阅读。CLI 与 Antigravity 2.0、Antigravity IDE 共用若干官方页面（如 Settings 页以三个 tab 区块承载三个形态），本章只把 CLI tab 与 `/docs/cli/` 下的 CLI 专属页面写成 Antigravity CLI 的机制；属于 GUI 形态的描述会注明是共享目录还是其它形态。
 
 核心结论先说：固定来源里不存在可注册全新 provider 的扩展入口或 provider 清单。唯一的第一方“provider”概念是 CLI 设置文件中的 `modelProvider` 键，它只接受一个取值 `gemini`，并且必须与环境变量 `GEMINI_API_KEY` 同时存在才生效。provider 插件接口、模型元数据 schema 与流式协议细节在来源中没有出现，凡涉及处均按缺口标注，不编造。
 

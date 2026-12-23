@@ -25,8 +25,8 @@
 ## 保留
 
 - 候选未集成；`registry/chapter-current.yaml` 未改动，八个主题都保持当前 edition。
-- 临时候选位于 `/tmp/ahw-batch-1796494178-9909/candidates/antigravity`，随本轮会话结束释放；其来源身份见 YAML 审计的 checks。
-- Git 源工作区 `ws-c639628ea965-cd5ebe9e-84a7-413a-a60d-48795b4a7bf2` 仅用于核对 CHANGELOG 变更，复核结束由协调者关闭。
+- 临时候选位于任务临时目录（路径不写入审计记录），随本轮会话结束释放；其来源身份见 YAML 审计的 checks。
+- Git 源只读工作区仅用于核对 CHANGELOG 变更（工作区标识不写入审计记录），复核结束由协调者关闭。
 
 ## 结论
 

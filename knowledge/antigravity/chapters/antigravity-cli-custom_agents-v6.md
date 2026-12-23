@@ -180,9 +180,9 @@ questions:
           - ref-agy-custom-agents-inheritance
 ---
 
-Antigravity CLI 把“Agent”当作可被复用和委派的工作单位：既有预打包的内置子代理，也有用户在工作区或全局目录、以及插件里用 Markdown 定义的自定义 Agent，还有以斜杠命令形式启动的多代理编排器。本章只使用固定来源：官方文档快照（2026-09-30 的旧版与 2026-11-24 的 `subagents.md`、`slash-commands.md` 新快照，页面未注明适用软件版本），以及官方仓库提交 77b1aad 的登记文档、CHANGELOG 与示例；本产品没有官方 npm 包，也没有版本映射，整章按 source_only 阅读。官方文档站页面是多形态共享页，同一页内含 Antigravity 2.0、Antigravity CLI 与 Antigravity IDE 三个 tab 区块；本章只把标注为 CLI 的机制当作 Antigravity CLI 的机制，其余形态的内容不作为 CLI 结论。子代理相关正文在多形态间基本共用，若某处只描述了别的形态，会在行文中说明。
+Antigravity CLI 把“Agent”当作可被复用和委派的工作单位：既有预打包的内置子代理，也有用户在工作区或全局目录、以及插件里用 Markdown 定义的自定义 Agent，还有以斜杠命令形式启动的多代理编排器。本章只使用固定来源：官方文档快照（2026-09-30 的旧版、2026-11-24 的 `subagents.md` 与 `slash-commands.md` 快照，以及本版新增的 2026-12-12 `subagents.md` 快照，页面未注明适用软件版本），以及官方仓库提交 77b1aad 的登记文档、CHANGELOG 与示例；本产品没有官方 npm 包，也没有版本映射，整章按 source_only 阅读。官方文档站页面是多形态共享页，同一页内含 Antigravity 2.0、Antigravity CLI 与 Antigravity IDE 三个 tab 区块；本章只把标注为 CLI 的机制当作 Antigravity CLI 的机制，其余形态的内容不作为 CLI 结论。子代理相关正文在多形态间基本共用，若某处只描述了别的形态，会在行文中说明。
 
-本版新增的一条 CHANGELOG 条目（1.3.1，提交 `968f117`）固定在「入口、发现与 frontmatter 字段」一节，用于确定 markdown custom agent 五个路径键的解析基准；再上一版新增的两条（1.2.15、1.2.16）固定在提交 `65a3c69`；其余额定来源（文档快照 2026-09-30、提交 `77b1aad`）继续作为其余小节的依据。
+本版新增的一条 CHANGELOG 条目（1.3.1，提交 `968f117`）固定在「入口、发现与 frontmatter 字段」一节，用于确定 markdown custom agent 五个路径键的解析基准；再上一版新增的两条（1.2.15、1.2.16）固定在提交 `65a3c69`；其余额定来源（文档快照 2026-09-30、提交 `77b1aad`）继续作为其余小节的依据。本版另按 2026-12-12 的子代理页核对了 frontmatter 工具名与官方示例，并撤回了上一版基于 2026-09-30 旧快照得出的「子代理页与 Hooks 页工具名冲突」判断。
 
 ## 入口、发现与 frontmatter 字段 {#agents-entry}
 
@@ -219,7 +219,7 @@ description: Specialized subagent for security audits, static analysis, and code
 tools:
   - read_file
   - run_command
-  - run_command
+  - send_message
 subagent: true
 mainAgent: false
 model: pro

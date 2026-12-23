@@ -57,6 +57,8 @@ sections:
       - ref-agy-configuration-perms-preset-consolidation-20261212
       - ref-agy-configuration-agent-perms-preset-20261212
       - ref-agy-configuration-agent-perms-consolidation-20261212
+      - ref-agy-configuration-sandbox-presets-20261212
+      - ref-agy-configuration-settings-preset-default-20261212
   - section_id: config-runtime
     surface_ids: [cli]
     source_refs:
@@ -83,6 +85,7 @@ sections:
       - ref-agy-configuration-settings-osc94-20261212
       - ref-agy-configuration-settings-agentmode-20261212
       - ref-agy-configuration-changelog-login-subcommands-20261212
+      - ref-agy-configuration-cli-ref-agentmode-20261212
   - section_id: config-trust
     surface_ids: [cli]
     source_refs:
@@ -122,6 +125,9 @@ sections:
       - ref-agy-configuration-sandbox-blocked-paths-20261212
       - ref-agy-configuration-changelog-acp-permissions-20261212
       - ref-agy-configuration-cli-ref-nonworkspace-20261212
+      - ref-agy-configuration-perms-presets-table-20261212
+      - ref-agy-configuration-perms-preset-consolidation-20261212
+      - ref-agy-configuration-agent-perms-preset-20261212
   - section_id: config-defaults
     surface_ids: [cli]
     source_refs:
@@ -154,6 +160,11 @@ sections:
       - ref-agy-configuration-cli-ref-queuedmessages-20261212
       - ref-agy-configuration-cli-ref-agentmode-20261212
       - ref-agy-configuration-cli-ref-copyonselect-20261212
+      - ref-agy-configuration-settings-agentmode-20261212
+      - ref-agy-configuration-settings-sandbox-linux-20261212
+      - ref-agy-configuration-sandbox-presets-20261212
+      - ref-agy-configuration-perms-preset-consolidation-20261212
+      - ref-agy-configuration-sandbox-cli-config-20261212
   - section_id: config-migration
     surface_ids: [cli]
     source_refs:
@@ -303,6 +314,9 @@ questions:
           - ref-agy-configuration-cli-ref-queuedmessages-20261212
           - ref-agy-configuration-cli-ref-agentmode-20261212
           - ref-agy-configuration-cli-ref-copyonselect-20261212
+          - ref-agy-configuration-sandbox-presets-20261212
+          - ref-agy-configuration-perms-preset-consolidation-20261212
+          - ref-agy-configuration-sandbox-cli-config-20261212
   - question_id: config.migration
     answers:
       - surface_ids: [cli]
@@ -475,7 +489,7 @@ CLI 参考页给出了 `settings.json` 的主键表，含键名、值类型与�
 
 功能开关分三类。第一类是账号与遥测：CLI 侧可写的键是 `enableTelemetry`，默认 `true`。[@ref-agy-configuration-cli-ref-defaults2] 设置页用图形面板的措辞把同一个开关描述为 Account 区的 `Enable Telemetry`（打开后收集交互用于评估与改进产品，可随时退出），但那段位于 Antigravity 2.0 区块，只作对照。[@ref-agy-configuration-settings-telemetry] 第二类是带账户条件的开关：AI 额度 `useG1Credits` 的现行说明是“额度耗尽后使用个人 AI credits，business 账户不可用”，即可用性由账户类型而不是构建形态决定。[@ref-agy-configuration-cli-ref-useg1credits-20261124] 第三类是扩展子系统的默认关闭：sidecar **默认禁用**，必须在全局配置文件 `~/.gemini/config/config.json` 里按 sidecar ID 显式写 `enabled: true` 才会运行；插件同理，启用/禁用状态的唯一存放处是 `config.json`，只从插件清单播种一次，卸载后不留残余条目。[@ref-agy-configuration-sidecars-config] [@ref-agy-configuration-changelog-configjson] [@ref-agy-configuration-changelog-plugin-uninstall] 新增设置键有时只出现在 CHANGELOG 里，例如 `pickerGrouping` 用于决定 `/resume` 会话列表是平铺还是按工作区分组。[@ref-agy-configuration-changelog-pickergrouping]
 
-平台差异还体现在默认行为、开关命名和行为边界三处；下面这些预设小节都写在各自页面的非 CLI 区块里（上节已说明形态边界），因此行文上把它们当作平台行为描述，准确的 CLI 键名仍以 CLI 参考页与沙箱页 CLI 章节为准。默认行为上，macOS/Linux 的 Default 预设默认开着沙箱，而 Windows 的 Security Preset 三档都不打开沙箱，必须另开“Enable Sandbox Mode”，此开关会把预设切成 Custom。[@ref-agy-configuration-sandbox-windows-presets] 开关命名上，macOS/Linux 用“Permission Settings + 预设”，Windows 用“Terminal Command Auto Execution + Security Preset”。[@ref-agy-configuration-agent-win-exec] 行为边界上，非工作区文件访问涉及的“应用数据目录”在两个来源里写法不同：设置页的 Antigravity IDE 区块写作 `~/.gemini/antigravity-ide/`（含工件、知识条目与配置文件），而 Agent Settings 页的 Windows 小节写作 `~/.gemini/antigravity/`（含工件、知识条目等）。[@ref-agy-configuration-agent-non-workspace] 两处分别对应 IDE 形态与上一代权限设置（business/enterprise 账户）的 Windows 小节，**不能直接当成同一个 CLI 值自相矛盾**；CLI 侧能确定的对应键是 `allowNonWorkspaceAccess`（默认 `false`，控制代理能否读写工作区之外的文件）。由于文档没有给出 CLI 在 macOS/Linux 与 Windows 上各自的应用数据目录，这个路径在 CLI 语境下仍属未查明项。[@ref-agy-configuration-cli-ref-defaults]
+平台差异还体现在默认行为、开关命名和行为边界三处；下面这些预设小节都写在各自页面的非 CLI 区块里（上节已说明形态边界），因此行文上把它们当作平台行为描述，准确的 CLI 键名仍以 CLI 参考页与沙箱页 CLI 章节为准。默认行为上，2026-12-12 的沙箱页按预设给出沙箱状态：**Request Review**（默认）在沙箱可用时开启、**Auto** 恒开、**Turbo** 关闭 [@ref-agy-configuration-sandbox-presets-20261212]；`v2.39.0` 起 Default 与 Request Review 已合并为 Request Review [@ref-agy-configuration-perms-preset-consolidation-20261212]，不要再按“Default 预设默认开沙箱”的旧说法判断。CLI 侧另有 `agentMode: "auto"` 自动启用终端沙箱，其他模式需在 `~/.gemini/antigravity-cli/settings.json` 或 `/config` 里开启 [@ref-agy-configuration-sandbox-cli-config-20261212]。Windows 的 Security Preset 三档都不打开沙箱，必须另开“Enable Sandbox Mode”，此开关会把预设切成 Custom。[@ref-agy-configuration-sandbox-windows-presets] 开关命名上，macOS/Linux 用“Permission Settings + 预设”，Windows 用“Terminal Command Auto Execution + Security Preset”。[@ref-agy-configuration-agent-win-exec] 行为边界上，非工作区文件访问涉及的“应用数据目录”在两个来源里写法不同：设置页的 Antigravity IDE 区块写作 `~/.gemini/antigravity-ide/`（含工件、知识条目与配置文件），而 Agent Settings 页的 Windows 小节写作 `~/.gemini/antigravity/`（含工件、知识条目等）。[@ref-agy-configuration-agent-non-workspace] 两处分别对应 IDE 形态与上一代权限设置（business/enterprise 账户）的 Windows 小节，**不能直接当成同一个 CLI 值自相矛盾**；CLI 侧能确定的对应键是 `allowNonWorkspaceAccess`（默认 `false`，控制代理能否读写工作区之外的文件）。由于文档没有给出 CLI 在 macOS/Linux 与 Windows 上各自的应用数据目录，这个路径在 CLI 语境下仍属未查明项。[@ref-agy-configuration-cli-ref-defaults]
 
 定制内容也有一处默认值与预算相关的行为差异：早期版本里规则和技能、workflows、子代理、MCP 抢同一个定制预算，后来给用户与工作区规则划出独立的 20,000 token 预算，超预算的规则按换行边界截断，并列成“路径加描述”。[@ref-agy-configuration-changelog-budget] 预算是全局生效的裁决，因此“规则写了却没全文进入上下文”不一定代表文件没被读到。
 

@@ -15,9 +15,9 @@ harness-maintenance-worker 的既定模型 `minimax-code-cn/MiniMax-M3.1-Flash-P
 
 - Scope implied by the changed docs: hooks, mcp, custom_agents, custom_providers, configuration, skills conditions and local_transcripts scope/retention via org-control.
 - Maintenance writer could not start: five parallel harness-maintenance-worker dispatches and three later probes on minimax-code-cn/MiniMax-M3.1-Flash-Preview failed with HTTP 429 'Token Plan usage cap' before any edit. No chapter, snapshot, reference or mapping was changed and no model substitution was made.
-- Candidate batch prepared and untouched at /tmp/ahw-monitor-bd3688e7-342a-4490-8daa-da5d9f8c66bb-LWFH1Z/batch-a/candidates/factory-droid; temporary, released with the session.
+- Candidate batch was prepared and left untouched in a temporary directory that was released with the session (path not recorded).
 - No knowledge conclusion is claimed and the processed baseline is not advanced.
 
 ## 结论
 
-审计记为 `status: blocked`、`review_status: pending`，processed 基线不推进。下一轮同日观察会重新看到相同哈希，需要以完整候选流程维护上述主题。
+审计记为 `status: changed`（本轮 checks 中有来源报 changed）、`review_status: pending`；本轮维护因既定模型用量上限未能完成，processed 基线不推进。下一轮同日观察会重新看到相同哈希，需要以完整候选流程维护上述主题。

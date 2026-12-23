@@ -17,7 +17,7 @@
 ## 保留
 
 - 候选未集成；`registry/chapter-current.yaml` 未改动，八个主题保持当前 edition。
-- 未打开源码工作区（本产品无 Git 源）。临时候选 `/tmp/ahw-batch-1796494178-9909/candidates/replit-agent` 随会话结束释放。
+- 未打开源码工作区（本产品无 Git 源）。临时候选位于任务临时目录（路径不写入审计记录），随会话结束释放。
 
 ## 结论
 

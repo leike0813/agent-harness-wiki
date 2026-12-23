@@ -14,9 +14,9 @@ harness-maintenance-worker 的既定模型 `minimax-code-cn/MiniMax-M3.1-Flash-P
 ## 保留
 
 - Maintenance writer could not start: five parallel harness-maintenance-worker dispatches and three later probes on minimax-code-cn/MiniMax-M3.1-Flash-Preview all failed with HTTP 429 'Token Plan usage cap' before any file was touched. The monitor skill forbids substituting another model, so no chapter, snapshot, reference or mapping was edited.
-- Candidate batch prepared and left untouched at /tmp/ahw-monitor-bd3688e7-342a-4490-8daa-da5d9f8c66bb-LWFH1Z/batch-a/candidates/antigravity; it is temporary and released with the session. Pinned workspace ws-59a7533fd76f-70453280-758f-47bd-93d7-96a402a1cb57 was reopened and closed without use.
+- Candidate batch was prepared and left untouched in a temporary directory that was released with the session (path not recorded). A pinned source workspace was reopened and closed without use (identifier not recorded).
 - No knowledge conclusion is claimed for this observation. The processed baseline is not advanced, so next week's scan re-observes the same hashes and must maintain native_plugins, custom_providers and configuration with the full diff.
 
 ## 结论
 
-审计记为 `status: blocked`、`review_status: pending`，processed 基线不推进。下一轮同日观察会重新看到相同哈希，需要以完整候选流程维护上述主题。
+审计记为 `status: changed`（本轮 checks 中有来源报 changed）、`review_status: pending`；本轮维护因既定模型用量上限未能完成，processed 基线不推进。下一轮同日观察会重新看到相同哈希，需要以完整候选流程维护上述主题。
