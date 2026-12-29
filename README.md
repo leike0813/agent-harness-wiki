@@ -65,12 +65,12 @@ pnpm online:verify <输出目录>
 
 公开包 `agent-harness-wiki` 提供在线只读查询与本地 stdio MCP，按需读取已发布知识，不携带完整历史、SQLite 或语义模型；1.1.0 起增加 `init` 配置命令，在写文件前生成计划并确认，按产品写入宿主 MCP 配置。`init` 不读取知识、不访问网络、不执行 harness，查询与 MCP 仍只读。完整说明见 [消费者包说明](packages/consumer/README.md)，取舍见 [ADR 0010](docs/decisions/0010-online-consumer.md)。
 
-[仓库记录的公开消费者版本为 1.0.0](https://www.npmjs.com/package/agent-harness-wiki)，六组公开平台验收与 OIDC latest 推广已通过；当前源码版本为 1.2.0，包含 1.1.0 引入的 `init` 与默认 MCP 模板，并支持 `local_transcripts`（本地 Transcript），尚未发布到 npm。读取含新主题的在线知识需要消费者 1.2.0 或更高版本，`data/v1/` 布局不变。以下是已发布 1.0.0 的用法：
+当前源码版本为 1.3.1，包含 1.1.0 引入的 `init` 与默认 MCP 模板、`local_transcripts`（本地 Transcript）支持，以及新增六个产品的 `init` 适配器；公开发布与平台验收记录见[发布指南](docs/publication.md)。读取含 `local_transcripts` 的在线知识需要消费者 1.2.0 或更高版本，`data/v1/` 布局不变。以下示例固定到当前发布版本 1.3.1：
 
 ```sh
-npx -y agent-harness-wiki@1.0.0 query topic --harness codex --topic mcp --surface-id cli
-npx -y agent-harness-wiki@1.0.0 query search --text MCP --json
-npx -y agent-harness-wiki@1.0.0 mcp
+npx -y agent-harness-wiki@1.3.1 query topic --harness codex --topic mcp --surface-id cli
+npx -y agent-harness-wiki@1.3.1 query search --text MCP --json
+npx -y agent-harness-wiki@1.3.1 mcp
 ```
 
 新版消费者发布后可直接使用不带版本标签的 `npx -y agent-harness-wiki`，并用 `npx -y agent-harness-wiki init` 配置宿主；默认模板和 `init` 说明见 [MCP 配置指南](docs/mcp-configuration.md)。交付记录见 [发布指南](docs/publication.md)。
