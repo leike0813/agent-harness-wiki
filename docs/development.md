@@ -59,7 +59,7 @@ pnpm consumer:verify
 
 `init` 只编辑宿主 MCP 配置文件，入口已核实时可创建缺失的已知有效文件：产品身份来自 catalog，产品到配置入口的适配器按已核实路径实现，JSONC／TOML／YAML 用保留格式的编辑器修改，同名配置相同不写、不同才在确认后更新，其他服务器与设置保留。确认前完成解析与可写性预检，任一目标异常则整轮不写；确认后核对基线、备份并替换，失败尽力恢复。搜索多选界面移植自 ResearchSpec（改编自 OpenSpec 1.5.0，均为 MIT），归属见 [NOTICE](../NOTICE)。`init` 不联网、不执行 harness、不初始化知识查询；生成的启动为不带版本标签的 `npx -y agent-harness-wiki mcp`，显式传入的消费者运行选项随配置保留。
 
-仅验证 CI 工作流 [`consumer-validation.yml`](../.github/workflows/consumer-validation.yml) 覆盖 Linux x64、macOS arm64（`macos-15`）、Windows native x64 × Node 最低 24.12.0 与最新 24.x，只做校验、`contents: read`、无发布权限；由 `main`／`dev` 推送、PR 或手动调度触发。先断言 `runner.arch` 与矩阵 arch 一致，再由 `pnpm consumer:verify` 写出并上传 `var/consumer-package/verification.json` 与 `var/consumer-package/manifest.json`。2026-10-02 六个 CI runner 组合均通过，每组 25 项；实际 Node 为 24.12.0／24.21.0。包清单、本机检查与 CI 链接见 [ADR 0010 验收记录](decisions/0010-online-consumer.md#本机验收)。构建与真实 tgz 准备不等于 npm 发布或 Pages 部署，使用说明见 [消费者包说明](../packages/consumer/README.md)。
+仅验证 CI 工作流 [`consumer-validation.yml`](../.github/workflows/consumer-validation.yml) 覆盖 Linux x64、macOS arm64（`macos-26`）、Windows native x64 × Node 最低 24.12.0 与最新 24.x，只做校验、`contents: read`、无发布权限；由 `main`／`dev` 推送、PR 或手动调度触发。先断言 `runner.arch` 与矩阵 arch 一致，再由 `pnpm consumer:verify` 写出并上传 `var/consumer-package/verification.json` 与 `var/consumer-package/manifest.json`。2026-10-02 六个 CI runner 组合均通过，每组 25 项；实际 Node 为 24.12.0／24.21.0；1.3.1 的六平台发布验收已在 `macos-26` 通过。包清单、本机检查与 CI 链接见 [ADR 0010 验收记录](decisions/0010-online-consumer.md#本机验收)。构建与真实 tgz 准备不等于 npm 发布或 Pages 部署，使用说明见 [消费者包说明](../packages/consumer/README.md)。
 
 ## 新收录产品接入
 
