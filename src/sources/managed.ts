@@ -312,6 +312,34 @@ export const managedPackages = {
     identity: /\d+\.\d+\.\d+/,
     platform: undefined,
   },
+  "letta-code": {
+    name: "@letta-ai/letta-code",
+    entry: "dist/letta.js",
+    runtime: "node",
+    flag: "--version",
+    identity: /letta/i,
+    platform: undefined,
+  },
+  codewhale: {
+    // npm package is a wrapper whose postinstall downloads the Rust binary;
+    // managed installs use --ignore-scripts, so require the real binary's own
+    // version line and reject the wrapper's "not installed" fallback.
+    name: "codewhale",
+    entry: "bin/codewhale.js",
+    runtime: "node",
+    flag: "--version",
+    identity: /codewhale\s+v?\d/i,
+    platform: undefined,
+  },
+  "mastra-code": {
+    // The CLI prints a bare semver for --version, like deepseek-harness.
+    name: "mastracode",
+    entry: "dist/cli.js",
+    runtime: "node",
+    flag: "--version",
+    identity: /\d+\.\d+\.\d+/,
+    platform: undefined,
+  },
 } as const;
 
 export type ManagedId = keyof typeof managedPackages;
