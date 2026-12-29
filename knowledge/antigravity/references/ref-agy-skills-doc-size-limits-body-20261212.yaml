@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-agy-skills-doc-size-limits-body-20261212
+harness_id: antigravity
+snapshot_id: snapshot-agy-skills-20261212
+locator:
+  kind: document_section
+  heading: "Size limits and token budgets"
+official_url: https://antigravity.google/docs/skills.md
+excerpt: |2-
+  | **Preloaded body limit** | 24 KB (`24,000` bytes) | When Antigravity parses and inlines a skill body directly (for example, for preloaded skills), it truncates the Markdown body after YAML frontmatter at 24,000 bytes from the bottom, keeping the top of the file. Plugin validation also warns when a `SKILL.md` body exceeds 24,000 bytes. |
+  | **Aggregate customization budget** | 20,000 tokens | All active skills share a 20,000-token customization budget with custom subagents, workflows, and MCP tools (separate from the 20,000-token [rules budget](/docs/rules#size-limits-and-token-budgets)). Each skill counts its name, path, and `description` toward this budget. When exceeded, Antigravity evicts the largest items first, reducing evicted skills to name-only entries without descriptions. |

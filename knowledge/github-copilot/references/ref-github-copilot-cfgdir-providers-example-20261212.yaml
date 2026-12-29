@@ -1,0 +1,47 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-github-copilot-cfgdir-providers-example-20261212
+harness_id: github-copilot
+snapshot_id: snapshot-source-github-copilot-docs-cfgdir-20261212
+locator:
+  kind: document_section
+  heading: "Provider configuration example"
+official_url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference.md
+excerpt: |-
+  ```json copy
+  {
+    "providers": [
+      {
+        "name": "local",
+        "type": "openai",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "modelProvider": "ollama"
+      }
+    ],
+    "models": [
+      {
+        "id": "qwen3:8b",
+        "provider": "local",
+        "name": "Qwen 3 8B",
+        "maxPromptTokens": 6144,
+        "maxContextWindowTokens": 8192,
+        "maxOutputTokens": 2048,
+        "capabilities": {
+          "supports": {
+            "vision": false,
+            "toolCalls": true
+          }
+        },
+        "systemMessage": {
+          "mode": "customize",
+          "sections": {
+            "tone": {
+              "action": "append",
+              "content": "\nUse concise explanations."
+            }
+          }
+        }
+      }
+    ]
+  }
+  ```
