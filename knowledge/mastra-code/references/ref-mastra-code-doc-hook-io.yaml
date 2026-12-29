@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-hook-io
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "Hook I/O protocol"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  ### Hook I/O protocol
+
+  Hook processes receive a JSON payload on stdin with context about the event:
+
+  ```json
+  {
+    "session_id": "thread-abc123",
+    "cwd": "/path/to/project",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "execute_command",
+    "tool_input": { "command": "npm test" }
+  }
+  ```
+
+  During an active agent run, all hook payloads include a `run_id` that identifies the current run. The same `run_id` shows up on `AgentStart`, tool hooks, `PermissionRequest`, `PermissionResult`, `Interrupt`, `SubagentStart`, `SubagentEnd`, `AgentEnd`, and `Stop` for that run, so external integrations can correlate events.

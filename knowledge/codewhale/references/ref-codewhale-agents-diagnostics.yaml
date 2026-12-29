@@ -1,0 +1,57 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-agents-diagnostics
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/SUBAGENTS.md
+  start: 1230
+  end: 1281
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/SUBAGENTS.md
+excerpt: '---
+
+  Review the changed behavior and cite the relevant source.
+
+  ```
+
+
+
+  Personal profiles use the same format at
+
+  `$CODEWHALE_HOME/agents/<id>.toml` (normally `~/.codewhale/agents/`). For example:
+
+
+  ```toml
+
+  # ~/.codewhale/agents/reasoner.toml
+
+  base_role = "explore"
+
+  provider = "openrouter"
+
+  model = "qwen/qwen3.7-plus"
+
+  reasoning_effort = "high"
+
+
+  [permissions]
+
+  allow_shell = false
+
+  trust = false
+
+  ```
+
+
+  Select it with `agent(action: "start", profile: "reasoner", prompt: "...")`.
+
+  The provider must also be configured in `config.toml`. The receipt names the
+
+  resolved profile, its personal/project origin, provider/model and effective
+
+  reasoning effort. Effort is normalized to the selected model''s supported tiers;
+
+  an explicit `thinking` request overrides the saved preference.
+
+  '

@@ -1,0 +1,37 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-setting
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/settings.ts
+  start: 35
+  end: 62
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/settings.ts"
+excerpt: |-2
+  /** A saved custom pack — user-defined model selections for each mode. */
+  export interface CustomPack {
+    name: string;
+    models: Record<string, string>;
+    createdAt: string;
+  }
+
+  /** How a custom provider sends its API key: `Authorization: Bearer <key>` or `x-api-key: <key>`. */
+  export type CustomProviderAuthScheme = 'bearer' | 'x-api-key';
+
+  /** An extra header a custom provider sends on every call. */
+  export interface CustomProviderHeader {
+    name: string;
+    value: string;
+    /** Hidden in UIs and never returned by the Factory API. */
+    secret?: boolean;
+  }
+
+  /** A saved custom provider for OpenAI-compatible endpoints. */
+  export interface CustomProviderSetting {
+    name: string;
+    url: string;
+    apiKey?: string;
+    /** Absent means `bearer`. */
+    authScheme?: CustomProviderAuthScheme;

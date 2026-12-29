@@ -1,0 +1,18 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-generate-id
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/agent-controller/agent-controller.ts
+  start: 3897
+  end: 3902
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/agent-controller/agent-controller.ts"
+excerpt: |-2
+    private generateId(): string {
+      if (this.config.idGenerator) {
+        return this.config.idGenerator();
+      }
+      return globalThis.crypto.randomUUID();
+    }

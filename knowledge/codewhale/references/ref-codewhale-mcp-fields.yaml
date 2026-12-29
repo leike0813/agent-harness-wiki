@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-mcp-fields
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/MCP.md
+  start: 951
+  end: 983
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/MCP.md
+excerpt: "## Server Fields\n\nPer-server settings:\n\n- `command` (string, required for a local stdio server): executable to start.\n  Remote servers use `url` instead; a URL-only entry is valid.\n- `args` (array of strings, optional)\n- `env` (object, optional)\n- `connect_timeout`, `execute_timeout`, `read_timeout` (seconds, optional). A per-server value overrides the global `timeouts` block, and each budget is independent of the others:\n  - `connect_timeout` (default 30) covers spawn, `initialize` and the first `tools/list`, so a cold `uvx`/`npx` package download counts against it. A server launched through `npx`, `pnpx`, `bunx` or `uvx` without its own `connect_timeout` gets at least 120 seconds for that first download.\n"

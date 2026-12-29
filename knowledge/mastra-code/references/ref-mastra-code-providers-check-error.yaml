@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-check-error
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/custom-provider-check.ts
+  start: 106
+  end: 160
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/custom-provider-check.ts"
+excerpt: |-2
+  /** Why a check failed, in terms a user can act on. */
+  export interface CustomProviderCheckFailure {
+    kind: 'http' | 'network' | 'timeout' | 'redirect' | 'invalid_response';
+    /** One line, for example "HTTP 403 Forbidden from https://host/v1/models". */
+    message: string;
+    status?: number;
+    /** Upstream body excerpt as plain text, at most 1,000 characters. */
+    detail?: string;
+  }
+
+  /** The outcome of {@link listCustomProviderModels}. */
+  export type CustomProviderModelsResult =
+    | { ok: true; models: string[]; latencyMs: number }
+    | { ok: false; failure: CustomProviderCheckFailure; latencyMs: number };
+
+  /** The outcome of {@link testCustomProviderModel}. */
+  export type CustomProviderModelTestResult =
+    | { ok: true; reply: string; finishReason?: string; latencyMs: number }

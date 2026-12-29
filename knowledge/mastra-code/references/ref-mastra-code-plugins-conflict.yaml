@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-plugins-conflict
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/plugins/loader.ts
+  start: 389
+  end: 399
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/plugins/loader.ts"
+excerpt: |-2
+  function markToolConflicts(plugins: LoadedPlugin[]): LoadedPlugin[] {
+    const seen = new Map<string, string>();
+    return plugins.map(plugin => {
+      if (plugin.status !== 'active') return plugin;
+      const conflicts = plugin.toolNames.filter(toolName => seen.has(toolName));
+      for (const toolName of plugin.toolNames) {
+        if (!seen.has(toolName)) seen.set(toolName, plugin.id);
+      }
+      return conflicts.length > 0 ? { ...plugin, status: 'conflicted', conflicts } : plugin;
+    });
+  }

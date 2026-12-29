@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-skill-invocation
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/skill.rs
+  start: 837
+  end: 862
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/skill.rs"
+excerpt: |-
+  pub fn parse_invocation(input: &str) -> Option<SkillInvocation<'_>> {
+      let trimmed = input.trim();
+      let invocation = trimmed.strip_prefix('/')?;
+      let name_end = invocation
+          .find(char::is_whitespace)
+          .unwrap_or(invocation.len());
+      let name = &invocation[..name_end];
+      if name.is_empty()
+          || !name
+              .chars()
+              .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_'))
+      {
+          return None;
+      }

@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-config-load
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/settings.ts
+  start: 1253
+  end: 1279
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/settings.ts"
+excerpt: |-2
+  export function loadSettings(filePath: string = getSettingsPath()): GlobalSettings {
+    // One-time migration: move model data from auth.json into settings.json
+    migrateFromAuth(filePath);
+
+    if (!existsSync(filePath)) return rememberLoadedSettings(structuredClone(DEFAULTS));
+    try {
+      const raw = JSON.parse(readFileSync(filePath, 'utf-8'));
+      const rawCustomPacks: CustomPack[] = Array.isArray(raw.customModelPacks) ? raw.customModelPacks : [];
+      const modePackOverrides = parseModePackOverrides(raw.models?.modePackOverrides);
+      const experimentalAgentSetting = loadExperimentalAgentSetting(raw.experimentalAgent, filePath);
+      // Spread raw first to preserve unknown top-level keys (forward-compatibility),
+      // then overlay with parsed/typed fields so known keys are always correct.

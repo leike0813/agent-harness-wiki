@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-naming
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/tool.rs
+  start: 143
+  end: 171
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/tool.rs"
+excerpt: |-
+  const MAX_DISPATCH_NAME_LEN: usize = 64;
+
+  pub fn dispatch_name(server_name: &str, tool_name: &str) -> String {
+      let raw = format!("mcp__{}__{}", server_name, tool_name);
+      let mut name: String = raw
+          .chars()
+          .map(|c| {
+              if c.is_ascii_alphanumeric() || c == '_' {
+                  c
+              } else {
+                  '_'
+              }
+          })
+          .collect();

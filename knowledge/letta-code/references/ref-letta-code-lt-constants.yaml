@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-constants
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-transcript.ts
+  start: 17
+  end: 37
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-transcript.ts
+excerpt: |-
+  export const LOCAL_TRANSCRIPT_LEGACY_SCHEMA_VERSION = 1;
+  export const LOCAL_TRANSCRIPT_SCHEMA_VERSION = 2;
+  export const LOCAL_TRANSCRIPT_LEGACY_MESSAGE_FORMAT = "pi-ai-message-jsonl";
+  export const LOCAL_TRANSCRIPT_MESSAGE_FORMAT = "pi-session-entry-jsonl";
+  export const LOCAL_TRANSCRIPT_PROVIDER_STACK = "pi-ai";
+  export const LOCAL_TRANSCRIPT_TAIL_MAX_BYTES = 16 * 1024 * 1024;
+  const LOCAL_TRANSCRIPT_BYTES_PER_CONTEXT_TOKEN = 8;
+  const LEGACY_LOCAL_CONTEXT_WINDOW_LIMIT = 128000;
+
+  type LocalTranscriptSchemaVersion =
+    | typeof LOCAL_TRANSCRIPT_SCHEMA_VERSION
+    | typeof LOCAL_TRANSCRIPT_LEGACY_SCHEMA_VERSION;
+
+  export type LocalTranscriptMessageFormat =
+    | typeof LOCAL_TRANSCRIPT_MESSAGE_FORMAT
+    | typeof LOCAL_TRANSCRIPT_LEGACY_MESSAGE_FORMAT;
+
+  export interface LocalTranscriptManifest {

@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-steering
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 423
+  end: 520
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: "## Steering events\n\n### `message_submit`\n\nReceives JSON on stdin and may rewrite or block the submitted text.\n\n```json\n{\n  \"event\": \"message_submit\",\n  \"text\": \"original user text\",\n  \"text_bytes\": 18,\n  \"text_original_bytes\": 18,\n  \"text_truncated\": false,\n  \"session_id\": \"sess_12345678\",\n  \"workspace\": \"/path/to/workspace\",\n  \"mode\": \"ACT\",\n  \"model\": \"deepseek-chat\",\n  \"total_tokens\": 1234\n}\n```\n\nThe complete serialized stdin document is capped at 32 KiB. `text` is the\nlargest deterministic UTF-8 prefix that fits after JSON escaping and bounded\nmetadata are included. `text_original_bytes` records the producer's full byte\nlength, `text_bytes` records the retained prefix, and `text_truncated` states\nwhether they differ. This same boundary applies to immediate input, restored\n"

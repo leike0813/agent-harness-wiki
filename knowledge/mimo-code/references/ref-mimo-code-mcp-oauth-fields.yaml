@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-oauth-fields
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/mcp.ts
+  start: 39
+  end: 49
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/mcp.ts"
+excerpt: |2-
+  export class OAuth extends Schema.Class<OAuth>("McpOAuthConfig")({
+    clientId: Schema.optional(Schema.String).annotate({
+      description: "OAuth client ID. If not provided, dynamic client registration (RFC 7591) will be attempted.",
+    }),
+    clientSecret: Schema.optional(Schema.String).annotate({
+      description: "OAuth client secret (if required by the authorization server)",
+    }),
+    scope: Schema.optional(Schema.String).annotate({ description: "OAuth scopes to request during authorization" }),
+    redirectUri: Schema.optional(Schema.String).annotate({
+      description: "OAuth redirect URI (default: http://127.0.0.1:19876/mcp/oauth/callback).",
+    }),

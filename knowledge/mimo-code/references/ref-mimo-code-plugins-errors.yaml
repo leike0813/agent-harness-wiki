@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-plugins-errors
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/plugin/index.ts
+  start: 306
+  end: 319
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/plugin/index.ts"
+excerpt: |2-
+                error(candidate, _retry, stage, error, resolved) {
+                  const spec = candidate.plan.spec
+                  const cause = error instanceof Error ? (error.cause ?? error) : error
+                  const message = stage === "load" ? errorMessage(error) : errorMessage(cause)
+  
+                  if (stage === "install") {
+                    const parsed = parsePluginSpecifier(spec)
+                    log.error("failed to install plugin", { pkg: parsed.pkg, version: parsed.version, error: message })
+                    publishPluginError(`Failed to install plugin ${parsed.pkg}@${parsed.version}: ${message}`)
+                    return
+                  }
+  
+                  if (stage === "compatibility") {
+                    log.warn("plugin incompatible", { path: spec, error: message })

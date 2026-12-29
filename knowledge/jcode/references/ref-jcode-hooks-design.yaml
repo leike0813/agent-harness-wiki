@@ -1,0 +1,18 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-hooks-design
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 277
+  end: 284
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/docs/HOOKS.md"
+excerpt: |-
+  ## Design notes
+
+  - Hook lookups are config-driven and re-read on config reload; you can add or
+    change hooks without restarting jcode.
+  - Hot paths (`pre_tool`/`post_tool`) check whether a hook is configured before
+    building any payload, so unconfigured hooks cost ~nothing.

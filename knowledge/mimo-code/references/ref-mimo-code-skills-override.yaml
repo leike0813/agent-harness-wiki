@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-override
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/skill/index.ts
+  start: 303
+  end: 320
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/skill/index.ts"
+excerpt: |2-
+          const isBundled = discovered.bundledRoots.some((root) => match.startsWith(root))
+          const existing = skills[frontmatter.data.name]
+          if (existing) {
+            // User overrides always win: bundled must not overwrite non-bundled
+            if (isBundled && !existing.bundled) return
+            if (!isBundled && existing.bundled) {
+              log.info("user skill overrides bundled", { name: frontmatter.data.name, location: match })
+            } else {
+              log.warn("duplicate skill name", {
+                name: frontmatter.data.name,
+                existing: existing.location,
+                duplicate: match,
+              })
+            }
+          }
+  
+          skills[frontmatter.data.name] = {
+            name: frontmatter.data.name,

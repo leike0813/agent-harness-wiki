@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-command
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/tui/src/tui/commands/hooks.ts
+  start: 11
+  end: 53
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/tui/src/tui/commands/hooks.ts"
+excerpt: |-2
+    const subcommand = args[0];
+    if (subcommand === 'reload') {
+      hm.reload();
+      ctx.showInfo('Hooks config reloaded.');
+      return;
+    }
+
+    const paths = hm.getConfigPaths();
+
+    if (!hm.hasHooks()) {
+      ctx.showInfo(
+        `No hooks configured.\n\n` +
+          `Add hooks to:\n` +
+          `  ${paths.project} (project)\n` +
+          `  ${paths.global} (global)\n\n` +
+          `Example hooks.json:\n` +
+          `  {\n` +
+          `    "PreToolUse": [{\n` +
+          `      "type": "command",\n` +
+          `      "command": "echo 'tool called'",\n` +
+          `      "matcher": { "tool_name": "execute_command" }\n` +
+          `    }]\n` +
+          `  }`,
+      );
+      return;
+    }
+
+    const hookConfig = hm.getConfig();
+    const lines: string[] = [`Hooks Configuration:`];

@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-delete
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/api.zig
+  start: 558
+  end: 566
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/api.zig"
+excerpt: |-
+      /// Deletes a session and the children it owns. Busy if any is open.
+      /// Order per session (`tests/tla/session_manager/Catalog.tla`): children first, then the
+      /// rename to `.trash`, the index tombstone, and the purge. fx removes
+      /// the matching terminal folders (D13).
+      pub fn delete(m: *Manager, id: []const u8) DeleteError!void {
+          try checkId(id);
+          if (!try readyToRead(m)) return error.NotFound;

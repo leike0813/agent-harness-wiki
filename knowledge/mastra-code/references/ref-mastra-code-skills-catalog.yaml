@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-catalog
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/processors/processors/skills.ts
+  start: 169
+  end: 188
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/processors/processors/skills.ts"
+excerpt: |-2
+  export function formatSkillsCatalog(entries: SkillCatalogEntry[], format: SkillFormat = 'xml'): string {
+    const sorted = [...entries].sort((a, b) => a.name.localeCompare(b.name));
+
+    switch (format) {
+      case 'xml': {
+        const skillsXml = sorted
+          .map(
+            entry => `  <skill>
+      <name>${escapeXml(entry.name)}</name>
+      <description>${escapeXml(entry.description)}</description>
+      <location>${escapeXml(entry.location)}</location>
+      <source>${escapeXml(entry.source)}</source>
+    </skill>`,
+          )
+          .join('\n');
+
+        return `<available_skills>
+  ${skillsXml}
+  </available_skills>`;
+      }

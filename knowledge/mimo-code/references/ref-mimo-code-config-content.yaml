@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-content
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/config.ts
+  start: 865
+  end: 872
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/config.ts"
+excerpt: |2-
+          if (process.env.MIMOCODE_CONFIG_CONTENT) {
+            const source = "MIMOCODE_CONFIG_CONTENT"
+            const next = yield* loadConfig(process.env.MIMOCODE_CONFIG_CONTENT, {
+              dir: ctx.directory,
+              source,
+            })
+            yield* merge(source, next, "local")
+            log.debug("loaded custom config from MIMOCODE_CONFIG_CONTENT")

@@ -1,0 +1,38 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-env
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 308
+  end: 333
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: '## Environment variables
+
+
+  Every hook receives the subset of these that applies to its event. The
+
+  `DEEPSEEK_` prefix is retained for compatibility with hooks written before the
+
+  rebrand.
+
+
+  | Variable | Set for | Notes |
+
+  | --- | --- | --- |
+
+  | `DEEPSEEK_SESSION_ID` | every event except `shell_env` | `sess_xxxxxxxx`, stable for the whole session |
+
+  | `DEEPSEEK_WORKSPACE` | every event except `shell_env` | absolute workspace path |
+
+  | `DEEPSEEK_MODEL` | every event except `shell_env` | active model id |
+
+  | `DEEPSEEK_MODE` | every event except `shell_env` | see the mode-spelling note below |
+
+  | `DEEPSEEK_TOTAL_TOKENS` | UI-fired events | session token total at fire time |
+
+  | `DEEPSEEK_MESSAGE` | `message_submit`, `subagent_*` | truncated at 5 000 bytes with a `...[truncated]` marker |
+
+  '

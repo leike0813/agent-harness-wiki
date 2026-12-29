@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-memory-dirs
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/client-skills.ts
+  start: 266
+  end: 288
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/client-skills.ts
+excerpt: |-
+  function getMemorySkillsDirs(agentId?: string): string[] {
+    const dirs = new Set<string>();
+
+    const scopedMemoryDir = resolveScopedMemoryDir({ agentId });
+    if (
+      scopedMemoryDir &&
+      scopedMemoryDir.trim().length > 0 &&
+      existsSync(scopedMemoryDir)
+    ) {
+      dirs.add(join(scopedMemoryDir.trim(), "skills"));
+    } else {
+      const fallbackMemoryDir = (
+        process.env.LETTA_MEMORY_DIR ||
+        process.env.MEMORY_DIR ||
+        ""
+      ).trim();
+      if (fallbackMemoryDir) {
+        dirs.add(join(fallbackMemoryDir, "skills"));
+      }
+    }
+
+    return Array.from(dirs);
+  }

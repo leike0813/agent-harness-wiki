@@ -1,0 +1,49 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-providers-config
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/CONFIGURATION.md
+  start: 811
+  end: 900
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/CONFIGURATION.md
+excerpt: '### Custom OpenAI-Compatible Gateways
+
+
+  For a single third-party service that implements the OpenAI Chat Completions
+
+  API, the simplest setup is the built-in `openai` provider name pointed at the
+
+  gateway:
+
+
+  ```toml
+
+  provider = "openai"
+
+  default_text_model = "your-model-id"
+
+
+  [providers.openai]
+
+  api_key = "YOUR_OPENAI_COMPATIBLE_API_KEY"
+
+  base_url = "https://your-gateway.example/v1"
+
+  ```
+
+
+  Put the endpoint under `[providers.openai]`, not the legacy top-level
+
+  `base_url`, so the OpenAI-compatible provider receives it. `default_text_model`
+
+  is the model ID sent to the gateway; `[providers.openai].model` can be used as
+
+  the OpenAI-provider-specific override.
+
+
+  If you keep several OpenAI-compatible gateways, or need a stable name for an
+
+  '

@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-mcp-types
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/mcp/types.ts
+  start: 10
+  end: 60
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/mcp/types.ts"
+excerpt: |-2
+  export interface McpStdioServerConfig {
+    /** The command to launch the MCP server process */
+    command: string;
+    /** Arguments for the command */
+    args?: string[];
+    /** Working directory for the server process. Defaults to the parent process directory. */
+    cwd?: string;
+    /** Environment variables to set for the server process */
+    env?: Record<string, string>;
+    /**
+     * Opts this server into MCP Tasks (SEP-2663). When enabled, Mastra Code advertises the
+     * `io.modelcontextprotocol/tasks` extension, so the server may turn tool calls into
+     * long-running tasks that are polled until they finish. Pass an object to tune polling.
+     * Off by default. A tool call whose task needs user input fails, since Mastra Code cannot answer it.
+     *

@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-agents-actor-desc
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/tool/actor.txt
+  start: 1
+  end: 9
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/tool/actor.txt"
+excerpt: |2-
+  Launch a new actor (subagent) to handle complex, multi-step tasks autonomously.
+  
+  Use `spawn` by default. It returns an `actor_id` immediately. Launch independent work in parallel in the background and continue your own work.
+  Handle trivial lookups locally. The exception is `run`, which blocks for a tiny delegated lookup needed for your next decision.
+  
+  Wrap each action in an `operation` object. Always use IDs returned by previous calls, except for the fixed destination `main`.
+  Subagents report via their final response. When Actor is available, subagents can only use `send` to reach `main` or another subagent in the same session. Share IDs for direct coordination.
+  
+  ## Briefing

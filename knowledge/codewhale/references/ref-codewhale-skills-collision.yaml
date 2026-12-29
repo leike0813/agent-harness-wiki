@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-skills-collision
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/SKILLS.md
+  start: 55
+  end: 69
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/SKILLS.md
+excerpt: '
+
+  Configured `skills_dir` that is not one of the owned Codewhale roots stays
+
+  read-only. Discovery and the manager can list it; mutations still target owned
+
+  project/global roots only.
+
+
+  Within each scope, the owned `.codewhale/skills` root wins name collisions.
+
+  Project order is `.codewhale`, `.agents`, `.claude`, `.opencode`, `.cursor`, then
+
+  an opted-in flat `skills` root. Global order is `.codewhale`, `.agents`, `.claude`,
+
+  then legacy `.deepseek`. Project roots precede global roots. Shadowing warnings
+
+  name both copies, so install and update select the owned copy in that scope.
+
+
+  Every root inside the workspace — owned, compatible, or a configured
+
+  `skills_dir` that resolves there — loads only once the workspace is trusted
+
+  '

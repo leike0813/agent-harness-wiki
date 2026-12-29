@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-matcher
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/loader.ts
+  start: 111
+  end: 133
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/loader.ts
+excerpt: |
+  export function matchesTool(pattern: string, toolName: string): boolean {
+    if (!pattern || pattern === "*") {
+      return true;
+    }
+
+    try {
+      const regex = new RegExp(`^(?:${pattern})$`);
+      return (
+        regex.test(toolName) ||
+        subagentToolAliases(toolName).some((alias) => regex.test(alias))
+      );
+    } catch (error) {
+      debugLog(
+        "hooks",
+        `matchesTool: Invalid regex pattern "${pattern}", falling back to exact match`,
+        error,
+      );
+      return (
+        pattern === toolName || subagentToolAliases(toolName).includes(pattern)
+      );
+    }
+  }

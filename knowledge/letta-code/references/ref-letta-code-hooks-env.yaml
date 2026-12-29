@@ -1,0 +1,42 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-env
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/executor.ts
+  start: 48
+  end: 88
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/executor.ts
+excerpt: |-
+  function trySpawnWithLauncher(
+    launcher: string[],
+    workingDirectory: string,
+    input: HookInput,
+  ): ChildProcess {
+    const [executable, ...args] = launcher;
+    if (!executable) {
+      throw new Error("Empty launcher");
+    }
+
+    const agentId = "agent_id" in input ? input.agent_id : undefined;
+
+    const {
+      LETTA_AGENT_ID: _lettaAgentId,
+      AGENT_ID: _agentId,
+      LETTA_CONVERSATION_ID: _lettaConversationId,
+      CONVERSATION_ID: _conversationId,
+      LETTA_MEMORY_DIR: _lettaMemoryDir,
+      MEMORY_DIR: _memoryDir,
+      USER_CWD: _userCwd,
+      LETTA_WORKING_DIR: _lettaWorkingDir,
+      ...parentEnv
+    } = process.env;
+
+    return spawn(executable, args, {
+      cwd: workingDirectory,
+      env: {
+        ...parentEnv,
+        LETTA_HOOK_EVENT: input.event_type,
+        LETTA_WORKING_DIR: workingDirectory,

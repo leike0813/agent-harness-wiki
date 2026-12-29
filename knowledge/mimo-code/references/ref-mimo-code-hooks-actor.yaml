@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-hooks-actor
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/plugin/index.ts
+  start: 514
+  end: 533
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/plugin/index.ts"
+excerpt: |2-
+      const aggregateDecision = (
+        input: ActorPreStopInput | ActorPostStopInput,
+        eventName: "actor.preStop" | "actor.postStop",
+      ) =>
+        Effect.gen(function* () {
+          const s = yield* InstanceState.get(state)
+          const fh = yield* freshFileHooks
+          const reasons: string[] = []
+          const pluginNames: string[] = []
+          const hookIDs: string[] = []
+          let anyContinue = false
+  
+          for (const entry of [...(s.hooksWithMeta ?? []), ...(fh.meta ?? [])]) {
+            const hook = entry?.hook
+            if (!isHookObject(hook)) continue
+            const reg = hook[eventName]
+            if (!reg) continue
+  
+            const fn = typeof reg === "function" ? reg : reg.run
+            const matcher: ActorMatcher | undefined =

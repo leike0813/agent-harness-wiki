@@ -1,0 +1,46 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-config-types
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/types.ts
+  start: 18
+  end: 75
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/types.ts
+excerpt: |-
+  export interface CommandHookConfig {
+    type: "command";
+    command: string;
+    timeout?: number;
+    quiet?: boolean;
+  }
+
+  export interface PromptHookConfig {
+    type: "prompt";
+    prompt: string;
+    model?: string;
+    timeout?: number;
+    quiet?: boolean;
+  }
+
+  export const PROMPT_ARGUMENTS_PLACEHOLDER = "$ARGUMENTS";
+
+  export const PROMPT_HOOK_SUPPORTED_EVENTS: Set<HookEvent> = new Set([
+    "PreToolUse",
+    "PostToolUse",
+    "PostToolUseFailure",
+    "PermissionRequest",
+    "UserPromptSubmit",
+    "Stop",
+    "SubagentStop",
+  ]);
+
+  export function supportsPromptHooks(event: HookEvent): boolean {
+    return PROMPT_HOOK_SUPPORTED_EVENTS.has(event);
+  }
+
+  export type HookCommand = CommandHookConfig | PromptHookConfig;
+
+  export function isCommandHook(hook: HookCommand): hook is CommandHookConfig {

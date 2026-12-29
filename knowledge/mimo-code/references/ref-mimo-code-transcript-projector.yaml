@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-projector
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/projectors.ts
+  start: 140
+  end: 162
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/projectors.ts"
+excerpt: |2-
+        db.insert(MessageTable)
+          .values({
+            id,
+            session_id: sessionID,
+            agent_id: agentID ?? "main",
+            time_created,
+            data: rest,
+          })
+          .onConflictDoUpdate({ target: MessageTable.id, set: { agent_id: agentID ?? "main", data: rest } })
+          .run()
+      } catch (err) {
+        if (!foreign(err)) throw err
+        log.warn("ignored late message update", { messageID: id, sessionID })
+      }
+    }),
+  
+    SyncEvent.project(MessageV2.Event.Removed, (db, data) => {
+      MessageV2.Event.Removed.schema.parse(data)
+      assertMessageOwner(db, data.sessionID, data.messageID)
+      db.delete(MessageTable)
+        .where(and(eq(MessageTable.id, data.messageID), eq(MessageTable.session_id, data.sessionID)))
+        .run()
+    }),

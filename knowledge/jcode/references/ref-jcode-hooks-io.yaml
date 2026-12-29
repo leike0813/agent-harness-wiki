@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-hooks-io
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 126
+  end: 199
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/docs/HOOKS.md"
+excerpt: |-
+  ## Feedback hook: `post_tool_feedback`
+
+  `post_tool_feedback` runs **synchronously after every successful tool call**
+  and can add text to the result the model sees. It gets the same env fields as
+  `post_tool` plus the full tool input JSON on stdin.
+
+  - Trimmed **stdout** is appended to the tool result under a
+    `[post_tool_feedback]` marker (capped at 8 KB per hook). Empty stdout adds
+    nothing.

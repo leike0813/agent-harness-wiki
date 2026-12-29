@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-plugins-spec
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/plugin/shared.ts
+  start: 20
+  end: 40
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/plugin/shared.ts"
+excerpt: |2-
+  }
+  
+  export function parsePluginSpecifier(spec: string) {
+    const hit = parse(spec)
+    if (hit?.type === "alias" && !hit.name) {
+      const sub = (hit as npa.AliasResult).subSpec
+      if (sub?.name) {
+        const version = !sub.rawSpec || sub.rawSpec === "*" ? "latest" : sub.rawSpec
+        return { pkg: sub.name, version }
+      }
+    }
+    if (!hit?.name) return { pkg: spec, version: "" }
+    if (hit.raw === hit.name) return { pkg: hit.name, version: "latest" }
+    return { pkg: hit.name, version: hit.rawSpec }
+  }
+  
+  export type PluginSource = "file" | "npm"
+  export type PluginKind = "server" | "tui"
+  type PluginMode = "strict" | "detect"
+  
+  export type PluginPackage = {

@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-cache
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/schema_cache.rs
+  start: 1
+  end: 20
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/schema_cache.rs"
+excerpt: |-
+  //! Disk cache of MCP tool schemas (`~/.jcode/mcp-schema-cache.json`).
+  //!
+  //! MCP servers connect on a background task and only expose their tool
+  //! schemas after a JSON-RPC `initialize` + `tools/list` round-trip. That means
+  //! a freshly spawned session cannot advertise any `mcp__*` tools until those
+  //! handshakes finish, forcing either a blocking startup or a late tool-snapshot
+  //! rebuild (an intentional provider prompt-cache miss; see #206).

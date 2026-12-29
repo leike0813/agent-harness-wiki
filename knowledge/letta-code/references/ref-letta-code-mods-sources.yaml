@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mods-sources
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mods/mod-sources.ts
+  start: 32
+  end: 96
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mods/mod-sources.ts
+excerpt: |-
+  function listModFiles(directory: string): string[] {
+    if (!existsSync(directory)) return [];
+
+    return readdirSync(directory, { withFileTypes: true })
+      .filter((entry) => {
+        if (!entry.isFile()) return false;
+        if (entry.name.startsWith(".")) return false;
+        return isModFileExtension(path.extname(entry.name));
+      })
+      .map((entry) => path.join(directory, entry.name))
+      .sort((a, b) => a.localeCompare(b));
+  }
+
+  export function resolveLocalModSources(
+    options: ResolveLocalModSourcesOptions = {},
+  ): LocalModSource[] {
+    const globalModsDirectory =
+      options.globalModsDirectory ?? getGlobalModsDirectory();
+    const legacyGlobalExtensionsDirectory =
+      options.legacyGlobalExtensionsDirectory ??
+      (options.globalModsDirectory
+        ? undefined

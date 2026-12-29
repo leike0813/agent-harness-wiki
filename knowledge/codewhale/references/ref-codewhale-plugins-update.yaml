@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-plugins-update
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/PLUGINS.md
+  start: 289
+  end: 339
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/PLUGINS.md
+excerpt: "## Update and uninstall\n\n```text\n/plugin update <name>      # re-download, byte-compare, atomic swap if changed\n/plugin disable <name>     # required before uninstall\n/plugin uninstall <name>   # deletes the bundle and prunes its state entry\n```\n\n- `update` re-downloads the recorded source. Identical bytes are a no-op; a\n  changed bundle is swapped atomically and its trust receipt is automatically\n  invalidated (the hash no longer matches), so re-review is forced before the\n  plugin can activate again. For a local install, it stages a fresh copy of the\n  recorded source directory; keep that authoring directory available. Editing\n  the installed copy does not update its source. See the\n  [local authoring loop](PLUGIN_AUTHORING.md#4-iterate-and-review-changes).\n"

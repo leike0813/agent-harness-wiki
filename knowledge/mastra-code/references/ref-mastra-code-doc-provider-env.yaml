@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-provider-env
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "API keys"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  ### API keys
+
+  Run `/connect`, select **Sign in with an API key**, and choose a provider to store a key. You can also set API key environment variables. Mastra Code detects them on startup:
+
+  ```sh
+  export ANTHROPIC_API_KEY=sk-ant-...
+  export OPENAI_API_KEY=sk-...
+  export GOOGLE_API_KEY=...
+  export DEEPSEEK_API_KEY=...
+  export CEREBRAS_API_KEY=...
+  export KIMI_API_KEY=...
+  ```
+
+  Mastra Code uses Mastra's [model router](https://mastra.ai/models), which routes requests to the correct provider based on the model ID and available API keys. No OAuth login is required when using API keys.

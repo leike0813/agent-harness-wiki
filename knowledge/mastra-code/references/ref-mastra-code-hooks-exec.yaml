@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-exec
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/hooks/executor.ts
+  start: 12
+  end: 34
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/hooks/executor.ts"
+excerpt: |-2
+  export async function executeHook(hook: HookDefinition, stdinPayload: HookStdin): Promise<HookResult> {
+    const timeout = hook.timeout ?? DEFAULT_TIMEOUT;
+    const startTime = Date.now();
+
+    return new Promise<HookResult>(resolve => {
+      const isWindows = process.platform === 'win32';
+      const shell = isWindows ? 'cmd' : '/bin/sh';
+      const shellArgs = isWindows ? ['/c', hook.command] : ['-c', hook.command];
+
+      const child = spawn(shell, shellArgs, {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        cwd: stdinPayload.cwd,
+        // Without this, Node's default Windows argument escaping re-quotes
+        // hook.command before cmd.exe ever sees it, so a quoted path (or any
+        // path containing spaces) reaches the child process with literal "

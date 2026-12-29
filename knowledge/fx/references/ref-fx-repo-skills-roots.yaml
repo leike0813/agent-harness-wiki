@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-skills-roots
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/builtins/skills.zig
+  start: 19
+  end: 37
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/builtins/skills.zig"
+excerpt: |-
+  /// home, in precedence order: fx's own folder, then the `.agents` folder of
+  /// the Agent Skills standard. fx reads no other tool's folder.
+  const workspace_roots = [_]RootSpec{
+      .{ .source = .workspace_fx, .path = ".fx/skills" },
+      .{ .source = .workspace_agents, .path = ".agents/skills" },
+  };
+
+  /// Home-relative roots scanned after the managed install root.
+  const global_roots = [_]RootSpec{
+      .{ .source = .global_agents, .path = ".agents/skills" },
+  };
+
+  pub const root_policy: skill_contract.RootPolicy = .{
+      .workspace_roots = &workspace_roots,
+      .managed_root_source = .global_fx,
+      .global_roots = &global_roots,
+  };

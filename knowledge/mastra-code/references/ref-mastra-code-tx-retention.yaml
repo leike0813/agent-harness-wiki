@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-retention
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/utils/storage-maintenance.ts
+  start: 40
+  end: 55
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/utils/storage-maintenance.ts"
+excerpt: |-2
+  export const DEFAULT_RETENTION: RetentionConfig = {
+    memory: {
+      messages: { maxAge: '90d' },
+      threads: { maxAge: '90d' },
+    },
+    observability: {
+      spans: { maxAge: '14d' },
+      logs: { maxAge: '14d' },
+    },
+    scores: {
+      scorers: { maxAge: '30d' },
+    },
+    workflows: {
+      workflowSnapshot: { maxAge: '30d' },
+    },
+  };

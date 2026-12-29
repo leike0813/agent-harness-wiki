@@ -1,0 +1,38 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-agents-parse
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/subagents/index.ts
+  start: 278
+  end: 332
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/subagents/index.ts
+excerpt: |-
+  function parseSubagentContent(
+    content: string,
+    options: ParseSubagentContentOptions = {},
+  ): SubagentConfig {
+    const { frontmatter, body } = parseFrontmatter(content);
+
+    const nameValidation = validateFrontmatter(frontmatter, {
+      requireDescription: false,
+    });
+    if (!nameValidation.valid) {
+      throw new Error(nameValidation.errors.join("; "));
+    }
+
+    const name = frontmatter.name as string;
+    const isBodyless = body.trim().length === 0;
+
+    if (isBodyless) {
+      const inherited = options.inheritedConfigs?.[name];
+      if (!inherited) {
+        throw new Error(
+          `Bodyless subagent overlay "${name}" requires an existing lower-precedence config`,
+        );
+      }
+
+      return applySubagentOverlay(inherited, frontmatter, options.modelSource);
+    }

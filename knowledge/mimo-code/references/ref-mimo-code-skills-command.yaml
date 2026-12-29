@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-command
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/command/index.ts
+  start: 293
+  end: 311
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/command/index.ts"
+excerpt: |2-
+      // Skills are rescanned on every lookup so a skill added on disk is listed
+      // and runnable without a restart. MCP prompts override built-in and config
+      // commands of the same name; skills never override anything.
+      const current = Effect.fnUntraced(function* () {
+        const s = yield* InstanceState.get(state)
+        yield* skill.refresh()
+        const commands: Record<string, Info> = { ...s.commands, ...s.mcp }
+        for (const item of yield* skill.all()) {
+          if (commands[item.name]) continue
+          commands[item.name] = {
+            name: item.name,
+            description: item.description,
+            source: "skill",
+            bundled: item.bundled,
+            get template() {
+              return item.content
+            },
+            hints: [],
+          }

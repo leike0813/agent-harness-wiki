@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-oauth-auto
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mcp-runtime.ts
+  start: 102
+  end: 125
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mcp-runtime.ts
+excerpt: |-
+  async function oauthSessionForConfig(
+    agentId: string,
+    config: McpServerConfig,
+    options: ReplaceClientMcpServersOptions,
+  ) {
+    if (config.transport !== "http" && config.transport !== "sse")
+      return undefined;
+    if (hasAuthorizationHeader(config.headers)) return undefined;
+    return createMcpOAuthSession(agentId, config.name, config.url, {
+      interactive: options.interactiveOAuth === true,
+      ...(options.onStatus
+        ? {
+            onStatus: (message) =>
+              options.onStatus?.(`${config.name}: ${message}`),
+          }
+        : {}),
+    });
+  }
+
+  function hasAuthorizationHeader(headers?: Record<string, string>): boolean {
+    return Object.keys(headers ?? {}).some(
+      (name) => name.toLowerCase() === "authorization",
+    );
+  }

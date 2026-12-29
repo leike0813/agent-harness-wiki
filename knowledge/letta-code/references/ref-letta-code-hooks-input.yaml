@@ -1,0 +1,43 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-input
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/types.ts
+  start: 115
+  end: 170
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/types.ts
+excerpt: |-
+  export interface HookInputBase {
+    event_type: HookEvent;
+    working_directory: string;
+    session_id?: string;
+  }
+
+  export interface PreToolUseHookInput extends HookInputBase {
+    event_type: "PreToolUse";
+    tool_name: string;
+    tool_input: Record<string, unknown>;
+    tool_call_id?: string;
+    agent_id?: string;
+  }
+
+  export interface PostToolUseHookInput extends HookInputBase {
+    event_type: "PostToolUse";
+    tool_name: string;
+    tool_input: Record<string, unknown>;
+    tool_call_id?: string;
+    tool_result?: {
+      status: "success" | "error";
+      output?: string;
+    };
+    agent_id?: string;
+    preceding_reasoning?: string;
+    preceding_assistant_message?: string;
+  }
+
+  export interface PostToolUseFailureHookInput extends HookInputBase {
+    event_type: "PostToolUseFailure";
+    tool_name: string;

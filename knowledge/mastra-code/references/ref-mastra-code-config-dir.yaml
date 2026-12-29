@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-config-dir
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/constants.ts
+  start: 4
+  end: 27
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/constants.ts"
+excerpt: |-2
+  // Default config directory name used for all project-level and global config paths.
+  export const DEFAULT_CONFIG_DIR = '.mastracode';
+
+  /**
+   * Validate that a configDirName is a safe single directory name.
+   * Rejects absolute paths, path separators, and traversal components.
+   */
+  export function validateConfigDirName(configDirName: string): void {
+    if (configDirName.trim().length === 0) {
+      throw new Error('configDirName must be a non-empty directory name');
+    }
+
+    if (
+      path.isAbsolute(configDirName) ||
+      configDirName.includes('/') ||
+      configDirName.includes('\\') ||
+      configDirName === '..' ||
+      configDirName === '.'
+    ) {
+      throw new Error(
+        `configDirName must be a single directory name without path separators or traversal components, got: "${configDirName}"`,

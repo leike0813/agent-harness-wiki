@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-skills-frontmatter-keys
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/skill-install/src/frontmatter.rs
+  start: 130
+  end: 170
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/skill-install/src/frontmatter.rs
+excerpt: "    let mut keys: Vec<_> = metadata.keys().collect();\n    keys.sort();\n    for key in keys {\n        if key.starts_with(\"metadata.\") || key.starts_with(\"x-\") || key.starts_with(\"description_\")\n        {\n            continue;\n        }\n        let warning = match key.as_str() {\n            \"name\" | \"description\" | \"invocation\" | \"aliases-for\" | \"license\" | \"compatibility\"\n            | \"metadata\" | \"when_to_use\" | \"argument-hint\" => None,\n            \"disable-model-invocation\"\n            | \"user-invocable\"\n            | \"allow_implicit_invocation\"\n            | \"explicit_only\" => {\n                if parse_frontmatter_bool(&metadata[key]).is_none() {\n                    let warning = format!(\"invalid boolean `{key}`; invocation fails closed\");\n"

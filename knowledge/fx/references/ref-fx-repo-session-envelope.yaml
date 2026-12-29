@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-envelope
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/schema.zig
+  start: 1
+  end: 8
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/schema.zig"
+excerpt: |-
+  //! The line envelope owned by the manager.
+  //!
+  //! Every line starts with the same header, in this exact order:
+  //!   {"v":1,"seq":7,"ts":1727400000000,"kind":"turn_committed"
+  //! Kind fields follow, then `,"crc":"........"}` and a newline (log.zig).
+  //! Because the manager writes the header in one canonical form, it is parsed
+  //! positionally: no JSON parser runs on the hot path.

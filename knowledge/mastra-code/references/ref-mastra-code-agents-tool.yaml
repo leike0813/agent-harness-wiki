@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-agents-tool
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/agent-controller/tools.ts
+  start: 121
+  end: 165
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/agent-controller/tools.ts"
+excerpt: |-2
+  export function createSubagentTool(opts: CreateSubagentToolOptions) {
+    const { subagents, resolveModel, controllerTools, fallbackModelId, mastra } = opts;
+
+    if (subagents.length === 0) {
+      throw new Error('createSubagentTool requires at least one subagent');
+    }
+
+    const subagentIds = subagents.map(s => s.id);
+
+    const typeDescriptions = subagents.map(s => `- **${s.id}** (${s.name}): ${s.description}`).join('\n');
+
+    return createTool({
+      id: 'subagent',
+      description: `Delegate a focused task to a specialized subagent. The subagent runs independently with a constrained toolset, then returns its findings as text.
+
+  Available agent types:
+  ${typeDescriptions}

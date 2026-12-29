@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mods-manifest
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mods/package-manifest.ts
+  start: 6
+  end: 20
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mods/package-manifest.ts
+excerpt: |-
+  export const LETTA_PACKAGE_MANIFEST_VERSION = 1;
+
+  export type LettaPackageCapability = ModCapabilityId;
+
+  export interface LettaPackageEngines {
+    lettaCodeCli?: string;
+    lettaCodeDesktop?: string;
+  }
+
+  export interface LettaPackageManifest {
+    manifestVersion: typeof LETTA_PACKAGE_MANIFEST_VERSION;
+    mods: string[];
+    capabilities?: LettaPackageCapability[];
+    engines?: LettaPackageEngines;
+  }

@@ -1,0 +1,22 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-lifecycle
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/session.zig
+  start: 1
+  end: 11
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/session.zig"
+excerpt: |-
+  //! L2: one session and its lifecycle.
+  //!
+  //! - `openNew` touches nothing on disk. `set` lines are held in memory until
+  //!   the first `turn_started`, which publishes the session (D2).
+  //! - `append` assigns seq and ts under the Session mutex, checks the batch
+  //!   with the pure rules in fold.zig, writes it with one call, and syncs
+  //!   after the unlock when the batch holds a durable-class event (D3).
+  //! - `openResume` takes the flock, cuts a torn tail, folds from the newest
+  //!   snapshot, and repairs what a crash left open (D1).
+  //! - `close` interrupts an open turn, appends `closed`, syncs, unlocks.

@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-order
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/skills.ts
+  start: 193
+  end: 247
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/skills.ts
+excerpt: |-
+  export async function discoverSkills(
+    projectSkillsPath: string = join(process.cwd(), SKILLS_DIR),
+    agentId?: string,
+    options?: SkillDiscoveryOptions,
+  ): Promise<SkillDiscoveryResult> {
+    const allErrors: SkillDiscoveryError[] = [];
+    const skillsById = new Map<string, Skill>();
+    const sourceSet = new Set(options?.sources ?? ALL_SKILL_SOURCES);
+    const includeSource = (source: SkillSource) => sourceSet.has(source);
+
+    if (includeSource("bundled") && !options?.skipBundled) {
+      const bundledSkills = await getBundledSkills();
+      for (const skill of bundledSkills) {
+        skillsById.set(skill.id, skill);
+      }
+    }
+
+    if (includeSource("global")) {
+      const globalResult = await discoverSkillsFromDir(
+        getGlobalSkillsDir(),
+        "global",
+      );

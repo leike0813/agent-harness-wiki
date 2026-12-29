@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-config-reload
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/config.rs
+  start: 306
+  end: 340
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/config.rs"
+excerpt: |-
+  pub fn config() -> &'static Config {
+      let now = Instant::now();
+      if let Ok(cache) = CONFIG_CACHE.read()
+          && !cache.force_reload
+          && now.duration_since(cache.last_checked) < CONFIG_CACHE_CHECK_INTERVAL
+      {
+          return cache.config;
+      }
+
+      let mut reload_reason = None;
+      let mut changed_default_route = None;

@@ -1,0 +1,53 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-config-managed
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/CONFIGURATION.md
+  start: 4493
+  end: 4527
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/CONFIGURATION.md
+excerpt: '## Managed Configuration and Requirements
+
+
+  codewhale supports a policy layering model:
+
+
+  1. user config + profile + env overrides
+
+  2. managed config (if present)
+
+  3. requirements validation (if present)
+
+
+  By default on Unix:
+
+  - managed config: `/etc/codewhale/managed_config.toml`
+
+  - requirements: `/etc/codewhale/requirements.toml`
+
+
+  On Windows the default directory is `%ProgramData%\Codewhale`. Legacy
+
+  `/etc/deepseek/` files are not read; administrators move them to the canonical
+
+  directory.
+
+
+  Requirements file shape:
+
+
+  ```toml
+
+  allowed_approval_policies = ["on-request", "untrusted", "never"]
+
+  allowed_sandbox_modes = ["read-only", "workspace-write"]
+
+  ```
+
+
+  If configured values violate requirements, startup fails with a descriptive error.
+
+  '

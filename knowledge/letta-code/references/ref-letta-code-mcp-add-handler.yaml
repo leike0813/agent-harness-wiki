@@ -1,0 +1,40 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-add-handler
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/cli/commands/mcp.ts
+  start: 337
+  end: 400
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/cli/commands/mcp.ts
+excerpt: |2-
+      } else {
+        if (!args.url) throw new Error("URL is required for HTTP/SSE");
+        config = {
+          name: args.name,
+          transport: args.transport,
+          url: args.url,
+          ...(Object.keys(headers).length > 0 ? { headers } : {}),
+        };
+      }
+
+      const configs = [...existing, config];
+      runtimeReplaced = true;
+      const states = await replaceClientMcpServers(ctx.agentId, configs, {
+        interactiveOAuth: true,
+        onStatus: (status) =>
+          updateCommandResult(
+            ctx.buffersRef,
+            ctx.refreshDerived,
+            cmdId,
+            msg,
+            status,
+            false,
+            "running",
+          ),
+      });
+      const state = states.find(
+        (candidate) => candidate.config.name === args.name,
+      );

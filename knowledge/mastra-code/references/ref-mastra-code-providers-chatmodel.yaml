@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-chatmodel
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/custom-provider-check.ts
+  start: 81
+  end: 104
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/custom-provider-check.ts"
+excerpt: |-2
+  export function createCustomProviderChatModel(args: {
+    providerId: string;
+    connection: CustomProviderConnection;
+    modelId: string;
+    requestHeaders?: Record<string, string>;
+  }): CustomProviderChatModel {
+    return buildChatModel(args, fetchWithoutRedirects);
+  }
+
+  /** {@link createCustomProviderChatModel} with the `fetch` to call through, so the model test can cap what it reads. */
+  function buildChatModel(
+    args: Parameters<typeof createCustomProviderChatModel>[0],
+    fetchImpl: typeof fetch,
+  ): CustomProviderChatModel {
+    // The key never goes in `apiKey`: the AI SDK writes that header first, where
+    // a custom header of the same name would replace it.
+    const provider = createOpenAICompatible({
+      name: args.providerId,
+      baseURL: args.connection.url,

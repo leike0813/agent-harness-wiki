@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-mcp-oauth
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/mcp/config.ts
+  start: 401
+  end: 430
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/mcp/config.ts"
+excerpt: |-2
+    // `callbackPort` is a shorthand for a loopback redirect URL. It synthesizes
+    // `http://localhost:<port>/callback` — the convention Claude Code and Codex
+    // emit — so those clients' config (e.g. Slack's official MCP plugin config)
+    // can be pasted verbatim. `redirectUrl` stays as the full-control escape
+    // hatch (any loopback host/path). The two are mutually exclusive to avoid
+    // an ambiguous redirect.
+    let callbackPortRedirectUrl: string | undefined;
+    if (obj.callbackPort !== undefined) {
+      if (obj.redirectUrl !== undefined) {
+        return { reason: 'Invalid OAuth config: set either "redirectUrl" or "callbackPort", not both' };
+      }
+      if (
+        typeof obj.callbackPort !== 'number' ||
+        !Number.isInteger(obj.callbackPort) ||
+        obj.callbackPort < 1 ||

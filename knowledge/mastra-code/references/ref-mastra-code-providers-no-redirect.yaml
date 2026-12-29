@@ -1,0 +1,17 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-no-redirect
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/custom-provider-check.ts
+  start: 38
+  end: 42
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/custom-provider-check.ts"
+excerpt: |-2
+  /**
+   * `fetch` that refuses redirects. Servers call custom endpoints too, and a
+   * redirect could aim that call at an address the saved URL never named.
+   */
+  export const fetchWithoutRedirects: typeof fetch = (input, init) => fetch(input, { ...init, redirect: 'error' });

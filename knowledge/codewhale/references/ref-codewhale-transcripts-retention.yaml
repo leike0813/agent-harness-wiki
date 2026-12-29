@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-retention
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/session_manager.rs
+  start: 8030
+  end: 8109
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/session_manager.rs
+excerpt: "    /// never push a real transcript out (#6136, #6137).\n    /// A transcript past the cap is archived, never unlinked; the store's\n    /// destructive paths stay the explicit user actions.\n    pub fn cleanup_old_sessions_keeping(&self, keep: Option<&str>) -> std::io::Result<()> {\n        self.cleanup_old_sessions_for_mode(keep, None)\n    }\n\n    fn cleanup_old_sessions_for_mode(\n        &self,\n        keep: Option<&str>,\n        exec_mode: Option<bool>,\n    ) -> std::io::Result<()> {\n        // Archiving saves the record, and every save runs retention again.\n        // Drain a backlog in one pass here instead of nesting one cleanup per\n        // archived transcript.\n        if self\n            .retention_in_progress\n            .swap(true, std::sync::atomic::Ordering::SeqCst)\n"

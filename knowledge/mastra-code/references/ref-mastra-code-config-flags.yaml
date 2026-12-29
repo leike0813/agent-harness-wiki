@@ -1,0 +1,47 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-config-flags
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/headless/flags.ts
+  start: 69
+  end: 211
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/headless/flags.ts"
+excerpt: |-2
+  export const FLAGS: FlagSpec[] = [
+    {
+      key: 'prompt',
+      short: 'p',
+      type: 'string',
+      field: 'prompt',
+      coerce: validate.string,
+      placeholder: '<text>',
+      help: 'The task to execute (required, or pipe via stdin)',
+    },
+    {
+      key: 'trust-workspace',
+      type: 'boolean',
+      field: 'trustWorkspace',
+      help: 'Allow this repository’s hooks, MCP servers and plugins for this run',
+    },
+    {
+      key: 'continue',
+      short: 'c',
+      type: 'boolean',
+      field: 'continue_',
+      help: 'Resume the most recent thread instead of creating a new one',
+    },
+    {
+      key: 'thread',
+      short: 't',
+      type: 'string',
+      field: 'thread',
+      coerce: validate.string,
+      placeholder: '<id>',
+      help: 'Resume a specific thread by ID',
+    },
+    {
+      key: 'title',
+      type: 'string',

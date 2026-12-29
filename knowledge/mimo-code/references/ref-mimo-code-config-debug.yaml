@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-debug
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/cli/cmd/debug/config.ts
+  start: 7
+  end: 15
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/cli/cmd/debug/config.ts"
+excerpt: |2-
+  export const ConfigCommand = cmd({
+    command: "config",
+    describe: "show resolved configuration",
+    builder: (yargs) => yargs,
+    async handler() {
+      await bootstrap(process.cwd(), async () => {
+        const config = await AppRuntime.runPromise(Config.Service.use((cfg) => cfg.get()))
+        process.stdout.write(JSON.stringify(config, null, 2) + EOL)
+      })

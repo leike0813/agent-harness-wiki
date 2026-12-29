@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-mcp-startup
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "Startup behavior"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  #### Startup behavior
+
+  On startup, Mastra Code connects to all configured servers and reports the status:
+
+  ```
+  MCP: 2 server(s) connected, 15 tool(s)
+  ```
+
+  Invalid or ambiguous entries (for example, specifying both `command` and `url`, or providing an invalid URL) are skipped with a reason:
+
+  ```
+  MCP: Skipped "bad-server": Missing required field: "command" (stdio) or "url" (http)
+  ```
+
+  Tools from MCP servers are namespaced as `serverName_toolName` and appear in the agent's tool list alongside built-in tools. Use `/mcp` to see the status of all servers, including their transport type and any skipped entries.

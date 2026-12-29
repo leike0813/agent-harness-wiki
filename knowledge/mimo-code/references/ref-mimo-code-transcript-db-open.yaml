@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-db-open
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/storage/db.ts
+  start: 100
+  end: 118
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/storage/db.ts"
+excerpt: |2-
+    const db = init(Path)
+  
+    // The WAL pragma itself takes a lock. Install the busy handler first so
+    // simultaneous engine connections do not fail before reaching title CAS.
+    db.run("PRAGMA busy_timeout = 5000")
+    db.run("PRAGMA journal_mode = WAL")
+    db.run("PRAGMA synchronous = NORMAL")
+    db.run("PRAGMA cache_size = -64000")
+    db.run("PRAGMA foreign_keys = ON")
+    db.run("PRAGMA wal_checkpoint(PASSIVE)")
+  
+    // Schema = sum of migration/*.sql. The runner only treats ALTER ADD/DROP
+    // and CREATE INDEX replay-safe no-ops as already-applied on a desynced journal.
+    const entries =
+      typeof MIMOCODE_MIGRATIONS !== "undefined"
+        ? MIMOCODE_MIGRATIONS
+        : migrations(path.join(import.meta.dirname, "../../migration"))
+    if (entries.length > 0) {
+      log.info("applying migrations", {

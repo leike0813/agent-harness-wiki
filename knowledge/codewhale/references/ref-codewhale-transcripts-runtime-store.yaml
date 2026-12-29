@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-runtime-store
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/runtime_threads.rs
+  start: 5340
+  end: 5392
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/runtime_threads.rs
+excerpt: "    }\n    let _ = tokio::task::spawn_blocking(move || resolve_canonical_sessions_root(&sessions)).await;\n}\n\n/// Durable host authority shared by conversations created in that host.\n/// A conversation id can change at launch; the locked Runtime store cannot.\n#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]\npub struct RuntimeStoreBinding {\n    pub data_dir: PathBuf,\n    pub execution_scope: String,\n}\n\nimpl RuntimeStoreBinding {\n    /// The confinement shared by every store-recovery predicate: the bound\n    /// store must sit at `<sessions>/<session-id>/runtime` (or a\n    /// `runtime-recovered-*` sibling) with no symlink on the way down. Wrong\n    /// owner, symlinks and external paths fail closed for all callers.\n"

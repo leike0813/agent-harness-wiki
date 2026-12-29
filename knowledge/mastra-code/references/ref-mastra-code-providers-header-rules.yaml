@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-header-rules
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/custom-provider-headers.ts
+  start: 9
+  end: 32
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/custom-provider-headers.ts"
+excerpt: |-2
+  /** The most custom headers one provider may send. */
+  export const MAX_CUSTOM_PROVIDER_HEADERS = 20;
+
+  /** The longest custom header value accepted, in characters. */
+  export const MAX_CUSTOM_PROVIDER_HEADER_VALUE_LENGTH = 4096;
+
+  /**
+   * Header names a custom header may never use, in lower case. The HTTP client
+   * owns these, and a wrong value breaks or smuggles the request. The header the
+   * auth scheme writes is refused as well, see {@link customProviderAuthHeaderName}.
+   */
+  export const REFUSED_CUSTOM_PROVIDER_HEADER_NAMES: readonly string[] = [
+    'host',
+    'content-length',
+    'content-type',
+    'transfer-encoding',
+    'connection',
+    'keep-alive',
+    'upgrade',
+    'expect',
+    'te',
+    'trailer',
+    'proxy-connection',
+  ];

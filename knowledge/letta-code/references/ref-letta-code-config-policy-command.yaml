@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-policy-command
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/permissions/org-command-policy.ts
+  start: 16
+  end: 49
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/permissions/org-command-policy.ts
+excerpt: |-
+  export interface BlockedCommand {
+    command: string;
+    description: string | null;
+  }
+
+  export function parseBlockedCommands(value: unknown): BlockedCommand[] | null {
+    if (!Array.isArray(value)) return null;
+    const entries = new Map<string, BlockedCommand>();
+    for (const item of value) {
+      if (
+        !isRecord(item) ||
+        typeof item.command !== "string" ||
+        !(item.description === null || typeof item.description === "string")
+      )
+        return null;
+      const command = item.command.trim().replace(/\s+/g, " ").toLowerCase();
+      if (!/^[a-z0-9_][a-z0-9_.+-]*(?: [a-z0-9_.+@=-]+)*$/.test(command))
+        return null;
+      entries.set(command, { command, description: item.description });
+    }
+    return [...entries.values()];
+  }
+
+  let active:

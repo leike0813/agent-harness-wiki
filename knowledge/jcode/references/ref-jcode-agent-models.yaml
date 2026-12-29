@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-agent-models
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/session/agent_models.rs
+  start: 1
+  end: 27
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/session/agent_models.rs"
+excerpt: |-
+  //! Session-specific worker routing. A separate atomic metadata file permits
+  //! updates while a turn owns the agent mutex, without rewriting its transcript.
+  use super::Session;
+  use anyhow::{Result, bail};
+  use std::collections::BTreeMap;
+
+  pub type AgentModelOverrides = BTreeMap<String, String>;

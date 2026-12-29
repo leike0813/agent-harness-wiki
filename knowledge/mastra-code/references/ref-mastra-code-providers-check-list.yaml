@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-check-list
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/custom-provider-check.ts
+  start: 543
+  end: 575
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/custom-provider-check.ts"
+excerpt: |-2
+  export async function listCustomProviderModels(
+    connection: CustomProviderConnection,
+    options: CustomProviderCheckOptions = {},
+  ): Promise<CustomProviderModelsResult> {
+    const started = performance.now();
+    const latencyMs = () => Math.round(performance.now() - started);
+    const secrets = secretsSent(connection);
+    const summaryOnly = options.summaryDetailOnly ?? false;
+    const timeoutMs = checkTimeoutMs(options.timeoutMs, LIST_TIMEOUT_MS);
+    const url = `${(stringOrUndefined(connection.url) ?? '').trim().replace(/\/+$/, '')}/models`;
+    const fail = (failure: CustomProviderCheckFailure): CustomProviderModelsResult => ({
+      ok: false,
+      failure: finishFailure(failure, secrets),
+      latencyMs: latencyMs(),
+    });

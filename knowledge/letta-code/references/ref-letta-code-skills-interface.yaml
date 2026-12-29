@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-interface
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/skills.ts
+  start: 26
+  end: 48
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/skills.ts
+excerpt: |-
+  export interface Skill {
+    id: string;
+    name: string;
+    description: string;
+    whenToUse?: string;
+    argumentHint?: string;
+    disableModelInvocation?: boolean;
+    userInvocable?: boolean;
+    category?: string;
+    tags?: string[];
+    path: string;
+    source: SkillSource;
+    content?: string;
+  }
+
+  export interface SkillDiscoveryResult {
+    skills: Skill[];
+    errors: SkillDiscoveryError[];
+  }
+
+  export interface SkillDiscoveryOptions {
+    skipBundled?: boolean;
+    sources?: SkillSource[];

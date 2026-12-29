@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-session-table
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/session.sql.ts
+  start: 20
+  end: 34
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/session.sql.ts"
+excerpt: |2-
+        .$type<ProjectID>()
+        .notNull()
+        .references(() => ProjectTable.id, { onDelete: "cascade" }),
+      workspace_id: text().$type<WorkspaceID>(),
+      parent_id: text().$type<SessionID>(),
+      context_from: text().$type<SessionID>(),
+      context_watermark: text().$type<MessageID>(),
+      slug: text().notNull(),
+      directory: text().notNull(),
+      title: text().notNull(),
+      title_source: text().$type<"fallback" | "generated" | "user">().notNull().default("user"),
+      title_revision: integer().notNull().default(0),
+      version: text().notNull(),
+      // `share_url` stays in the database, cleared, for older clients sharing it. It is deliberately not
+      // declared: databases that ran an earlier draft of the clearing migration no longer have the column.

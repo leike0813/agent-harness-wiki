@@ -1,0 +1,22 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-agents-plan
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/agent/agent.ts
+  start: 209
+  end: 218
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/agent/agent.ts"
+excerpt: |2-
+              // Plan mode's one hard invariant: writes to non-plan files are
+              // blocked and user/session config must NOT be able to relax it.
+              // Re-appended after the user merge by runtimePermission so it always
+              // wins. (Every write tool — write/edit/multiedit/apply_patch
+              // — funnels through ctx.ask({ permission: "edit" }),
+              // so this single rule governs all file writes.) Deliberately scoped
+              // to edit only: bash/workflow are left to the
+              // model's own read-only discipline + plan prompt, matching the
+              // project's "trust the model, permission layer is a backstop"
+              // stance. The "*":"deny" carries a non-"*" allow exception, so the

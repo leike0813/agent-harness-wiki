@@ -1,0 +1,45 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-agents-role-models
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/SUBAGENTS.md
+  start: 766
+  end: 800
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/SUBAGENTS.md
+excerpt: '## Per-role models (#3018)
+
+
+  Children can run on a different model than the parent. Structured role pins,
+
+  the legacy model map, and convenience keys feed one override map. Structured
+
+  `[subagents.roles.<role>]` entries win over `[subagents.models]`, which wins over
+
+  the convenience keys. Keys are case-insensitive; within the structured table,
+
+  a canonical role key wins over its legacy alias:
+
+
+  ```toml
+
+  [subagents]
+
+  default_model  = "deepseek-v4-flash"   # fallback for every role
+
+  worker_model   = "deepseek-v4-pro"     # worker
+
+  scout_model    = "deepseek-v4-flash"   # scout
+
+  planner_model  = "deepseek-v4-flash"   # planner
+
+  reviewer_model = "deepseek-v4-pro"     # reviewer
+
+  custom_model   = "deepseek-v4-pro"     # custom
+
+
+  [subagents.models]
+
+  '

@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-cli
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/cli/cmd/mcp.ts
+  start: 116
+  end: 139
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/cli/cmd/mcp.ts"
+excerpt: |2-
+  export const McpListCommand = cmd({
+    command: "list",
+    aliases: ["ls"],
+    describe: "list MCP servers and their status",
+    async handler() {
+      await Instance.provide({
+        directory: process.cwd(),
+        async fn() {
+          UI.empty()
+          prompts.intro("MCP Servers")
+  
+          const { config, statuses, stored } = await listState()
+          const servers = configuredServers(config)
+  
+          if (servers.length === 0) {
+            prompts.log.warn("No MCP servers configured")
+            prompts.outro("Add servers with: mimo mcp add")
+            return
+          }
+  
+          for (const [name, serverConfig] of servers) {
+            const status = statuses[name]
+            const hasOAuth = isMcpRemote(serverConfig) && !!serverConfig.oauth
+            const hasStoredTokens = stored[name]

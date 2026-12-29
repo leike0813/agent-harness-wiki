@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-load-order
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/protocol.rs
+  start: 716
+  end: 780
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/protocol.rs"
+excerpt: |-
+  pub fn load_for_dir(project_dir: Option<&std::path::Path>) -> Self {
+      // Codex CLI is a one-time migration. Claude Code remains a live source.
+      Self::import_from_codex_once();
+
+      let mut merged = Self::default();
+      let claude_mcp_enabled = jcode_env::var_os("JCODE_DISABLE_CLAUDE_MCP").is_none();
+
+      // Load jcode's own global config (~/.jcode/mcp.json)
+      if let Ok(jcode_dir) = crate::storage::jcode_dir() {
+          let jcode_mcp = jcode_dir.join("mcp.json");
+          if jcode_mcp.exists() {
+              if let Ok(config) = Self::load_from_file(&jcode_mcp) {
+                  merged.servers.extend(config.servers);
+              }
+          }
+      }

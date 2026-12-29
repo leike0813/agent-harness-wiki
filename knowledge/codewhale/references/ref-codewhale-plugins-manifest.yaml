@@ -1,0 +1,39 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-plugins-manifest
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/PLUGIN_BUNDLES.md
+  start: 53
+  end: 130
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/PLUGIN_BUNDLES.md
+excerpt: '## Manifest
+
+
+  All supported encodings parse into the same internal manifest, so validation, hashing,
+
+  review, and runtime behavior are identical downstream. On-disk auto-migration
+
+  between them is deliberately not performed; `/plugin export <name>
+
+  <target-dir>` publishes a loaded bundle as a spec-valid Agent Plugins v1.0.0
+
+  directory without modifying the installed one.
+
+
+  ### `plugin.json` (Agent Plugins v1.0.0)
+
+
+  The standard''s manifest root is closed: `$schema`, `name`, and the optional
+
+  well-known fields (`version`, `description`, `author`, `homepage`,
+
+  `repository`, `license`, `keywords`, `extensions`). An unknown root key is a
+
+  parse error. Client-specific data lives under `extensions`, keyed by
+
+  reverse-domain namespace: unknown vendor namespaces are ignored, never
+
+  '

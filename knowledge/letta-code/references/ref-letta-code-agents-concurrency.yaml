@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-agents-concurrency
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/subagents/subagent-concurrency.ts
+  start: 7
+  end: 35
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/subagents/subagent-concurrency.ts
+excerpt: |-
+  export function reserveSubagentSlot(scope?: {
+    agentId: string;
+    conversationId: string;
+  }): string | (() => void) {
+    const env = getRuntimeExecutionEnv(
+      process.env,
+      getRuntimeContext()?.executionSettings,
+    );
+    const limit = Number(env.LETTA_MAX_CONCURRENT_SUBAGENTS);
+    if (!Number.isSafeInteger(limit) || limit <= 0) return () => {};
+
+    const owner = scope
+      ? { agent_id: scope.agentId, conversation_id: scope.conversationId }
+      : null;
+    const key = JSON.stringify(owner);
+    const pending = starting.get(key) ?? 0;
+    let active = pending;
+    for (const agent of getSubagentProjectionSource(owner).agents.values()) {
+      if (agent.status === "pending" || agent.status === "running") active++;
+    }
+    if (active >= limit) {

@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-hooks-trigger
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/plugin/index.ts
+  start: 625
+  end: 642
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/plugin/index.ts"
+excerpt: |2-
+      const HOOK_TIMEOUT_MS = 5000
+      const CIRCUIT_BREAKER_THRESHOLD = 3
+      const hookFailures = new Map<string, number>()
+  
+      const trigger = Effect.fn("Plugin.trigger")(function* <
+        Name extends TriggerName,
+        Input = Parameters<Required<Hooks>[Name]>[0],
+        Output = Parameters<Required<Hooks>[Name]>[1],
+      >(name: Name, input: Input, output: Output) {
+        if (!name) return output
+        const s = yield* InstanceState.get(state)
+        const fh = yield* freshFileHooks
+        const toolHook = name === "tool.execute.before" || name === "tool.execute.after"
+  
+        for (const entry of s.hooksWithMeta ?? []) {
+          const fn = entry?.hook?.[name] as ((input: Input, output: Output) => unknown) | undefined
+          if (typeof fn !== "function") continue
+          yield* toolHook

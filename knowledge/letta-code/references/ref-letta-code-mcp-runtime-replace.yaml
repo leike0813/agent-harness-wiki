@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-runtime-replace
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mcp-runtime.ts
+  start: 57
+  end: 100
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mcp-runtime.ts
+excerpt: |-
+  export async function replaceClientMcpServers(
+    agentId: string,
+    configs: readonly McpServerConfig[],
+    options: ReplaceClientMcpServersOptions = {},
+  ): Promise<ClientMcpServerState[]> {
+    const runtime = getRuntime();
+    const generation = ++runtime.generation;
+    await closeActiveServers(runtime);
+    runtime.agentId = agentId;
+    const states = await Promise.all(
+      configs.map(async (config): Promise<ClientMcpServerState> => {
+        let oauth: McpOAuthConnection | undefined;
+        try {
+          oauth = await oauthSessionForConfig(agentId, config, options);
+          if (oauth) runtime.pendingOAuth.add(oauth);
+          if (generation !== runtime.generation) {
+            await oauth?.close();
+            return { config, status: "failed", tools: [], error: "Superseded" };
+          }

@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-saved-session
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/session_manager.rs
+  start: 2083
+  end: 2144
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/session_manager.rs
+excerpt: "pub struct SavedSession {\n    #[serde(skip)]\n    pub write_receipt: Option<SessionWriteReceipt>,\n    /// Schema version for migration compatibility\n    #[serde(default = \"default_session_schema_version\")]\n    pub schema_version: u32,\n    /// Session metadata\n    pub metadata: SessionMetadata,\n    /// Conversation messages — derived from the journal's active branch (kept for compat).\n    pub messages: Vec<Message>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub journal: Option<SessionJournal>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub leaf_id: Option<String>,\n    /// System prompt if any\n    pub system_prompt: Option<String>,\n    /// Compact linked context references for user-visible `@path` and\n"

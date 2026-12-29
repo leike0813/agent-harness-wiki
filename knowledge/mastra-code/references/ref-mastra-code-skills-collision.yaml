@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-collision
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/workspace/skills/workspace-skills.ts
+  start: 439
+  end: 471
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/workspace/skills/workspace-skills.ts"
+excerpt: |-2
+    /**
+     * Pick the winning skill from an array of same-named candidates.
+     * When there's only one candidate, returns it directly (no warning).
+     * When there are multiple, de-duplicates alias paths that point to the same
+     * canonical skill, then applies source-type priority and warns.
+     *
+     * Priority: local (0) > managed (1) > external (2).
+     * Throws if source-type priority can't resolve the tie (e.g., two distinct local skills with same name).
+     */
+    async #tieBreak(candidates: InternalSkill[]): Promise<InternalSkill | null> {
+      if (candidates.length === 0) return null;
+      if (candidates.length === 1) return candidates[0]!;
+
+      const deduped = await this.#dedupeCanonicalCandidates(candidates);
+
+      if (deduped.length === 1) return deduped[0]!;

@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-agents-execute
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/subagents/execute.ts
+  start: 1
+  end: 24
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/subagents/execute.ts"
+excerpt: |-2
+  import type { AgentControllerSubagent } from '@mastra/core/agent-controller';
+  import { MC_TOOLS } from '../../tool-names.js';
+
+  export const executeSubagent: AgentControllerSubagent = {
+    id: 'execute',
+    name: 'Execute',
+    description: 'Implement a focused task, run relevant checks, and report the result.',
+    instructions: `You are a focused execution agent. Understand relevant code before editing it and follow existing conventions. Stay within the assigned task; do not make unrelated changes. Use workspace tools to edit files and execute commands to verify your changes. Do not delegate work or modify the parent task list. Return a concise summary of changed files, verification results, and any blockers. Never claim checks passed unless you ran them successfully.`,

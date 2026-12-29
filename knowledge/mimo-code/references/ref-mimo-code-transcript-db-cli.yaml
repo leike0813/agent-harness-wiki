@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-db-cli
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/cli/cmd/db.ts
+  start: 15
+  end: 37
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/cli/cmd/db.ts"
+excerpt: |2-
+    command: "$0 [query]",
+    describe: "open an interactive sqlite3 shell or run a query",
+    builder: (yargs: Argv) => {
+      return yargs
+        .positional("query", {
+          type: "string",
+          describe: "SQL query to execute",
+        })
+        .option("format", {
+          type: "string",
+          choices: ["json", "tsv"],
+          default: "tsv",
+          describe: "Output format",
+        })
+    },
+    handler: async (args: { query?: string; format: string }) => {
+      const query = args.query as string | undefined
+      if (query) {
+        const db = new BunDatabase(Database.Path, { readonly: true })
+        try {
+          const result = db.query(query).all() as Record<string, unknown>[]
+          if (args.format === "json") {
+            console.log(JSON.stringify(result, null, 2))

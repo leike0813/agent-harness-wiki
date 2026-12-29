@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-agents-overlay
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/subagents/index.ts
+  start: 241
+  end: 277
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/subagents/index.ts
+excerpt: |-
+  function applySubagentOverlay(
+    inherited: SubagentConfig,
+    frontmatter: Record<string, string | string[]>,
+    modelSource: SubagentRecommendedModelSource | undefined,
+  ): SubagentConfig {
+    const hasModel = hasFrontmatterField(frontmatter, "model");
+    const nextLaunchProfile = hasFrontmatterField(frontmatter, "launchProfile")
+      ? parseLaunchProfile(getStringField(frontmatter, "launchProfile"))
+      : inherited.launchProfile;
+
+    return {
+      ...inherited,
+      name: frontmatter.name as string,
+      description: hasFrontmatterField(frontmatter, "description")
+        ? getStringField(frontmatter, "description") || inherited.description
+        : inherited.description,
+      systemPrompt: inherited.systemPrompt,
+      allowedTools: hasFrontmatterField(frontmatter, "tools")

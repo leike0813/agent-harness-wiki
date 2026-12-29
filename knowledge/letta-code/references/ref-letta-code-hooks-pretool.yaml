@@ -1,0 +1,39 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-pretool
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/index.ts
+  start: 27
+  end: 53
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/index.ts
+excerpt: |-
+  export async function runPreToolUseHooks(
+    toolName: string,
+    toolInput: Record<string, unknown>,
+    toolCallId?: string,
+    workingDirectory: string = process.cwd(),
+    agentId?: string,
+  ): Promise<HookExecutionResult> {
+    const hooks = await getHooksForEvent(
+      "PreToolUse",
+      toolName,
+      workingDirectory,
+    );
+    if (hooks.length === 0) {
+      return { blocked: false, errored: false, feedback: [], results: [] };
+    }
+
+    const input: PreToolUseHookInput = {
+      event_type: "PreToolUse",
+      working_directory: workingDirectory,
+      tool_name: toolName,
+      tool_input: toolInput,
+      tool_call_id: toolCallId,
+      agent_id: agentId,
+    };
+
+    return executeHooks(hooks, input, workingDirectory);
+  }

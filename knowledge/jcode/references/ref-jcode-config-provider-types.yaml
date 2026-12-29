@@ -1,0 +1,22 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-config-provider-types
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-config-types/src/lib.rs
+  start: 455
+  end: 480
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-config-types/src/lib.rs"
+excerpt: |-
+  #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+  #[serde(rename_all = "kebab-case")]
+  pub enum NamedProviderType {
+      #[serde(alias = "openai-compatible", alias = "openai_compatible")]
+      #[default]
+      OpenAiCompatible,
+      #[serde(alias = "anthropic-compatible", alias = "anthropic_compatible")]
+      AnthropicCompatible,
+      OpenRouter,
+  }

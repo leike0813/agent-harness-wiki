@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-startup
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/index.ts
+  start: 1002
+  end: 1019
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/index.ts"
+excerpt: |2-
+          for (const [key, mcp] of Object.entries(config)) {
+            if (isMcpConfigured(mcp) && mcp.enabled !== false) s.status[key] = { status: "pending" }
+          }
+  
+          // Connect in the background so state initialization (and therefore the
+          // first prompt) never waits on the slowest server. `settled` completes
+          // once every attempt has finished; `tools()` waits on it with a bound.
+          const scope = yield* Effect.scope
+          yield* Effect.forEach(
+            Object.entries(config),
+            ([key, mcp]) =>
+              Effect.gen(function* () {
+                if (!isMcpConfigured(mcp)) {
+                  log.error("Ignoring MCP config entry without type", { key })
+                  return
+                }
+  
+                if (mcp.enabled === false) {

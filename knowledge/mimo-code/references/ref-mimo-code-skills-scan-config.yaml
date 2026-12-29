@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-scan-config
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/skill/index.ts
+  start: 221
+  end: 238
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/skill/index.ts"
+excerpt: |2-
+        const cfg = yield* config.get()
+        for (const item of cfg.skills?.paths ?? []) {
+          const expanded = item.startsWith("~/") ? path.join(os.homedir(), item.slice(2)) : item
+          const dir = path.isAbsolute(expanded) ? expanded : path.join(directory, expanded)
+          if (!(yield* fsys.isDir(dir))) {
+            log.warn("skill path not found", { path: dir })
+            continue
+          }
+          yield* scan(state, dir, SKILL_PATTERN)
+        }
+  
+        for (const url of cfg.skills?.urls ?? []) {
+          const cached = pulled.get(url)
+          const dirs =
+            cached && (cached.dirs.length > 0 || Date.now() - cached.at < PULL_RETRY_MS)
+              ? cached.dirs
+              : yield* discovery.pull(url)
+          if (dirs !== cached?.dirs) pulled.set(url, { dirs, at: Date.now() })

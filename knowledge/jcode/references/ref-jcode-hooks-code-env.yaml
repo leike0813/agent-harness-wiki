@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-hooks-code-env
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/hooks.rs
+  start: 470
+  end: 490
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/hooks.rs"
+excerpt: |-
+  fn apply_event_env(cmd: &mut std::process::Command, event: &HookEvent) {
+      cmd.env("JCODE_HOOKS_DISABLED", "1");
+      cmd.env("JCODE_HOOK_EVENT", event.event);
+      if let Some(session_id) = &event.session_id {
+          cmd.env("JCODE_HOOK_SESSION_ID", session_id);
+      }
+      if let Some(cwd) = &event.cwd {
+          cmd.env("JCODE_HOOK_CWD", cwd);
+      }
+      for (key, value) in &event.fields {
+          cmd.env(format!("JCODE_HOOK_{key}"), value);
+      }
+      cmd.env("JCODE_HOOK_PAYLOAD", payload_json(event));
+  }

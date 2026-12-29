@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-docs-mcp-configure
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-docs-mcp
+locator:
+  kind: document_section
+  heading: Configure MCP servers
+official_url: https://docs.letta.com/agent-sdk/mcp/index.md
+excerpt: |-
+  The SDK supports local stdio processes, Streamable HTTP, and legacy SSE:
+
+  ```
+  mcpServers: {
+    filesystem: {
+      command: "npx",
+      args: ["-y", "@modelcontextprotocol/server-filesystem", process.cwd()],
+    },
+    exa: {
+      type: "http",
+      url: "https://mcp.exa.ai/mcp",
+    },
+    github: {
+      type: "http",
+      url: "https://api.githubcopilot.com/mcp/",
+      headers: {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      },
+    },
+    legacy: {
+      type: "sse",
+      url: "https://example.com/sse",
+    },
+  }
+  ```
+
+  The object key becomes the server name. Discovered tools use this namespace:
+
+  ```
+  mcp__<server>__<tool>
+  ```

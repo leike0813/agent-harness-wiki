@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-config-storage
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/utils/project.ts
+  start: 285
+  end: 347
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/utils/project.ts"
+excerpt: |-2
+  /**
+   * Get the resolved storage configuration.
+   *
+   * Priority (highest to lowest):
+   *   1. Environment variables: MASTRA_STORAGE_BACKEND + backend-specific vars
+   *   2. Global settings (from /settings): settings.storage
+   *   3. Legacy config files: .mastracode/database.json (LibSQL only)
+   *   4. Local file database (LibSQL default)
+   *
+   * For PG, the env vars are:
+   *   MASTRA_STORAGE_BACKEND=pg
+   *   MASTRA_PG_CONNECTION_STRING or MASTRA_PG_HOST/PORT/DATABASE/USER/PASSWORD
+   *   MASTRA_PG_SCHEMA_NAME (optional)
+   *
+   * For LibSQL, the legacy env vars still work:
+   *   MASTRA_DB_URL + MASTRA_DB_AUTH_TOKEN
+   */
+  export function getStorageConfig(
+    projectDir?: string,
+    storageSettings?: StorageSettings,
+    configDirName = DEFAULT_CONFIG_DIR,
+  ): StorageConfig {

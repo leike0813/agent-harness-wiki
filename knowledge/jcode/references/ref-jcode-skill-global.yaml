@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-skill-global
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/skill.rs
+  start: 271
+  end: 307
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/skill.rs"
+excerpt: |-
+  pub fn load_global() -> Result<Self> {
+      // First-run import from Claude Code / Codex CLI
+      Self::import_from_external();
+
+      let mut registry = Self::default();
+
+      // Load skills provided by Claude Code plugins/marketplace installs
+      // first, so explicit jcode/agents skills with the same name win below.
+      if let Some(plugins_root) = Self::claude_plugins_root() {
+          registry.load_plugin_skills_from_root(&plugins_root);
+      }
+
+      // Later inserts win: plugins < shared agents < explicit jcode skills.

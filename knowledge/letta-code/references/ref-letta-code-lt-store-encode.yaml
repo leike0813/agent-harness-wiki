@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-store-encode
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-store.ts
+  start: 219
+  end: 231
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-store.ts
+excerpt: |-
+  function encodePathSegment(value: string): string {
+    return Buffer.from(value).toString("base64url");
+  }
+
+  function numericSuffix(value: string, prefix: string): number {
+    return value.startsWith(prefix)
+      ? Number.parseInt(value.slice(prefix.length), 10) || 0
+      : 0;
+  }
+
+  interface LocalConversationTranscriptMetadata {
+    conversationDir: string;
+    messagesPath: string;

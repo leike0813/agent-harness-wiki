@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-compaction
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/CONFIGURATION.md
+  start: 1458
+  end: 1482
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/CONFIGURATION.md
+excerpt: 'Before compaction replaces conversation history, Codewhale durably saves the
+
+  original messages to the session''s `artifacts/context-transfer-<id>.json` and,
+
+  when a model summary is produced, its handoff to the matching `.md` file.
+
+  These use the existing session artifact store and persistence redaction.
+
+  A failed write aborts compaction without replacing context. Pruning-only passes
+
+  save the original messages without making an extra model call. The model can
+
+  read them back through `context_archive_search`: with `query` it runs an ASCII
+
+  case-insensitive substring search returning short snippets and an archive id,
+
+  and with `id` it pages through one message; the handoff note names it so the
+
+  model knows the archive exists. Pressure metadata
+
+  '

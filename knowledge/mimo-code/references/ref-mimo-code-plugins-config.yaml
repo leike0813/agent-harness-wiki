@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-plugins-config
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/plugin.ts
+  start: 20
+  end: 42
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/plugin.ts"
+excerpt: |2-
+  
+  // Origin keeps the original config provenance attached to a spec.
+  // After multiple config files are merged, callers still need to know which file declared the plugin
+  // and whether it should behave like a global or project-local plugin.
+  export type Origin = {
+    spec: Spec
+    source: string
+    scope: Scope
+  }
+  
+  export async function load(dir: string) {
+    const plugins: Spec[] = []
+  
+    for (const item of await Glob.scan("{plugin,plugins}/*.{ts,js}", {
+      cwd: dir,
+      absolute: true,
+      dot: true,
+      symlink: true,
+    })) {
+      plugins.push(pathToFileURL(item).href)
+    }
+    return plugins
+  }

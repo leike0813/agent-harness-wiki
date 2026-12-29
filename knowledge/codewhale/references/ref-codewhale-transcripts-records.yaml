@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-records
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/runtime_threads.rs
+  start: 2408
+  end: 2440
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/runtime_threads.rs
+excerpt: "        }\n    }\n\n    fn record_path(base: &Path, id: &str, extension: &str, label: &str) -> Result<PathBuf> {\n        let id = validated_record_id(id, label)?;\n        Ok(base.join(format!(\"{id}.{extension}\")))\n    }\n\n    fn thread_path(&self, thread_id: &str) -> Result<PathBuf> {\n        Self::record_path(&self.threads_dir, thread_id, \"json\", \"thread id\")\n    }\n\n    fn turn_path(&self, turn_id: &str) -> Result<PathBuf> {\n        Self::record_path(&self.turns_dir, turn_id, \"json\", \"turn id\")\n    }\n\n    fn item_path(&self, item_id: &str) -> Result<PathBuf> {\n        Self::record_path(&self.items_dir, item_id, \"json\", \"item id\")\n    }\n\n    fn events_path(&self, thread_id: &str) -> Result<PathBuf> {\n        Self::record_path(&self.events_dir, thread_id, \"jsonl\", \"thread id\")\n    }\n"

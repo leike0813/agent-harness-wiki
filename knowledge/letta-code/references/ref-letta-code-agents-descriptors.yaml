@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-agents-descriptors
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/subagents/index.ts
+  start: 583
+  end: 602
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/subagents/index.ts
+excerpt: |-
+  export async function getModelFacingSubagentDescriptors(
+    workingDirectory: string,
+  ): Promise<
+    Array<{ name: string; description: string; recommendedModel: string }>
+  > {
+    const configs = await getAllSubagentConfigs(workingDirectory);
+    return Object.entries(configs)
+      .filter(([name]) => !MODEL_HIDDEN_SUBAGENT_NAMES.has(name))
+      .map(([name, config]) => ({
+        name,
+        description: config.description,
+        recommendedModel: config.recommendedModel,
+      }));
+  }
+
+  export function clearSubagentConfigCache(): void {
+    cache.configs = null;
+    cache.workingDir = null;
+    cache.localMemfs = null;
+    localMemfsV2Builtins = null;

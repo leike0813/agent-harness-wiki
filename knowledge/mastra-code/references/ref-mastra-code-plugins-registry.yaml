@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-plugins-registry
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/plugins/registry.ts
+  start: 23
+  end: 47
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/plugins/registry.ts"
+excerpt: |-2
+  export function mergePluginRegistries(
+    globalRegistry: PluginRegistry,
+    projectRegistry: PluginRegistry,
+  ): ScopedInstalledPluginRecord[] {
+    const merged = new Map<string, ScopedInstalledPluginRecord>();
+    const disabledPlugins = new Set([
+      ...(globalRegistry.disabledPlugins ?? []),
+      ...(projectRegistry.disabledPlugins ?? []),
+    ]);
+
+    for (const [id, record] of Object.entries(globalRegistry.plugins)) {
+      merged.set(id, { id, scope: 'global', ...record });
+    }
+
+    for (const [id, record] of Object.entries(projectRegistry.plugins)) {
+      merged.set(id, { id, scope: 'project', ...record });
+    }
+
+    return [...merged.values()]
+      .map(record => (disabledPlugins.has(record.id) ? { ...record, blocked: true } : record))
+      .sort((a, b) => {

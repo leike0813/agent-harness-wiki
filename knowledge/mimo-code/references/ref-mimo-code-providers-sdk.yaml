@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-sdk
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/provider/provider.ts
+  start: 239
+  end: 247
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/provider/provider.ts"
+excerpt: |2-
+  const BUNDLED_PROVIDERS: Record<string, () => Promise<(opts: any) => BundledSDK>> = {
+    "@ai-sdk/amazon-bedrock": () => import("@ai-sdk/amazon-bedrock").then((m) => m.createAmazonBedrock),
+    "@ai-sdk/anthropic": () => import("@ai-sdk/anthropic").then((m) => m.createAnthropic),
+    "@ai-sdk/azure": () => import("@ai-sdk/azure").then((m) => m.createAzure),
+    "@ai-sdk/google": () => import("@ai-sdk/google").then((m) => m.createGoogleGenerativeAI),
+    "@ai-sdk/google-vertex": () => import("@ai-sdk/google-vertex").then((m) => m.createVertex),
+    "@ai-sdk/google-vertex/anthropic": () =>
+      import("@ai-sdk/google-vertex/anthropic").then((m) => m.createVertexAnthropic),
+    "@ai-sdk/openai": () => import("@ai-sdk/openai").then((m) => m.createOpenAI),

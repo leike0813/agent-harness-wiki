@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-roots-order
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/skill/index.ts
+  start: 22
+  end: 36
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/skill/index.ts"
+excerpt: |2-
+  // Scan order is load order: later roots win same-name collisions against earlier
+  // non-bundled skills. Open-standard .agents sits last among brand roots;
+  // .mimocode config dirs load after these.
+  const EXTERNAL_DIRS = [".claude", ".codex", ".opencode", ".agents"]
+  const EXTERNAL_SKILL_PATTERN = "skills/**/SKILL.md"
+  const MIMOCODE_SKILL_PATTERN = "{skill,skills}/**/SKILL.md"
+  const SKILL_PATTERN = "**/SKILL.md"
+  const BUILTIN_SKILL_PATTERN = "skills/*/SKILL.md"
+  
+  // Brand roots opt in via MIMOCODE_ENABLE_*_SKILLS; .agents stays on unless
+  // MIMOCODE_DISABLE_AGENTS_SKILLS is set.
+  const externalSkillDirs = () =>
+    EXTERNAL_DIRS.filter((dir) => {
+      if (dir === ".agents") return !Flag.MIMOCODE_DISABLE_AGENTS_SKILLS
+      if (dir === ".claude") return Flag.MIMOCODE_ENABLE_CLAUDE_CODE_SKILLS

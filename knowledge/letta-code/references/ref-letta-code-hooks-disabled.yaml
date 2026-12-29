@@ -1,0 +1,43 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-disabled
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/loader.ts
+  start: 216
+  end: 276
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/loader.ts
+excerpt: |-
+  export function areHooksDisabled(
+    workingDirectory: string = process.cwd(),
+  ): boolean {
+    try {
+      const userDisabled = settingsManager.getSettings().hooks?.disabled;
+      if (userDisabled === false) {
+        return false;
+      }
+      if (userDisabled === true) {
+        return true;
+      }
+
+      try {
+        const projectDisabled =
+          settingsManager.getProjectSettings(workingDirectory)?.hooks?.disabled;
+        if (projectDisabled === true) {
+          return true;
+        }
+      } catch {
+        debugLog(
+          "hooks",
+          "areHooksDisabled: Project settings not loaded, skipping",
+        );
+      }
+
+      try {
+        const localDisabled =
+          settingsManager.getLocalProjectSettings(workingDirectory)?.hooks
+            ?.disabled;
+        if (localDisabled === true) {
+          return true;

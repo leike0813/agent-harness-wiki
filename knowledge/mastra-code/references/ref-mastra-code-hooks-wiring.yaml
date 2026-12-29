@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-wiring
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/tools.ts
+  start: 94
+  end: 129
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/tools.ts"
+excerpt: |-2
+  export function createToolHooks(hookManager?: HookManager, postToolObserver?: PostToolObserver): ToolHooks | undefined {
+    if (!hookManager && !postToolObserver) return undefined;
+
+    return {
+      beforeToolCall: async ({ toolName, input }) => {
+        if (!hookManager) return;
+        const preResult = await hookManager.runPreToolUse(toolName, input);
+        if (!preResult.allowed) {
+          return {
+            proceed: false as const,
+            output: {
+              error: preResult.blockReason ?? `Blocked by PreToolUse hook for tool "${toolName}"`,
+            },
+          };
+        }
+      },
+      afterToolCall: async context => {
+        const { toolName, input, output, error } = context;
+        if (hookManager) {
+          const failed = error !== undefined;
+          await hookManager

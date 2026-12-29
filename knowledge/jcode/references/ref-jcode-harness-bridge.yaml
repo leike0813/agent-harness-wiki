@@ -1,0 +1,18 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-harness-bridge
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: docs/HARNESS.md
+  start: 11
+  end: 17
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/docs/HARNESS.md"
+excerpt: |-
+  For jobs that own a temporary session, launch `jcode api-bridge --stdio
+  --cleanup-on-eof`, create a session on the fresh connection, and wait for
+  `attached` before submitting work. Closing stdin then requests cancellation
+  if work is pending and archives the session. Archiving is reversible, not
+  deletion. Plain `--stdio` does not request this cleanup. Explicit attachment,
+  detach, fork, transfer, or a switch of session relinquishes cleanup ownership.

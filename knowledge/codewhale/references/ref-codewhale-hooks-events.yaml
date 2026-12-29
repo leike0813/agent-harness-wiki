@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-events
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 247
+  end: 280
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: '## The 16 events
+
+
+  | Event | Fires | Steering |
+
+  | --- | --- | --- |
+
+  | `session_start` | once, after the engine is up and before the first draw | observer |
+
+  | `session_end` | once, on graceful shutdown | observer |
+
+  | `turn_end` | after a turn completes and post-turn state is updated | observer |
+
+  | `message_submit` | before a submitted message reaches history or the model | **can replace or block the text** |
+
+  | `tool_call_before` | before each root-agent tool call executes (operator hooks do not run for sub-agent tool calls) | **can allow / deny / ask, rewrite input, add context** |
+
+  | `tool_call_after` | after each tool result settles, including completions the transcript does not redraw | observer |
+
+  '

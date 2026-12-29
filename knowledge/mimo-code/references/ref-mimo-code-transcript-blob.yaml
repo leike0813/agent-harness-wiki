@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-blob
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/attachment-blob.ts
+  start: 18
+  end: 33
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/attachment-blob.ts"
+excerpt: |2-
+   * user's `file://`. Clients that need the bytes resolve the same way (the
+   * root is `<data>/attachments`, see `blobPath`). The media type stays on the
+   * part (`mime`), so one stored file serves every type it was written under.
+   */
+  export const ROOT = path.join(Global.Path.data, "attachments")
+  
+  export const SCHEME = "mimo-blob:"
+  export const TOOL_OUTPUT_EXTERNALIZE_BYTES = 32 * 1024
+  export const TOOL_OUTPUT_PREVIEW_CHARS = 4000
+  export const MISSING_TOOL_OUTPUT_TEXT = "[Tool output is no longer available]"
+  const REFERENCE = /^mimo-blob:\/\/([0-9a-f]{64})$/i
+  const DATA_URL = /^data:([^;,]+);base64,/i
+  
+  /** `<root>/blobs/<sha[0:2]>/<sha[2:4]>/<sha256>` */
+  export function blobPath(sha256: string, root = ROOT) {
+    const sha = sha256.toLowerCase()

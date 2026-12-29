@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-db-path
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/storage/db.ts
+  start: 33
+  end: 44
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/storage/db.ts"
+excerpt: |2-
+  export function getChannelPath() {
+    if (["latest", "beta", "prod"].includes(InstallationChannel) || Flag.MIMOCODE_DISABLE_CHANNEL_DB)
+      return path.join(Global.Path.data, "mimocode.db")
+    const safe = InstallationChannel.replace(/[^a-zA-Z0-9._-]/g, "-")
+    return path.join(Global.Path.data, `mimocode-${safe}.db`)
+  }
+  
+  export const Path = iife(() => {
+    if (Flag.MIMOCODE_DB) {
+      if (Flag.MIMOCODE_DB === ":memory:" || path.isAbsolute(Flag.MIMOCODE_DB)) return Flag.MIMOCODE_DB
+      return path.join(Global.Path.data, Flag.MIMOCODE_DB)
+    }

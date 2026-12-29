@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-journal
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/runtime/src/session_tree.rs
+  start: 1
+  end: 130
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/runtime/src/session_tree.rs
+excerpt: "use chrono::{DateTime, Utc};\nuse codewhale_models::{ContentBlock, Message, Role};\nuse serde::{Deserialize, Serialize};\nuse std::collections::{HashMap, HashSet};\nuse std::sync::Arc;\npub const CURRENT_JOURNAL_SCHEMA_VERSION: u32 = 1;\npub type EntryId = String;\n#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]\npub struct SpawnDepth(pub u32);\nimpl SpawnDepth {\n    pub fn next(self) -> Self {\n        Self(self.0.saturating_add(1))\n    }\n}\n#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]\n#[serde(tag = \"kind\", rename_all = \"snake_case\")]\npub enum SessionEntryKind {\n    Message {\n        message: Message,\n    },\n    User {\n        text: String,\n    },\n    Assistant {\n        text: String,\n    },\n    Compaction {\n        summary: String,\n"

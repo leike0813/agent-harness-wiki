@@ -1,0 +1,16 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-symlink
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/workspace.ts
+  start: 55
+  end: 58
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/workspace.ts"
+excerpt: |-2
+  // Mastra's LocalSkillSource.readdir uses Node's Dirent.isDirectory() which
+  // returns false for symlinks. Tools like `npx skills add` install skills as
+  // symlinks, so we need to resolve them. For each symlinked skill directory,
+  // we add the real (resolved) parent path as an additional skill scan path.

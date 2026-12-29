@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-paths
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/paths.ts
+  start: 25
+  end: 42
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/paths.ts"
+excerpt: |2-
+  export const directories = Effect.fn("ConfigPaths.directories")(function* (directory: string, worktree?: string) {
+    const afs = yield* AppFileSystem.Service
+    return unique([
+      Global.Path.config,
+      ...(!Flag.MIMOCODE_DISABLE_PROJECT_CONFIG
+        ? yield* afs.up({
+            targets: [".mimocode"],
+            start: directory,
+            stop: worktree,
+          })
+        : []),
+      ...(yield* afs.up({
+        targets: [".mimocode"],
+        start: Global.Path.home,
+        stop: Global.Path.home,
+      })),
+      ...(Flag.MIMOCODE_CONFIG_DIR ? [Flag.MIMOCODE_CONFIG_DIR] : []),
+    ])

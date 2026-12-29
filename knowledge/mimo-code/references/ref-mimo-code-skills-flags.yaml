@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-flags
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/flag/flag.ts
+  start: 275
+  end: 291
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/flag/flag.ts"
+excerpt: |2-
+    get MIMOCODE_ENABLE_SKILL_SEARCH() {
+      return truthy("MIMOCODE_ENABLE_SKILL_SEARCH")
+    },
+  
+    // Skill-search ranking and loading policy. Exact mentions stay above BM25;
+    // the BM25/coverage blend has a 0.90 ceiling, and near-max results auto-load.
+    MIMOCODE_SKILL_SEARCH_EXACT_SCORE: 1,
+    MIMOCODE_SKILL_SEARCH_BM25_K1: 1.5,
+    MIMOCODE_SKILL_SEARCH_BM25_LENGTH_NORMALIZATION: 0.75,
+    MIMOCODE_SKILL_SEARCH_BM25_IDF_SMOOTHING: 0.5,
+    MIMOCODE_SKILL_SEARCH_BM25_SCORE_WEIGHT: 0.55,
+    MIMOCODE_SKILL_SEARCH_QUERY_COVERAGE_WEIGHT: 0.35,
+    MIMOCODE_SKILL_SEARCH_AUTO_LOAD_THRESHOLD: 0.85,
+    MIMOCODE_SKILL_SEARCH_SCORE_PRECISION: 4,
+    MIMOCODE_SKILL_SEARCH_MAX_RESULTS: 3,
+    MIMOCODE_SKILL_SEARCH_STEM_MIN_LENGTH: 3,
+    MIMOCODE_SKILL_SEARCH_FILE_SAMPLE_LIMIT: 10,

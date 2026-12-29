@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-message
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-message.ts
+  start: 55
+  end: 100
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-message.ts
+excerpt: |-
+  export interface LocalMessageBase {
+    id: string;
+    metadata?: LocalMessageMetadata;
+  }
+
+  export type LocalTextContent = TextContent;
+  export type LocalThinkingContent = ThinkingContent;
+  export type LocalImageContent = ImageContent;
+  export type LocalToolCall = ToolCall;
+  export type LocalInputPart =
+    | LocalTextContent
+    | LocalImageContent
+    | AudioContent
+    | VideoContent;
+
+  export interface LocalUserMessage
+    extends Omit<UserMessage, "timestamp" | "content">,
+      LocalMessageBase {
+    role: "user";
+    content: string | LocalInputPart[];
+    otid?: string;
+    timestamp: number;
+  }
+
+  export interface LocalAssistantMessage
+    extends Omit<AssistantMessage, "timestamp" | "usage">,
+      LocalMessageBase {
+    role: "assistant";
+    content: (LocalTextContent | LocalThinkingContent | LocalToolCall)[];

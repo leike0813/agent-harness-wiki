@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-paths
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-transcript.ts
+  start: 73
+  end: 90
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-transcript.ts
+excerpt: |-
+  export function localTranscriptMigrationCommand(storageDir: string): string {
+    const quotedStorageDir = `"${storageDir.replace(/"/g, '\\"')}"`;
+    return `letta local-backend migrate-transcripts --storage-dir ${quotedStorageDir}`;
+  }
+
+  export function transcriptManifestPath(conversationDir: string): string {
+    return join(conversationDir, "manifest.json");
+  }
+
+  export function transcriptMessagesPath(conversationDir: string): string {
+    return join(conversationDir, "messages.jsonl");
+  }
+
+  export function hasNonEmptyJsonl(path: string): boolean {
+    if (!existsSync(path)) return false;
+    const stats = statSync(path);
+    if (stats.size === 0) return false;
+    const bytesToRead = Math.min(stats.size, 4096);

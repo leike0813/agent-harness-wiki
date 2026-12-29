@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-mcp-connect
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/mcp/manager.ts
+  start: 501
+  end: 556
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/mcp/manager.ts"
+excerpt: |-2
+    async function connectAndCollectTools(): Promise<void> {
+      setDisabledStatuses();
+
+      const servers = Object.fromEntries(Object.entries(config.mcpServers ?? {}).filter(([name]) => !isDisabled(name)));
+      if (Object.keys(servers).length === 0) {
+        return;
+      }
+
+      // Pre-populate statuses as "connecting" so callers can see in-progress state
+      const serverNames = Object.keys(servers);
+      for (const name of serverNames) {
+        serverStatuses.set(name, {
+          name,
+          connected: false,
+          connecting: true,
+          toolCount: 0,
+          toolNames: [],
+          transport: getTransport(servers[name]!),
+        });
+      }
+
+      const attemptsAtStart = connectAttempts;
+      const { MCPClient } = await loadMcpModule();

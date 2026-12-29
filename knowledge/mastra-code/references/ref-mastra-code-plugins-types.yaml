@@ -1,0 +1,37 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-plugins-types
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/plugins/types.ts
+  start: 35
+  end: 59
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/plugins/types.ts"
+excerpt: |-2
+  export type PluginScope = 'global' | 'project';
+  export type PluginSource = 'local' | 'github';
+  export type PluginStatus = 'active' | 'inactive' | 'blocked' | 'load failed' | 'conflicted';
+
+  export type InstalledPluginRecord = {
+    enabled: boolean;
+    source: PluginSource;
+    specifier: string;
+    path: string;
+    entry: string;
+    ref?: string;
+    version?: string;
+    config?: Record<string, MastraCodePluginConfigValue>;
+  };
+
+  export type PluginRegistry = {
+    plugins: Record<string, InstalledPluginRecord>;
+    disabledPlugins?: string[];
+  };
+
+  export type ScopedInstalledPluginRecord = InstalledPluginRecord & {
+    id: string;
+    scope: PluginScope;
+    blocked?: boolean;
+  };

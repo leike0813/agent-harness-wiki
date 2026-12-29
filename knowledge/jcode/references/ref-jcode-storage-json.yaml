@@ -1,0 +1,18 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-storage-json
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-storage/src/lib.rs
+  start: 527
+  end: 538
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-storage/src/lib.rs"
+excerpt: |-
+  /// Fast JSON write: atomic rename but no fsync. Good for frequent saves where
+  /// durability on power loss is not critical (e.g., session saves during tool execution).
+  /// Data is still safe against process crashes (atomic rename protects against partial writes).
+  pub fn write_json_fast<T: Serialize + ?Sized>(path: &Path, value: &T) -> Result<()> {
+      write_json_inner(path, value, false, false)
+  }

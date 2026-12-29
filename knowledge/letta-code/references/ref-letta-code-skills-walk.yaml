@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-walk
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/skills.ts
+  start: 249
+  end: 323
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/skills.ts
+excerpt: |-
+  async function findSkillFiles(
+    currentPath: string,
+    rootPath: string,
+    skills: Skill[],
+    errors: SkillDiscoveryError[],
+    source: SkillSource,
+    visitedRealPaths: Set<string> = new Set(),
+  ): Promise<void> {
+    try {
+      const resolvedPath = await realpath(currentPath);
+      if (visitedRealPaths.has(resolvedPath)) {
+        return;
+      }
+      visitedRealPaths.add(resolvedPath);
+    } catch (error) {
+      errors.push({
+        path: currentPath,
+        message: `Failed to resolve directory path: ${error instanceof Error ? error.message : String(error)}`,
+      });
+      return;
+    }
+
+    try {
+      const entries = await readdir(currentPath, { withFileTypes: true });
+
+      for (const entry of entries) {
+        const fullPath = join(currentPath, entry.name);
+
+        try {

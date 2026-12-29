@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-skills-hidden
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/skills/src/lib.rs
+  start: 754
+  end: 790
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/skills/src/lib.rs
+excerpt: "            }\n        };\n\n        for entry in entries.flatten() {\n            let path = entry.path();\n            // Skip hidden subdirectories. Common offenders are `.git`,\n            // `.cache`, `.Trash`. The provided root itself is exempt:\n            // the user explicitly pointed `skills_dir` at it and we\n            // never filter it (it's passed directly to this function,\n            // not iterated). This check applies to *children* of the\n            // current directory at every depth — including depth 0,\n            // because a `.git/` right next to the skills we want is\n            // exactly the kind of noise we must not descend into.\n            if path\n                .file_name()\n                .and_then(|s| s.to_str())\n"

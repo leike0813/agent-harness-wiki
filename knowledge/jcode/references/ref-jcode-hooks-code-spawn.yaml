@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-hooks-code-spawn
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/hooks.rs
+  start: 493
+  end: 505
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/hooks.rs"
+excerpt: |-
+  let mut cmd = jcode_env::command(expand_home(program));
+  cmd.args(args);
+  if let Some(cwd) = event.cwd.as_deref().filter(|cwd| !cwd.is_empty())
+      && std::path::Path::new(cwd).is_dir()
+  {
+      cmd.current_dir(cwd);
+  }
+  apply_event_env(&mut cmd, event);

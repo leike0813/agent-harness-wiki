@@ -1,0 +1,38 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-oauth-store
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/remote-oauth.ts
+  start: 177
+  end: 202
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/remote-oauth.ts"
+excerpt: |2-
+  function defaultStorePath(): string {
+    return path.join(Global.Path.data, "mcp-auth.json")
+  }
+  
+  function defaultRead(): string | undefined {
+    try {
+      return readFileSync(defaultStorePath(), "utf8")
+    } catch {
+      return undefined
+    }
+  }
+  
+  async function defaultWrite(value: string | undefined): Promise<void> {
+    const filepath = defaultStorePath()
+    if (value === undefined) {
+      await rm(filepath, { force: true })
+      return
+    }
+    await mkdir(path.dirname(filepath), { recursive: true })
+    const tmp = `${filepath}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`
+    try {
+      await writeFile(tmp, value, { encoding: "utf8", mode: 0o600 })
+      await rename(tmp, filepath)
+      if (process.platform !== "win32") {
+        await chmod(filepath, 0o600).catch(() => {})
+      }

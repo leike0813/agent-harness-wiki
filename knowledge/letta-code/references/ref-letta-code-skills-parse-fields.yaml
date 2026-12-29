@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-parse-fields
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/skills.ts
+  start: 337
+  end: 367
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/skills.ts
+excerpt: |2-
+    const dirPath = relativePath.slice(0, -"/SKILL.MD".length);
+    const defaultId = dirPath || "root";
+
+    const frontmatterName = getFrontmatterString(frontmatter, "name");
+    const id =
+      getFrontmatterString(frontmatter, "id") || frontmatterName || defaultId;
+
+    const name =
+      frontmatterName ||
+      (typeof frontmatter.title === "string" ? frontmatter.title : null) ||
+      (id.split("/").pop() ?? "")
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (l) => l.toUpperCase());
+
+    let description = getFrontmatterString(frontmatter, "description") ?? null;
+    if (!description) {
+      const firstParagraph = body.trim().split("\n\n")[0];
+      description = firstParagraph || "No description available";
+    }
+    description = description.trim();

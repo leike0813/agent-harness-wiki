@@ -1,0 +1,17 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-agents-nesting
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/agent-controller/tools.ts
+  start: 27
+  end: 31
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/agent-controller/tools.ts"
+excerpt: |-2
+  const FORKED_SUBAGENT_NESTING_NOTICE =
+    'Do not call the `subagent` tool. You are currently running inside a forked subagent, and this is the maximum allowed subagent nesting level. Further subagent calls will return an error. Answer the task directly using the conversation history and the other tools available to you.';
+
+  const FORKED_SUBAGENT_TASK_NOTICE =
+    'Do not call `task_write`, `task_update`, `task_complete`, or `task_check` inside a forked subagent. Forked subagents keep the parent task-tool schemas for prompt-cache stability, but the parent agent owns the visible task list. Track forked subagent work in your final answer instead.';

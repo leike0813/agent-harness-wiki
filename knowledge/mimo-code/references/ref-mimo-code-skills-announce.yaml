@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-announce
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/prompt.ts
+  start: 2405
+  end: 2416
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/prompt.ts"
+excerpt: |2-
+        const userIndex = input.messages.findLastIndex((message) => message.info.role === "user")
+        if (userIndex < 0) return
+        // Mid-turn the user message precedes this turn's assistant steps; appending
+        // would rewrite cached history, so changes wait for the next user turn.
+        if (input.messages.slice(userIndex + 1).some((message) => message.info.role === "assistant")) return
+        yield* sys.refreshSkills()
+        let announced: Record<string, string> | undefined
+        for (const message of input.messages) {
+          if (message.info.role !== "user") continue
+          for (const part of message.parts) {
+            if (part.type !== "text" || !part.synthetic || part.ignored) continue
+            const meta = readSkillReminderMeta(part.metadata?.[SKILL_REMINDER_METADATA_KEY])

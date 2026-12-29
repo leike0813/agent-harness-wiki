@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-permission-merge
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/permissions/loader.ts
+  start: 247
+  end: 302
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/permissions/loader.ts
+excerpt: |-
+  ): Promise<PermissionRules> {
+    const normalizedWorkingDirectory = canonicalize(workingDirectory);
+    const sources = getPermissionSourcePaths(workingDirectory);
+    const settingsFiles = new Map<string, string>();
+    const signatures = new Map<string, string>();
+    for (const source of sources) {
+      const content = readSettings(source);
+      if (content === undefined) continue;
+      settingsFiles.set(source, content);
+      signatures.set(source, createHash("sha256").update(content).digest("hex"));
+    }
+    const cacheKey = normalizedWorkingDirectory;
+    const cached = permissionCache.get(cacheKey);
+
+    if (cached && cachedEntryMatchesSources(cached, sources, signatures)) {
+      ensurePermissionWatchers(sources);
+      return clonePermissions(cached.permissions);
+    }
+
+    const merged: PermissionRules = {

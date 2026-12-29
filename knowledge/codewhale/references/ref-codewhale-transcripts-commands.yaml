@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-commands
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/tui/src/commands/groups/session/sessions.rs
+  start: 55
+  end: 150
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/tui/src/commands/groups/session/sessions.rs
+excerpt: "    if trimmed.is_empty() {\n        lifecycle.open_picker(None);\n        return CommandResult::ok();\n    }\n\n    let mut parts = trimmed.split_whitespace();\n    let action = parts.next().unwrap_or(\"\").to_ascii_lowercase();\n    match action.as_str() {\n        \"prune\" => {\n            let days_str = match parts.next() {\n                Some(s) => s,\n                None => {\n                    return CommandResult::error(\n                        \"usage: /sessions prune <days>   (e.g. `/sessions prune 30` to drop sessions older than 30 days)\"\n                            .to_string(),\n                    );\n                }\n            };\n            let days: u64 = match days_str.parse() {\n                Ok(n) if n > 0 => n,\n                _ => {\n"

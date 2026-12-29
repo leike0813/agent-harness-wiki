@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-agent-instructions
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "Agent instructions"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  ## Agent instructions
+
+  Mastra Code loads project-specific instructions from `AGENTS.md` or `CLAUDE.md` files and injects them into the agent's system prompt. This is how you can customize the agent's behavior for your project.
+
+  ### Lookup order
+
+  For project instructions (first match wins):
+
+  1. `AGENTS.md` or `CLAUDE.md` in the project root
+  2. `.claude/AGENTS.md` or `.claude/CLAUDE.md`
+  3. `.mastracode/AGENTS.md` or `.mastracode/CLAUDE.md`
+
+  For global instructions (first match wins):
+
+  1. `~/.claude/AGENTS.md` or `~/.claude/CLAUDE.md`
+  2. `~/.mastracode/AGENTS.md` or `~/.mastracode/CLAUDE.md`
+  3. `~/.config/claude/AGENTS.md` or `~/.config/claude/CLAUDE.md`
+  4. `~/.config/mastracode/AGENTS.md` or `~/.config/mastracode/CLAUDE.md`

@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-load
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/config.ts
+  start: 812
+  end: 824
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/config.ts"
+excerpt: |2-
+          const global = yield* (modelsOnly ? loadGlobal(true) : getGlobal())
+          yield* merge(Global.Path.config, global, "global")
+  
+          if (Flag.MIMOCODE_CONFIG) {
+            yield* merge(Flag.MIMOCODE_CONFIG, yield* loadFile(Flag.MIMOCODE_CONFIG, modelsOnly))
+            log.debug("loaded custom config", { path: Flag.MIMOCODE_CONFIG })
+          }
+  
+          if (!Flag.MIMOCODE_DISABLE_PROJECT_CONFIG) {
+            for (const file of yield* ConfigPaths.files("mimocode", ctx.directory, ctx.worktree).pipe(Effect.orDie)) {
+              yield* merge(file, yield* loadFile(file, modelsOnly), "local")
+            }
+          }

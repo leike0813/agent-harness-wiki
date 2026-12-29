@@ -1,0 +1,46 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-config-overlay
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/CONFIGURATION.md
+  start: 481
+  end: 556
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/CONFIGURATION.md
+excerpt: '### User workspace entries
+
+
+  Interactive Agent sessions expose shell tools by default with approval gating
+
+  unless you explicitly disable them. For a shell opt-in that should live in the
+
+  user''s global config for noninteractive or durable-task profiles rather than in
+
+  the repository, add a workspace-scoped entry:
+
+
+  ```toml
+
+  [workspace.''/absolute/path/to/project'']
+
+  allow_shell = true
+
+  ```
+
+
+  The entry applies only when the launched workspace path matches the table key.
+
+  The legacy `[projects."/absolute/path/to/project"]` table is also accepted for
+
+  this user-owned override.
+
+
+  In interactive mode, the per-project overlay
+
+  `<workspace>/.codewhale/config.toml` is applied after this user entry. A
+
+  project-level `allow_shell = false` can still tighten the session; project-level
+
+  '

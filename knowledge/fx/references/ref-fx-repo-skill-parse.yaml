@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-skill-parse
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/skills/skill_contract.zig
+  start: 279
+  end: 350
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/skills/skill_contract.zig"
+excerpt: |-
+          // Recognized keys live only at the top level. An indented line continues
+          // the previous key's value, so a `name` or `description` nested under a
+          // map such as `metadata:` belongs to that map, not to the skill.
+          if (line.bytes[0] == ' ' or line.bytes[0] == '\t') {
+              if (previous_line_recognized) setFirstInvalidCause(&invalid_cause, .unsupported_multiline);
+              previous_line_recognized = false;
+              continue;
+          }

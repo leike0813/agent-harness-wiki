@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-memory-precedence
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/client-skills.ts
+  start: 560
+  end: 579
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/client-skills.ts
+excerpt: |2
+      );
+      errors.push(...sharedMemoryDiscovery.errors);
+      for (const skill of sharedMemoryDiscovery.skills) {
+        if (!isSkillAvailableForAgent(skill, options.agentId)) {
+          continue;
+        }
+        const existing = skillsById.get(skill.id);
+        if (existing?.source === "project" || existing?.source === "agent") {
+          continue;
+        }
+        skillsById.set(skill.id, skill);
+      }
+    }
+
+    return {
+      skills: [...skillsById.values()].sort(compareSkills),
+      errors,
+    };
+  }

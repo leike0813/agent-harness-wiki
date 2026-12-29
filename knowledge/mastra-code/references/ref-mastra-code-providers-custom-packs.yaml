@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-custom-packs
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/custom-packs.ts
+  start: 7
+  end: 37
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/custom-packs.ts"
+excerpt: |-2
+  export function removeCustomPackFromSettings(settings: GlobalSettings, packId: string): void {
+    if (!packId.startsWith('custom:')) return;
+    const packName = packId.slice('custom:'.length);
+    const removedPack = settings.customModelPacks.find(p => p.name === packName);
+    settings.customModelPacks = settings.customModelPacks.filter(p => p.name !== packName);
+
+    const modeDefaultsMatchRemovedPack =
+      !!removedPack &&
+      settings.models.modeDefaults.plan === removedPack.models.plan &&
+      settings.models.modeDefaults.build === removedPack.models.build &&
+      settings.models.modeDefaults.fast === removedPack.models.fast;
+
+    if (settings.models.activeModelPackId === packId) {
+      settings.models.activeModelPackId = null;
+      settings.models.modeDefaults = {};

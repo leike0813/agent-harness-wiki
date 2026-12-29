@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-fork
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/session.ts
+  start: 978
+  end: 991
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/session.ts"
+excerpt: |2-
+      const fork = Effect.fn("Session.fork")(function* (input: z.output<typeof ForkInput>) {
+        const directory = yield* InstanceState.directory
+        const original = yield* get(input.sessionID)
+        const title = input.title === undefined ? getForkedTitle(original.title) : ManualTitle.parse(input.title)
+        const session = yield* createNext({
+          directory,
+          workspaceID: original.workspaceID,
+          title,
+          prompt: original.prompt,
+        })
+        const idleByAgent = new Map<string, boolean>()
+        const sourceMsgs = Array.from(MessageV2.stream(input.sessionID, { agentID: "*" }))
+        for (const agentID of new Set(sourceMsgs.map((msg) => msg.info.agentID ?? "main"))) {
+          const idle = yield* runs.assertNotBusy(input.sessionID, agentID).pipe(

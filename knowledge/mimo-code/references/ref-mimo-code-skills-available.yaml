@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-available
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/skill/index.ts
+  start: 396
+  end: 406
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/skill/index.ts"
+excerpt: |2-
+      // Authorization only: `deny` means unusable by anyone, so this is also the
+      // set a user slash invocation resolves against.
+      const available = Effect.fn("Skill.available")(function* (agent?: Agent.Info) {
+        const list = Object.values((yield* snapshot()).skills).toSorted((a, b) => a.name.localeCompare(b.name))
+        if (!agent) return list
+        return list.filter((skill) => Permission.evaluate("skill", skill.name, agent.permission).action !== "deny")
+      })
+  
+      // Everything the model is allowed to see or act on. Anything the model can
+      // reach must come from here, never from `available` or `all`.
+      const modelInvocable = Effect.fn("Skill.modelInvocable")(function* (agent?: Agent.Info) {

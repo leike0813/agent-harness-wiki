@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-builtin-flags
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/flag/flag.ts
+  start: 452
+  end: 466
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/flag/flag.ts"
+excerpt: |2-
+    // Builtin skills are off unless the disable flag is explicitly false or 0.
+    get MIMOCODE_DISABLE_BUILTIN_SKILLS() {
+      return !falsy("MIMOCODE_DISABLE_BUILTIN_SKILLS")
+    },
+    // When builtins are enabled, skip the official document and media skills
+    // if MIMOCODE_DISABLE_OFFICIAL_SKILLS is set.
+    get MIMOCODE_DISABLE_OFFICIAL_SKILLS() {
+      return truthy("MIMOCODE_DISABLE_OFFICIAL_SKILLS")
+    },
+    // Opt-in for bundled skills that operate other agent CLIs (claude-code,
+    // codex, grok-build). Defaults to false so the preinstalled skill surface
+    // stays quiet; set MIMOCODE_ENABLE_AGENT_CLI_SKILLS=true to extract and load
+    // them. Env value alone decides the extract set — binary presence is not
+    // consulted.
+    get MIMOCODE_ENABLE_AGENT_CLI_SKILLS() {

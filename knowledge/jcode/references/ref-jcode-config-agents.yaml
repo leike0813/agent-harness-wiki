@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-config-agents
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-config-types/src/lib.rs
+  start: 595
+  end: 625
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-config-types/src/lib.rs"
+excerpt: |-
+  pub struct AgentsConfig {
+      /// Optional default model override for spawned swarm/subagent sessions.
+      ///
+      /// Leave unset (or use `"inherit"` / `"coordinator"`) to have spawned swarm
+      /// agents inherit the spawning coordinator's model. Set to a concrete model
+      /// string to change the worker default.
+      pub swarm_model: Option<String>,
+      /// Opt in to agent-selected worker models, restricted to the exact allowlist.
+      pub swarm_model_selection: bool,
+      /// Exact model/route strings the agent may request. Empty denies all overrides.
+      pub swarm_model_allowlist: Vec<String>,

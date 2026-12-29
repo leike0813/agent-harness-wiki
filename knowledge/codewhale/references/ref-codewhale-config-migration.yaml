@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-config-migration
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/CONFIGURATION.md
+  start: 1618
+  end: 1663
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/CONFIGURATION.md
+excerpt: "## Legacy top-level `base_url` and `api_key`\n\nOlder releases kept DeepSeek's endpoint and key at the top of `config.toml`,\nand each reader decided for itself which other routes inherited them. They\nnow live in provider tables only. An older file keeps working unchanged:\nevery load reads the top-level keys as if they were already in their table,\nby one rule, per file and per `[profiles.<name>]`:\n\n1. `provider = \"custom\"` with no `[providers.custom]` table: the endpoint, key\n   and a copy of the model become `[providers.custom]`.\n2. An endpoint on another vendor's official host (for example\n   `integrate.api.nvidia.com`, `xiaomimimo.com`, `openrouter.ai`, or the\n   ChatGPT Codex endpoint) belongs to that vendor's table, so a DeepSeek route\n   never sends requests there.\n"

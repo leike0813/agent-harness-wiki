@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-roots
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/client-skills.ts
+  start: 133
+  end: 172
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/client-skills.ts
+excerpt: |-
+  function getSkillRoots(components: {
+    agentId: string | undefined;
+    skillSources: SkillSource[];
+    configuredSkillsDirectory: string | null;
+    legacySkillsDirectory: string;
+    primaryProjectSkillsDirectory: string;
+    extraProjectSkillsDirectories: string[];
+    memorySkillsDirs: string[];
+    sharedMemorySkillsDirs: string[];
+  }): string[] {
+    const roots = new Set<string>();
+    const sourceSet = new Set(components.skillSources);
+
+    if (sourceSet.has("project")) {
+      if (components.configuredSkillsDirectory) {
+        roots.add(components.configuredSkillsDirectory);
+      }
+      for (const root of components.extraProjectSkillsDirectories)
+        roots.add(root);
+      roots.add(components.legacySkillsDirectory);
+      roots.add(components.primaryProjectSkillsDirectory);
+    }

@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-skill-collision
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/skill.rs
+  start: 810
+  end: 835
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/skill.rs"
+excerpt: |-
+  fn insert_shared_skill(&mut self, skill: Arc<Skill>) {
+      if let Some(shadowed) = self.skills.get(&skill.name)
+          && shadowed.path != skill.path
+      {
+          crate::logging::warn(&format!(
+              "Skill '{}' from '{}' shadows '{}'",
+              skill.name,
+              skill.path.display(),
+              shadowed.path.display()
+          ));
+      }
+      self.skills.insert(skill.name.clone(), skill);
+  }

@@ -1,0 +1,16 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-watch
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/index.ts
+  start: 927
+  end: 930
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/index.ts"
+excerpt: |2-
+        client.setNotificationHandler(ToolListChangedNotificationSchema, async () => {
+          log.info("tools list changed notification received", { server: name })
+          if (s.clients[name] !== client || s.status[name]?.status !== "connected") return
+          const resolved = await bridge.promise(getMcpConfig(name))

@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-claude
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/mcp.ts
+  start: 118
+  end: 133
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/mcp.ts"
+excerpt: |2-
+    if (input.type === "sse") {
+      return { warning: `skipped Claude Code MCP server "${name}"; unsupported transport "sse".` }
+    }
+  
+    if (input.args !== undefined && !Array.isArray(input.args)) {
+      return { warning: `skipped Claude Code MCP server "${name}"; args is not an array.` }
+    }
+  
+    const args = Array.isArray(input.args) ? input.args : []
+    if (!args.every((item) => typeof item === "string")) {
+      return { warning: `skipped Claude Code MCP server "${name}"; args must contain only strings.` }
+    }
+  
+    const enabled = input.disabled === true ? false : input.enabled === false ? false : true
+    const environment = stringRecord(input.environment) ?? stringRecord(input.env)
+    const timeout = typeof input.timeout === "number" ? input.timeout : undefined

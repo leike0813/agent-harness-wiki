@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mods-disable
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mods/disable.ts
+  start: 1
+  end: 19
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mods/disable.ts
+excerpt: |-
+  export const LETTA_DISABLE_MODS_ENV = "LETTA_DISABLE_MODS";
+  export const LEGACY_LETTA_DISABLE_EXTENSIONS_ENV = "LETTA_DISABLE_EXTENSIONS";
+
+  function isTruthyEnvFlag(value: string | undefined): boolean {
+    if (!value) return false;
+    const normalized = value.trim().toLowerCase();
+    return ["1", "true", "yes", "on"].includes(normalized);
+  }
+
+  export function areModsDisabled(env: NodeJS.ProcessEnv = process.env): boolean {
+    return (
+      isTruthyEnvFlag(env[LETTA_DISABLE_MODS_ENV]) ||
+      isTruthyEnvFlag(env[LEGACY_LETTA_DISABLE_EXTENSIONS_ENV])
+    );
+  }
+
+  export function shouldDisableMods(options?: {
+    cliFlag?: boolean;
+    env?: NodeJS.ProcessEnv;

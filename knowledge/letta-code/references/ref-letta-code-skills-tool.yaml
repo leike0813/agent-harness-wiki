@@ -1,0 +1,42 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-tool
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/tools/impl/skill.ts
+  start: 343
+  end: 381
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/tools/impl/skill.ts
+excerpt: |-
+  export async function skill(
+    args: SkillArgs,
+    dependencies: ReadSkillContentOptions = {},
+  ): Promise<SkillResult> {
+    validateRequiredParams(args, ["skill"], "Skill");
+    const { skill: skillName, toolCallId } = args;
+
+    if (!skillName || typeof skillName !== "string") {
+      throw new Error(
+        'Invalid skill name. The "skill" parameter must be a non-empty string.',
+      );
+    }
+
+    try {
+      const agentId = getResolvedAgentId(args);
+      const skillsDir = await getResolvedSkillsDir();
+
+      const fullContent = await loadRenderedSkillContent(skillName, {
+        ...dependencies,
+        agentId,
+        skillsDir,
+      });
+
+      if (toolCallId) {
+        queueSkillContent(
+          toolCallId,
+          wrapSkillContent(skillName, fullContent),
+          getSkillContentScope(args),
+        );
+      }

@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-session-id
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-core/src/id.rs
+  start: 250
+  end: 280
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-core/src/id.rs"
+excerpt: |-
+  pub fn new_memorable_session_id() -> (String, String) {
+      new_memorable_session_id_avoiding(&HashSet::new())
+  }
+
+  /// Generate a memorable session identity that avoids names already held by
+  /// active sessions. A process-wide atomic cursor gives concurrent creators
+  /// distinct candidates, while `used_names` preserves uniqueness across server
+  /// reloads by excluding identities discovered from active-session markers.
+  pub fn new_memorable_session_id_avoiding(used_names: &HashSet<String>) -> (String, String) {

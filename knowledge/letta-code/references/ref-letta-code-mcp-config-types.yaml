@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-config-types
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mcp-client.ts
+  start: 18
+  end: 41
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mcp-client.ts
+excerpt: |-
+  export interface StdioMcpServerConfig extends McpServerConfigBase {
+    transport?: "stdio";
+    command: string;
+    args?: string[];
+    env?: Record<string, string>;
+    cwd?: string;
+  }
+
+  export interface HttpMcpServerConfig extends McpServerConfigBase {
+    transport: "http";
+    url: string;
+    headers?: Record<string, string>;
+  }
+
+  export interface SseMcpServerConfig extends McpServerConfigBase {
+    transport: "sse";
+    url: string;
+    headers?: Record<string, string>;
+  }
+
+  export type McpServerConfig =
+    | StdioMcpServerConfig
+    | HttpMcpServerConfig
+    | SseMcpServerConfig;

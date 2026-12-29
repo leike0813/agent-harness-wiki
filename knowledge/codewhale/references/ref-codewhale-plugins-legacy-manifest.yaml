@@ -1,0 +1,85 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-plugins-legacy-manifest
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/PLUGIN_BUNDLES.md
+  start: 86
+  end: 131
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/PLUGIN_BUNDLES.md
+excerpt: '### `plugin.toml` (legacy Codewhale format)
+
+
+  ```toml
+
+  schema_version = 1
+
+
+  [plugin]
+
+  name = "example"
+
+  version = "0.1.0"
+
+  description = "Example instruction and MCP bundle"
+
+  author = "Example Author"
+
+
+  [skills]
+
+  path = "skills"
+
+
+  [commands]
+
+  path = "commands"
+
+
+  [agents]
+
+  path = "agents"
+
+
+  [hooks]
+
+  path = "hooks"
+
+
+  [mcp_servers.local]
+
+  command = "node"
+
+  args = ["server.js"]
+
+  cwd = "mcp"
+
+
+  [mcp_servers.remote]
+
+  url = "https://example.invalid/mcp"
+
+
+  [capabilities]
+
+  network_hosts = ["example.invalid"]
+
+
+  [when]
+
+  os = ["macos", "linux", "windows"]
+
+  binaries = ["node"]
+
+  ```
+
+
+  Legacy TOML names are 1–64 lowercase ASCII letters, digits, or internal
+
+  hyphens. A pre-versioned manifest without `schema_version` still parses, with
+
+  a migration warning from `/plugin validate` (and `0.0.0` displayed when
+
+  '

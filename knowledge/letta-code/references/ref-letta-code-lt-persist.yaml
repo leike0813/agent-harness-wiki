@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-persist
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-store.ts
+locator:
+  kind: file_lines
+  file: src/backend/local/local-store.ts
+  start: 2760
+  end: 2810
+excerpt: |2-
+          conversation,
+          messagesPath,
+          upgradeMessages,
+        );
+        const manifest = createLocalTranscriptManifest({
+          migratedFrom: "versioned-pi-ai-message-jsonl",
+        });
+        writeLocalTranscriptManifest(conversationDir, manifest);
+        const metadata = this.transcriptMetadataByConversationKey.get(key);
+        if (metadata) {
+          this.transcriptMetadataByConversationKey.set(key, {
+            ...metadata,
+            messageFormat: LOCAL_TRANSCRIPT_MESSAGE_FORMAT,
+            manifestValidated: true,
+            timing: transcriptTimingForConversationDir(conversationDir, manifest),
+          });
+        }
+        activeMessageFormat = LOCAL_TRANSCRIPT_MESSAGE_FORMAT;
+      }
+
+      if (activeMessageFormat !== LOCAL_TRANSCRIPT_MESSAGE_FORMAT) return;

@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-markdown
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/markdown.ts
+  start: 70
+  end: 89
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/markdown.ts"
+excerpt: |2-
+  export async function parse(filePath: string) {
+    const template = await Filesystem.readText(filePath)
+  
+    try {
+      const md = matter(template)
+      return md
+    } catch {
+      try {
+        return matter(fallbackSanitization(template))
+      } catch (err) {
+        throw new FrontmatterError(
+          {
+            path: filePath,
+            message: `${filePath}: Failed to parse YAML frontmatter: ${err instanceof Error ? err.message : String(err)}`,
+          },
+          { cause: err },
+        )
+      }
+    }
+  }

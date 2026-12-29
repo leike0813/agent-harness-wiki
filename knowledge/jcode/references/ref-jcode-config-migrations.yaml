@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-config-migrations
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/config/config_file.rs
+  start: 440
+  end: 452
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/config/config_file.rs"
+excerpt: |-
+  /// One-time migration: flip a persisted legacy `swarm_spawn_mode =
+  /// "visible"` to the current `"inline"` default.
+  ///
+  /// Historically `visible` was the default, and any full-config
+  /// `Config::save()` (model switches, display toggles, ...) baked that
+  /// then-default into the user's config.toml. When the default changed to
+  /// `inline`, those users stayed pinned to `visible` forever. This rewrites
+  /// exactly that one line (preserving the rest of the file byte-for-byte)
+  /// and drops a marker so it runs at most once.

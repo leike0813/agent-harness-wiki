@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-hooks-config-fields
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-config-types/src/lib.rs
+  start: 869
+  end: 915
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-config-types/src/lib.rs"
+excerpt: |-
+  pub struct HooksConfig {
+      /// Synchronous input transformers run before each tool call. Each receives
+      /// the tool input JSON on stdin and may print replacement JSON on stdout.
+      /// Empty stdout or any failure leaves the input unchanged.
+      pub pre_tool_transform: Option<HookCommands>,
+      /// Max milliseconds to wait for each input transformer (default: 500).
+      pub pre_tool_transform_timeout_ms: u64,

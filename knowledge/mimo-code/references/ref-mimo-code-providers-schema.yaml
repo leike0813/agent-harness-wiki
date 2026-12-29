@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-schema
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/provider.ts
+  start: 78
+  end: 93
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/provider.ts"
+excerpt: |2-
+  export class Info extends Schema.Class<Info>("ProviderConfig")({
+    api: Schema.optional(Schema.String),
+    name: Schema.optional(Schema.String),
+    env: Schema.optional(Schema.mutable(Schema.Array(Schema.String))),
+    id: Schema.optional(Schema.String),
+    npm: Schema.optional(Schema.String),
+    whitelist: Schema.optional(Schema.mutable(Schema.Array(Schema.String))),
+    blacklist: Schema.optional(Schema.mutable(Schema.Array(Schema.String))),
+    options: Schema.optional(
+      Schema.StructWithRest(
+        Schema.Struct({
+          apiKey: Schema.optional(Schema.String),
+          baseURL: Schema.optional(Schema.String),
+          enterpriseUrl: Schema.optional(Schema.String).annotate({
+            description: "GitHub Enterprise URL for copilot authentication",
+          }),

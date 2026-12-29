@@ -1,0 +1,38 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-load
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/loader.ts
+  start: 19
+  end: 110
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/loader.ts
+excerpt: |-
+  export function loadGlobalHooks(): HooksConfig {
+    try {
+      return settingsManager.getSettings().hooks || {};
+    } catch (error) {
+      debugLog("hooks", "loadGlobalHooks: Settings not initialized yet", error);
+      return {};
+    }
+  }
+
+  export async function loadProjectHooks(
+    workingDirectory: string = process.cwd(),
+  ): Promise<HooksConfig> {
+    if (!settingsManager.isWorkspaceTrusted(workingDirectory)) return {};
+    try {
+      return (
+        (await settingsManager.loadProjectSettings(workingDirectory)).hooks ?? {}
+      );
+    } catch (error) {
+      debugLog("hooks", "loadProjectHooks: Settings not available", error);
+      return {};
+    }
+  }
+
+  export async function loadProjectLocalHooks(
+    workingDirectory: string = process.cwd(),
+  ): Promise<HooksConfig> {

@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-hook-limits
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/hooks/limits.zig
+  start: 5
+  end: 15
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/hooks/limits.zig"
+excerpt: |-
+  /// How long one hook may run when it sets no timeout of its own.
+  pub const default_timeout_ms: u32 = 60_000;
+  /// The longest timeout a hook may ask for.
+  pub const max_timeout_ms: u32 = 600_000;
+  /// The most characters in each of these, per field: added context, a reason, continue text,
+  /// a stop reason, and a message. A longer one is cut, and the person sees a notice.
+  pub const text_chars: usize = 10_000;
+  /// How many times Stop may keep one turn going.
+  pub const stop_continuations_per_turn: u8 = 3;
+  /// How many times SubagentStop may keep one subagent going.
+  pub const subagent_stop_continuations: u8 = 3;

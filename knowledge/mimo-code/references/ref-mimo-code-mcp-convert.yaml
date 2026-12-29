@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-convert
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/index.ts
+  start: 451
+  end: 470
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/index.ts"
+excerpt: |2-
+  export function convertMcpTool(mcpTool: MCPToolDef, client: MCPClient, timeout?: number, context?: TurnContext): Tool {
+    const inputSchema = mcpTool.inputSchema
+  
+    // Spread first, then override type to ensure it's always "object"
+    const schema: JSONSchema7 = {
+      ...(inputSchema as JSONSchema7),
+      type: "object",
+      properties: (inputSchema.properties ?? {}) as JSONSchema7["properties"],
+      additionalProperties: false,
+    }
+  
+    return dynamicTool({
+      description: mcpTool.description ?? "",
+      inputSchema: ToolCompat.toolJsonSchema(schema),
+      execute: async (args: unknown, options) => {
+        let validatedArgs: Record<string, unknown>
+        if (args === undefined) {
+          validatedArgs = {}
+        } else {
+          const checked = ToolCompat.validateObjectToolInput(args)

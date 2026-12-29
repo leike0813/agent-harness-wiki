@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-stdio-spawn
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/client.rs
+  start: 265
+  end: 284
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/client.rs"
+excerpt: |-
+  command
+      .args(&config.args)
+      .envs(&env)
+      .env(crate::inherited_children::MCP_CHILD_MARKER_ENV, "1")
+      .stdin(Stdio::piped())
+      .stdout(Stdio::piped())
+      .stderr(Stdio::piped())
+      .kill_on_drop(true);
+  // Own process group so shutdown also stops `npx` wrapper descendants
+  // (node), which otherwise outlive the wrapper and keep running.
+  #[cfg(unix)]
+  command.process_group(0);
+  if let Some(dir) = working_dir {
+      command.current_dir(dir);
+  }

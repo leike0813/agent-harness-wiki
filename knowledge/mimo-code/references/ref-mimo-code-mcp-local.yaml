@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-local
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/mcp.ts
+  start: 16
+  end: 30
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/mcp.ts"
+excerpt: |2-
+  export class Local extends Schema.Class<Local>("McpLocalConfig")({
+    type: Schema.Literal("local").annotate({ description: "Type of MCP server connection" }),
+    command: Schema.mutable(Schema.Array(Schema.String)).annotate({
+      description: "Command and arguments to run the MCP server",
+    }),
+    environment: Schema.optional(Schema.Record(Schema.String, Schema.String)).annotate({
+      description: "Environment variables to set when running the MCP server",
+    }),
+    enabled: Schema.optional(Schema.Boolean).annotate({
+      description: "Enable or disable the MCP server on startup",
+    }),
+    timeout: Schema.optional(Schema.Number).annotate({
+      description: "Timeout in ms for MCP server requests. Defaults to 5000 (5 seconds) if not specified.",
+    }),
+    sampling: samplingField,

@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-global
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/config.ts
+  start: 624
+  end: 638
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/config.ts"
+excerpt: |2-
+      const loadGlobal = Effect.fnUntraced(function* (modelsOnly = false) {
+        let result: Info = pipe(
+          {},
+          mergeDeep(yield* loadFile(path.join(Global.Path.config, "config.json"), modelsOnly)),
+          mergeDeep(yield* loadFile(path.join(Global.Path.config, "mimocode.json"), modelsOnly)),
+          mergeDeep(yield* loadFile(path.join(Global.Path.config, "mimocode.jsonc"), modelsOnly)),
+        )
+  
+        if (modelsOnly) return result
+        const legacy = path.join(Global.Path.config, "config")
+        if (existsSync(legacy)) {
+          yield* Effect.promise(() =>
+            import(pathToFileURL(legacy).href, { with: { type: "toml" } })
+              .then(async (mod) => {
+                const { provider, model, ...rest } = mod.default

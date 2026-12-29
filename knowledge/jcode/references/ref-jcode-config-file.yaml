@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-config-file
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/config/config_file.rs
+  start: 20
+  end: 35
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/config/config_file.rs"
+excerpt: |-
+  /// Get the config file path
+  pub fn path() -> Option<PathBuf> {
+      jcode_dir().ok().map(|d| d.join("config.toml"))
+  }
+
+  /// Load config from file, with environment variable overrides
+  pub fn load() -> Self {
+      let mut config = Self::load_from_file().unwrap_or_default();
+      config.apply_env_overrides();
+      config
+  }

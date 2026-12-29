@@ -1,0 +1,39 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-hooks-interface-b
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/plugin/src/index.ts
+  start: 481
+  end: 507
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/plugin/src/index.ts"
+excerpt: |2-
+    "experimental.chat.messages.transform"?: (
+      input: {},
+      output: {
+        messages: {
+          info: Message
+          parts: Part[]
+        }[]
+      },
+    ) => Promise<void>
+    "experimental.chat.system.transform"?: (
+      input: { sessionID?: string; model: Model },
+      output: {
+        system: string[]
+      },
+    ) => Promise<void>
+    /**
+     * Called before session compaction starts. Allows plugins to customize
+     * the compaction prompt.
+     *
+     * - `context`: Additional context strings appended to the default prompt
+     * - `prompt`: If set, replaces the default compaction prompt entirely
+     */
+    "experimental.session.compacting"?: (
+      input: { sessionID: string },
+      output: { context: string[]; prompt?: string },
+    ) => Promise<void>
+    /**

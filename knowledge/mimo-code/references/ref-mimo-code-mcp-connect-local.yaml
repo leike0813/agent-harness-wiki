@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-connect-local
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/index.ts
+  start: 771
+  end: 782
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/index.ts"
+excerpt: |2-
+        const [cmd, ...args] = mcp.command
+        const cwd = yield* InstanceState.directory
+        // Own the child through the public child_process API. SDK StdioClientTransport
+        // clears its private `_process` in close() before callers can read exitCode, and
+        // onclose does not receive the code — so the failure snapshot must be captured here.
+        const transport = new ObservingStdioTransport({
+          command: cmd,
+          args,
+          cwd,
+          // childProcessEnv: MCP servers are third-party binaries running as the user.
+          // Note for `opencode` configured as its own MCP server: that nested engine no longer
+          // inherits the host's credentials or config content, and falls back to reading auth.json

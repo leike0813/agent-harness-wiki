@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-auth-file
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/auth/index.ts
+  start: 9
+  end: 23
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/auth/index.ts"
+excerpt: |2-
+  const file = path.join(Global.Path.data, "auth.json")
+  
+  /**
+   * Credentials supplied by an embedding host (the desktop app runs the engine in-process).
+   *
+   * Kept in memory on purpose: the previous channel was `MIMOCODE_AUTH_CONTENT`, and anything in
+   * the environment is readable by every child the engine spawns — the bash tool alone turns
+   * `echo $MIMOCODE_AUTH_CONTENT` into a credential dump, and a sibling can still read
+   * `/proc/<pid>/environ` even after the child's own env is scrubbed. A module-level value has no
+   * such surface. The env var is still honored so workspace children keep working (they receive it
+   * explicitly), but hosts should prefer `inject`.
+   */
+  let injected: string | undefined
+  
+  /** Set (or clear, with `undefined`) the in-process credentials. Read on every `all()`. */

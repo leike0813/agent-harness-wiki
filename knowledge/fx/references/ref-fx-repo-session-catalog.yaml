@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-catalog
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/catalog.zig
+  start: 1
+  end: 9
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/catalog.zig"
+excerpt: |-
+  //! L3: the catalog, `index.jsonl`.
+  //!
+  //! The index is derived and rebuildable. It holds one checksummed line per
+  //! change: `put` (a session's summary), `opened` (a host opened it) and
+  //! `del` (a tombstone), appended under `index.lock` and never fsynced.
+  //! Folding it keeps the newest record per id; a tombstone is final, so a
+  //! deleted id never comes back (`tests/tla/session_manager/Catalog.tla` `NoResurrection`).
+  //! `list` and `resolve` reconcile the index with the published folders;
+  //! `rebuild` re-derives it from the folders and sweeps `.tmp` and `.trash`.

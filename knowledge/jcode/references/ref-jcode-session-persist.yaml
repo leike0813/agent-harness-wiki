@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-session-persist
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/session/persistence.rs
+  start: 700
+  end: 720
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/session/persistence.rs"
+excerpt: |-
+  fn save_inner(&mut self, force: bool) -> Result<()> {
+      if self.externally_stored {
+          return Ok(());
+      }
+      // Shutdown waits for this guard so it cannot exit mid-checkpoint.
+      let pre_start = Instant::now();
+      let _save_guard = SAVES_IN_FLIGHT
+          .read()
+          .unwrap_or_else(|poisoned| poisoned.into_inner());

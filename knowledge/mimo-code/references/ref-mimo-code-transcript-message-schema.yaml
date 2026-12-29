@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-message-schema
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/message-v2.ts
+  start: 609
+  end: 637
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/message-v2.ts"
+excerpt: |2-
+  export const User = Base.extend({
+    role: z.literal("user"),
+    time: z.object({
+      created: z.number(),
+    }),
+    format: Format.optional(),
+    summary: z
+      .object({
+        title: z.string().optional(),
+        body: z.string().optional(),
+        diffs: Snapshot.FileDiff.array(),
+      })
+      .optional(),
+    agent: z.string(),
+    model: z.object({
+      providerID: ProviderID.zod,
+      modelID: ModelID.zod,
+      variant: z.string().optional(),
+    }),
+    system: z.string().optional(),
+    systemMode: z.enum(["append", "replace-agent"]).optional(),
+    harness: z.enum(["auto", "codex", "default"]).optional(),
+    task_id: z.string().optional(),
+    tools: z.record(z.string(), z.boolean()).optional(),
+    provenance: Provenance.optional(),
+  }).meta({
+    ref: "UserMessage",
+  })
+  export type User = z.infer<typeof User>

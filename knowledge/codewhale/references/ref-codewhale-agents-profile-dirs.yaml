@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-agents-profile-dirs
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/fleet/profile.rs
+  start: 11
+  end: 35
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/fleet/profile.rs
+excerpt: "use codewhale_agent_contract::worker_profile::{ShellPolicy, WorkerRuntimeProfile};\n\npub use codewhale_config::{\n    FleetDelegationHints, FleetLoadout, FleetProfile, FleetProfilePermissions, FleetRole, FleetSlot,\n};\n\npub use super::roster::ProfileOrigin;\n\npub const WORKSPACE_AGENT_PROFILE_DIR: &str = \".codewhale/agents\";\npub const PERSONAL_AGENT_PROFILE_DIR: &str = \"agents\";\n/// Claude Code agent definitions, read from both the project and the home\n/// directory (`<workspace>/.claude/agents`, `~/.claude/agents`).\npub const CLAUDE_AGENT_DIR: &str = \".claude/agents\";\n\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum FleetProfileScope {\n    Project,\n    Personal,\n}\n\nimpl FleetProfileScope {\n    #[must_use]\n    pub fn label(self) -> &'static str {\n        match self {\n"

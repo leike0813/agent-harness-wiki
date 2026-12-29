@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-docs-mods-packaged
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-docs-mods
+locator:
+  kind: document_section
+  heading: Packaged mods
+official_url: https://docs.letta.com/configuration/mods/index.md
+excerpt: |-
+  Beyond single mod files, mods can be distributed as npm packages. Packaged mods include their own dependencies and are installed into a managed registry so they can be enabled, disabled, or updated independently.
+
+  Install a packaged mod:
+
+  ```
+  letta install npm:@scope/package-name
+  ```
+
+  Manage installed packages:
+
+  ```
+  letta mods list                        # show mod files and installed packages
+  letta mods list --agent <agent-id>     # also include this agent's MemFS mods
+  letta mods enable <package-spec>
+  letta mods disable <package-spec>
+  letta mods update npm:@scope/package   # update to the latest version in place
+  letta mods remove <package-spec>
+  ```

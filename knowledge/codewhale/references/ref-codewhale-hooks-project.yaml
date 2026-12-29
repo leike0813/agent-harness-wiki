@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-project
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 229
+  end: 246
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: '### Project-local hooks
+
+
+  A repository may ship `<workspace>/.codewhale/hooks.toml` using the same shape,
+
+  but only its `[[hooks]]` entries are merged — a project file cannot change
+
+  `enabled`, `default_timeout_secs`, or `working_dir`, which always come from your
+
+  own config. Because hooks are executable configuration, project hooks load
+
+  **only** after both workspace trust and separate approval of the exact hooks file
+
+  in user-owned config. Use `/hooks review` to inspect the commands and digest,
+
+  then `/hooks approve <digest>` to enable those bytes on the next session. Review
+
+  any scripts the commands call too. A file change requires another approval.
+
+  `/hooks revoke` blocks future and queued launches; it does not stop commands
+
+  '

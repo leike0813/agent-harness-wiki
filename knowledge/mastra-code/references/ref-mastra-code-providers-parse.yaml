@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-parse
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/settings.ts
+  start: 882
+  end: 910
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/settings.ts"
+excerpt: |-2
+  /** Read and sanitize the `customProviders` list of settings.json. */
+  export function parseCustomProviders(rawProviders: unknown): CustomProviderSetting[] {
+    if (!Array.isArray(rawProviders)) return [];
+
+    const parsedProviders: CustomProviderSetting[] = [];
+    for (const rawProvider of rawProviders) {
+      if (!rawProvider || typeof rawProvider !== 'object') continue;
+
+      const candidate = rawProvider as Record<string, unknown>;
+      const name = typeof candidate.name === 'string' ? candidate.name.trim() : '';
+      const url = typeof candidate.url === 'string' ? candidate.url.trim() : '';
+      if (!name || !url) continue;
+
+      const providerId = getCustomProviderId(name);
+      const models = Array.isArray(candidate.models)
+        ? [
+            ...new Set(
+              candidate.models

@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-record
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-conversation-record.ts
+  start: 19
+  end: 60
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-conversation-record.ts
+excerpt: |-
+  export function createLocalConversationRecord(
+    conversationId: string,
+    agentId: string,
+    body: Partial<ConversationCreateBody> = {},
+  ): StoredConversation {
+    const bodyRecord = body as Record<string, unknown>;
+    const now = new Date().toISOString();
+    const modelSettings = supportedConversationModelSettingsFromBody(bodyRecord);
+    return {
+      id: conversationId,
+      agent_id: agentId,
+      archived: false,
+      archived_at: null,
+      created_at: now,
+      updated_at: now,
+      last_message_at: null,
+      summary: optionalStringOrNull(bodyRecord.summary) ?? null,
+      in_context_message_ids: [],
+      ...(typeof bodyRecord.model === "string" || bodyRecord.model === null
+        ? {
+            model:
+              bodyRecord.model === null
+                ? null

@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-skills-frontmatter
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/skill-install/src/frontmatter.rs
+  start: 83
+  end: 115
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/skill-install/src/frontmatter.rs
+excerpt: "/// installation requires frontmatter, a path-safe name, and a description.\n/// Neither mode grants tools, model selection, execution, or fork authority.\npub fn validate_skill_frontmatter(\n    metadata: Option<&HashMap<String, String>>,\n    path: Option<&Path>,\n    mode: SkillValidationMode,\n) -> Result<Vec<String>, String> {\n    let Some(metadata) = metadata else {\n        return match mode {\n            SkillValidationMode::Strict => {\n                Err(\"SKILL.md is missing the leading '---' frontmatter fence\".into())\n            }\n            SkillValidationMode::Lenient => Ok(vec![\n                \"missing frontmatter; using the Markdown heading as the skill name\".into(),\n                \"missing description\".into(),\n            ]),\n        };\n    };\n"

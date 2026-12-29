@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-session-journal
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/session/journal.rs
+  start: 1
+  end: 30
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/session/journal.rs"
+excerpt: |-
+  use chrono::{DateTime, Utc};
+  use serde::{Deserialize, Serialize};
+  use std::collections::BTreeSet;
+
+  use super::{
+      EnvSnapshot, SessionImproveMode, SessionStatus, StoredCompactionState, StoredMemoryInjection,
+      StoredMessage, StoredReplayEvent,
+  };
+
+  #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+  pub(super) struct SessionJournalMeta {

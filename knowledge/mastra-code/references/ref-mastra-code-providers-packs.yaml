@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-packs
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/onboarding/builtin-model-packs.ts
+  start: 8
+  end: 22
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/onboarding/builtin-model-packs.ts"
+excerpt: |-2
+  export const BUILTIN_MODEL_PACKS = {
+    anthropic: { build: anthropicBuild, plan: anthropicBuild, fast: anthropicFast, om: anthropicFast },
+    openai: { build: openaiBuild, plan: openaiPlan, fast: openaiFast, om: openaiFast },
+    'github-copilot': {
+      // The adapter supports Chat Completions, not Anthropic-shaped Copilot endpoints.
+      build: 'github-copilot/gpt-4.1',
+      plan: 'github-copilot/gemini-2.5-pro',
+      fast: 'github-copilot/grok-code-fast-1',
+    },
+    'kimi-code-plan-cn': { build: 'kimi-code-plan-cn/kimi-for-coding' },
+    xai: { build: 'xai/grok-4.7' },
+    google: { build: 'google/gemini-4-neon', om: 'google/gemini-3.8-flash' },
+    deepseek: { build: 'deepseek/deepseek-v4-pro', om: 'deepseek/deepseek-flash' },
+    mastra: { build: 'mastra/anthropic/claude-opus-5.5' },
+  } as const;

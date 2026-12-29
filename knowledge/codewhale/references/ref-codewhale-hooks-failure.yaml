@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-failure
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 714
+  end: 753
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: "## Failure behavior\n\n- A non-zero exit is logged at `warn` under the `hooks` tracing target with the\n  hook name, event, exit code, duration, and a generic failure category. Raw\n  stdout/stderr/error text is not persisted in the log receipt.\n- For `execute`-path events, `continue_on_error = false` stops later hooks for\n  that event; except on `tool_call_before` (above) it does not roll back the\n  action that fired them.\n- Structured observer events (`turn_end`, `subagent_*`, `session_busy`,\n  `session_idle`, `session_error`, `waiting_for_user`, `pre_compact`) always continue to the\n  next matching hook.\n- Observer events use a bounded persistent dispatcher. Queue-full and\n  dispatcher-unavailable submissions are not retried silently; the TUI keeps\n"

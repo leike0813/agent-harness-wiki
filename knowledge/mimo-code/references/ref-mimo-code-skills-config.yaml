@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-config
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/skills.ts
+  start: 5
+  end: 12
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/skills.ts"
+excerpt: |2-
+  export const Info = Schema.Struct({
+    paths: Schema.optional(Schema.Array(Schema.String)).annotate({
+      description: "Additional paths to skill folders",
+    }),
+    urls: Schema.optional(Schema.Array(Schema.String)).annotate({
+      description: "URLs to fetch skills from (e.g., https://example.com/.well-known/skills/)",
+    }),
+  }).pipe(withStatics((s) => ({ zod: zod(s) })))

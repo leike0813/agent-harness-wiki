@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-prune
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/utils/prune-cli.ts
+  start: 1
+  end: 16
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/utils/prune-cli.ts"
+excerpt: |-2
+  /**
+   * `mastracode prune` — storage maintenance from a non-interactive shell.
+   *
+   * The in-TUI `/prune` command has to stop the UI, quiesce background writers
+   * (MCP, workers, intervals) and then exit the process, because retention
+   * deletes and VACUUM need the database to themselves. A standalone process
+   * already satisfies that contract — and, unlike `/prune`, it does not require a
+   * rendered prompt first, so maintenance stays reachable when the TUI cannot
+   * start. Without it a large mastra.db has no in-app remedy (issue #22056).
+   *
+   * Usage:
+   *   mastracode prune                 delete rows older than the retention policies
+   *   mastracode prune --vacuum        prune, then checkpoint WAL + VACUUM to return disk to the OS

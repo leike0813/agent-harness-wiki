@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-mcp-env-expand
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/mcp/config.ts
+  start: 228
+  end: 243
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/mcp/config.ts"
+excerpt: |-2
+  /**
+   * Expand `${VAR}` and `${VAR:-default}` references in a string from the
+   * environment, matching how Claude Code resolves values in `.mcp.json`.
+   * A referenced variable that is unset or empty falls back to its default,
+   * or to an empty string when no default is given.
+   */
+  export function expandEnvVars(value: string, env: NodeJS.ProcessEnv = process.env): string {
+    return value.replace(
+      /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g,
+      (_match, bracedName, fallback, bareName) => {
+        const name = bracedName ?? bareName;
+        const resolved = env[name];
+        if (resolved !== undefined && resolved !== '') return resolved;
+        return fallback ?? '';
+      },
+    );

@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-skill-announce
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-app-core/src/agent/turn_execution.rs
+  start: 991
+  end: 1015
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-app-core/src/agent/turn_execution.rs"
+excerpt: |-
+  /// Announce skills installed after the session's system prompt was built.
+  ///
+  /// The "Available Skills" section is frozen per session (see
+  /// `prompt_skills_snapshot`) because rewriting the system prompt forces a
+  /// KV cache miss on the whole conversation. New skills are instead
+  /// described once, in a note appended before the next user message.
+  pub(crate) fn announce_late_skills(&mut self) {

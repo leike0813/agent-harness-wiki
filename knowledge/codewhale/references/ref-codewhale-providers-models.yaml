@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-providers-models
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/MODELS_AND_PROVIDERS.md
+  start: 85
+  end: 140
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/MODELS_AND_PROVIDERS.md
+excerpt: "## 2. Per-provider model naming rules (`models` block)\n\nEvery row in `providers[]`, `descriptors[]` and `legacy_tui` inside\n`crates/config/assets/provider_descriptors.json` carries a `models` object:\n\n```json\n\"models\": {\n  \"ids\": \"catalog\",\n  \"accept\": [],\n  \"strip_prefixes\": [\"models/\"],\n  \"aliases\": {\n    \"gemini-3.7-flash\": \"gemini-3.8-flash\"\n  },\n  \"wire_slugs\": {\n    \"deepseek-v4-pro\": \"deepseek-ai/DeepSeek-V4-Pro\"\n  }\n}\n```\n\n### The four `models.ids` policies\n\n`ModelIdsPolicy` (`crates/config/src/descriptors.rs`) controls how a provider\ntreats model IDs after prefix stripping and alias lookup:\n\n| Policy | Behavior | Examples |\n| --- | --- | --- |\n"

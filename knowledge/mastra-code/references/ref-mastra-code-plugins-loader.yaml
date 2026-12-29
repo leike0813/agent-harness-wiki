@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-plugins-loader
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/plugins/loader.ts
+  start: 42
+  end: 74
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/plugins/loader.ts"
+excerpt: |-2
+  export async function loadPlugins(options: LoadPluginsOptions): Promise<LoadedPlugin[]> {
+    const globalRegistry =
+      options.globalRegistry ?? loadPluginRegistry(path.join(getPluginRoot('global', options), 'plugins.json'));
+    const projectRegistry =
+      options.projectRegistry ??
+      (options.trustWorkspace === true
+        ? loadPluginRegistry(path.join(getPluginRoot('project', options), 'plugins.json'))
+        : EMPTY_PLUGIN_REGISTRY);
+    const records = mergePluginRegistries(globalRegistry, projectRegistry);
+    const loaded: LoadedPlugin[] = [];
+
+    for (const record of records) {
+      if (record.blocked) {
+        loaded.push({ ...record, status: 'blocked', tools: {}, toolNames: [] });
+        continue;
+      }
+      if (!record.enabled) {

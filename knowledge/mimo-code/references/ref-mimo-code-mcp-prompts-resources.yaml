@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-mcp-prompts-resources
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/mcp/index.ts
+  start: 1573
+  end: 1589
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/mcp/index.ts"
+excerpt: |2-
+      const prompts = Effect.fn("MCP.prompts")(function* () {
+        const s = yield* getState()
+        yield* refreshHost(s)
+        const cfg = yield* cfgSvc.get()
+        yield* syncAddedConfig(s, cfg.mcp)
+        const config = { ...cfg.mcp, ...s.added, ...HostMcp.get() }
+        yield* pruneStaleClients(s, config)
+        return yield* collectFromConnected(s, config, (c) => c.listPrompts().then((r) => r.prompts), "prompts")
+      })
+  
+      const resources = Effect.fn("MCP.resources")(function* () {
+        const s = yield* getState()
+        yield* refreshHost(s)
+        const cfg = yield* cfgSvc.get()
+        yield* syncAddedConfig(s, cfg.mcp)
+        const config = { ...cfg.mcp, ...s.added, ...HostMcp.get() }
+        yield* pruneStaleClients(s, config)

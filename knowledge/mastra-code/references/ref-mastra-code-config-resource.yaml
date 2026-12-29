@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-config-resource
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/utils/project.ts
+  start: 510
+  end: 539
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/utils/project.ts"
+excerpt: |-2
+  /**
+   * Get an explicit resource ID override, if configured.
+   *
+   * Resource IDs act as shared tags — two users who set the same resourceId
+   * will share threads and observations for that resource.
+   *
+   * Priority:
+   *   1. MASTRA_RESOURCE_ID environment variable
+   *   2. Project config: .mastracode/database.json → resourceId
+   *   3. Global config: ~/.mastracode/database.json → resourceId
+   *   4. null (use auto-detected value)
+   */
+  export function getResourceIdOverride(projectDir?: string, configDirName = DEFAULT_CONFIG_DIR): string | null {
+    // 1. Environment variable
+    if (process.env.MASTRA_RESOURCE_ID) {
+      return process.env.MASTRA_RESOURCE_ID;
+    }
+
+    // 2. Project-level config
+    if (projectDir) {

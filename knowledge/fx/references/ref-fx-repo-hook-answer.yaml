@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-hook-answer
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/hooks/answer.zig
+  start: 6
+  end: 18
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/hooks/answer.zig"
+excerpt: |-
+  pub const Decision = enum {
+      proceed,
+      allow,
+      ask,
+      deny,
+
+      /// The order that decides which stance wins in a merge, from weakest to strongest.
+      pub fn strictness(self: Decision) u8 {
+          return switch (self) {
+              .proceed => 0,
+              .allow => 1,
+              .ask => 2,
+              .deny => 3,

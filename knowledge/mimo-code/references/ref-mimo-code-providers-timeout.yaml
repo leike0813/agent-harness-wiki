@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-timeout
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/provider.ts
+  start: 97
+  end: 111
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/provider.ts"
+excerpt: |2-
+          timeout: Schema.optional(
+            Schema.Union([PositiveInt, Schema.Literal(false)]).annotate({
+              description:
+                "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout.",
+            }),
+          ).annotate({
+            description:
+              "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout.",
+          }),
+          headerTimeout: Schema.optional(
+            Schema.Union([PositiveInt, Schema.Literal(false)]).annotate({
+              description:
+                "Timeout in milliseconds while waiting for response headers. OpenAI defaults to 300000 (5 minutes). Set to false to disable.",
+            }),
+          ),

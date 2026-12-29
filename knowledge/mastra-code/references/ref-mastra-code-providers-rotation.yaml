@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-providers-rotation
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/auth/account-rotation-processor.ts
+  start: 1
+  end: 21
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/auth/account-rotation-processor.ts"
+excerpt: |-2
+  /**
+   * Error-driven rotation across a provider's OAuth account registry.
+   *
+   * When the active account cannot serve a request (rate limit, quota
+   * exhaustion, dead token, persistent outage), the next account in insertion
+   * order is selected for the request and the request retried. OAuth fetch
+   * wrappers read that request-scoped selection on every HTTP attempt, so
+   * concurrent runs can't swap each other's credentials. Every switch is
+   * persisted as a non-transient `data-mastracode-account-switch` part so it
+   * shows in the transcript and survives history reload.
+   *
+   * Two classes, two lanes — the split is load-bearing. The processor runner
+   * walks `[...inputProcessors, ...outputProcessors, ...errorProcessors]` when

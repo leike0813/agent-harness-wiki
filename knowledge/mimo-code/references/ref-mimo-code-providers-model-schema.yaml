@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-model-schema
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/provider.ts
+  start: 8
+  end: 29
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/provider.ts"
+excerpt: |2-
+  export const Model = Schema.Struct({
+    id: Schema.optional(Schema.String),
+    name: Schema.optional(Schema.String),
+    family: Schema.optional(Schema.String),
+    release_date: Schema.optional(Schema.String),
+    attachment: Schema.optional(Schema.Boolean),
+    reasoning: Schema.optional(Schema.Boolean),
+    temperature: Schema.optional(Schema.Boolean),
+    tool_call: Schema.optional(Schema.Boolean),
+    interleaved: Schema.optional(
+      Schema.Union([
+        Schema.Literal(true),
+        Schema.Struct({
+          field: Schema.Literals(["reasoning", "reasoning_content", "reasoning_details"]),
+        }),
+      ]),
+    ),
+    cost: Schema.optional(
+      Schema.Struct({
+        input: Schema.Number,
+        output: Schema.Number,
+        cache_read: Schema.optional(Schema.Number),

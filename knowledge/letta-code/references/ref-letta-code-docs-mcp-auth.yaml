@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-docs-mcp-auth
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-docs-mcp
+locator:
+  kind: document_section
+  heading: Authentication
+official_url: https://docs.letta.com/agent-sdk/mcp/index.md
+excerpt: |-
+  Supply bearer tokens or other remote credentials through `headers`:
+
+  ```
+  mcpServers: {
+    internal: {
+      type: "http",
+      url: "https://mcp.example.com/mcp",
+      headers: {
+        Authorization: `Bearer ${process.env.MCP_ACCESS_TOKEN}`,
+        "X-Organization": process.env.MCP_ORGANIZATION_ID!,
+      },
+    },
+  }
+  ```
+
+  The Agent SDK does not open an interactive OAuth browser flow. Complete OAuth in your host application and pass the resulting access token to the session. Keep credentials in environment variables or a secret manager rather than source code.

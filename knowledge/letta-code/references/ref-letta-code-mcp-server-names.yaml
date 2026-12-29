@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-server-names
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/api/mcp-tool-names.ts
+  start: 43
+  end: 62
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/api/mcp-tool-names.ts
+excerpt: |-
+  function formatServerMcpToolName(
+    serverName: string,
+    alias: string,
+    toolName: string,
+  ): string {
+    const sourcePrefix = `mcp__${normalizeMcpName(serverName)}__`;
+    const rawName = toolName.startsWith(sourcePrefix)
+      ? toolName.slice(sourcePrefix.length)
+      : toolName;
+    return formatClientMcpToolName(alias, rawName);
+  }
+
+  export function nameServerMcpTools(
+    server: UnifiedMcpServer,
+    alias: string,
+    tools: UnifiedMcpTool[],
+    used: Set<string>,
+  ): { name: string; tool: UnifiedMcpTool }[] {
+    return [...tools]
+      .sort((left, right) => left.id.localeCompare(right.id))

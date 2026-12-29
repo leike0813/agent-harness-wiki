@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-skill-candidates
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/skills/skill_runtime.zig
+  start: 349
+  end: 371
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/skills/skill_runtime.zig"
+excerpt: |-
+  /// Lists every folder and link in a root. A root with no read authority
+  /// follows no links, but still lists them, so each one gets a diagnostic
+  /// instead of a silent skip.
+  fn collectSkillEntries(
+      alloc: Allocator,
+      dir: *std.Io.Dir,
+  ) !std.ArrayList(SkillEntry) {
+      var entries: std.ArrayList(SkillEntry) = .empty;
+      errdefer freeSkillEntries(alloc, &entries);
+      var it = dir.iterate();
+      while (try it.next(io_mod.getIo())) |entry| {
+          const linked = entry.kind == .sym_link;
+          if (entry.kind != .directory and !linked) continue;
+          const name = try alloc.dupe(u8, entry.name);
+          entries.append(alloc, .{ .name = name, .linked = linked }) catch |err| {

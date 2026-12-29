@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-storage
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/storage.zig
+  start: 1
+  end: 9
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/storage.zig"
+excerpt: |-
+  //! L0 (posix storage): the only code in the session manager that touches the
+  //! file system. It knows nothing about sessions.
+  //!
+  //! Policy owned here:
+  //! - every folder is created `0700` and every file `0600`;
+  //! - nothing under the root is reached through a symlink: existing files and
+  //!   folders open with `follow_symlinks = false`, and new files are created
+  //!   exclusively, which fails on any existing name, a symlink included;
+  //! - writes and reads loop until done, so callers never see partial I/O.

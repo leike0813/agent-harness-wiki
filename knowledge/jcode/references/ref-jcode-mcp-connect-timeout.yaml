@@ -1,0 +1,16 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-connect-timeout
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/manager.rs
+  start: 15
+  end: 20
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/manager.rs"
+excerpt: |-
+  /// Bound on how long a tool call will wait for a not-yet-connected MCP server
+  /// to come up before failing with a clean tool error. Keeps a slow/hanging
+  /// server from blocking a single tool call forever (and never blocks spawn).
+  const CONNECT_ON_CALL_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);

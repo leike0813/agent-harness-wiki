@@ -1,0 +1,39 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-persist
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/settings-manager.ts
+  start: 742
+  end: 775
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/settings-manager.ts
+excerpt: |2-
+  
+        let existingSettings: Record<string, unknown> = {};
+        if (exists(settingsPath)) {
+          try {
+            const content = await readFile(settingsPath);
+            existingSettings = JSON.parse(content) as Record<string, unknown>;
+          } catch {}
+        }
+
+        for (const key of OBSOLETE_SETTINGS_KEYS) {
+          delete existingSettings[key];
+        }
+
+        const merged: Record<string, unknown> = { ...existingSettings };
+        const settingsRecord = this.settings as unknown as Record<
+          string,
+          unknown
+        >;
+        for (const key of this.managedKeys) {
+          if (!this.dirtyKeys.has(key)) {
+            continue;
+          }
+          if (key in settingsRecord) {
+            merged[key] = settingsRecord[key];
+          } else {
+            delete merged[key];
+          }

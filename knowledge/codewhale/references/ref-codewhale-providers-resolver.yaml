@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-providers-resolver
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/MODELS_AND_PROVIDERS.md
+  start: 162
+  end: 210
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/MODELS_AND_PROVIDERS.md
+excerpt: "### `resolve_model` step order\n\n`codewhale_config::route::resolve_model(provider, raw, base_url)`\n(`crates/config/src/route/resolver.rs`) returns\n`Result<ResolvedModel, RouteError>`, where `ResolvedModel` carries `logical`\n(the resolved provider-scoped model name), `wire_id` (the exact string sent on\nthe wire), `offering: Option<ProviderModelOffering>`, `model: Option<ModelId>`\n(the canonical cross-provider catalog join, such as\n`google/gemini-4-hydrogen`), `alias_matched` and `is_auto`.\n\nIt executes these steps in order:\n\n1. **Trim and check `auto`.** Leading and trailing whitespace is removed; empty\n   input returns `RouteError::EmptyModel`. An ASCII case-insensitive `\"auto\"`\n   returns `is_auto: true` (`logical = \"auto\"`, `wire_id = \"auto\"`).\n"

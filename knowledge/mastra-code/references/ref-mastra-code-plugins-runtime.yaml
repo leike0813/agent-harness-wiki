@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-plugins-runtime
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/plugin.ts
+  start: 121
+  end: 149
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/plugin.ts"
+excerpt: |-2
+  export type MastraCodePluginRuntime = {
+    /**
+     * The running controller, or `undefined` when it does not exist yet.
+     * @experimental see {@link MastraCodePluginRuntime}
+     */
+    getController?: () => MastraCodePluginController | undefined;
+    /**
+     * The active session, or `undefined` before one has been created.
+     * @experimental see {@link MastraCodePluginRuntime}
+     */
+    getActiveSession?: () => MastraCodePluginSession | undefined;
+    /**
+     * Borrow the host's persistence when booting a nested controller. Do not close
+     * these instances or run storage maintenance on them; the host owns their lifetime.
+     * Opening the same SQLite files with a plugin-local native library is unsafe.
+     */
+    getStorage?: () => {
+      storage: MastraCompositeStore;
+      storageBackend: 'libsql' | 'pg';

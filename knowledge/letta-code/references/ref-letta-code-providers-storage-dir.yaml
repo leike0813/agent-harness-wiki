@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-providers-storage-dir
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/utils/local-backend-paths.ts
+  start: 8
+  end: 18
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/utils/local-backend-paths.ts
+excerpt: |-
+  
+  export function getLocalBackendStorageDir(
+    homeDir?: string,
+    env: NodeJS.ProcessEnv = process.env,
+  ): string {
+    const configDir =
+      homeDir === undefined || hasGlobalConfigDirOverride(env)
+        ? resolveGlobalConfigDir(env, homeDir)
+        : join(homeDir, ".letta");
+    return env[LOCAL_BACKEND_DIR_ENV] ?? join(configDir, "lc-local-backend");
+  }

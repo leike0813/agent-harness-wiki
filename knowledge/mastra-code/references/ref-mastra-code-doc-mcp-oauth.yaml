@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-mcp-oauth
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "HTTP OAuth"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  #### HTTP OAuth
+
+  HTTP servers can also use OAuth when the server supports MCP authorization. Add an `oauth` object, optionally with a `redirectUrl` (it defaults to a stable loopback URL when omitted). Mastra Code stores OAuth client data and tokens in the app data directory.
+
+  Mastra Code passes this configuration to `@mastra/mcp` when connecting. The redirect URL must use HTTPS unless it's a loopback HTTP URL, and it must be handled by a callback endpoint that can complete the OAuth flow for that server.
+
+  ```json title=".mastracode/mcp.json"
+  {
+    "mcpServers": {

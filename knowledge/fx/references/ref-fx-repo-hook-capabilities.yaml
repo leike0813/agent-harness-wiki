@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-hook-capabilities
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/hooks/event.zig
+  start: 89
+  end: 103
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/hooks/event.zig"
+excerpt: |-
+              .permission_request => .{ .allow = true, .deny = true, .match = .tool_name },
+              .permission_denied => .{ .retry = true, .match = .tool_name },
+              .post_tool_use => .{ .context = true, .stop_turn = true, .replace_output = true, .match = .tool_name },
+              .post_tool_use_failure => .{ .context = true, .stop_turn = true, .match = .tool_name },
+              .post_tool_batch => .{ .context = true, .stop_turn = true },
+              .stop => .{ .continue_turn = true },
+              .stop_failure => .{},
+              .interrupt => .{},
+              .subagent_start => .{ .context = true },
+              .subagent_stop => .{ .continue_turn = true },
+              .pre_compact => .{ .deny = true, .context = true, .match = .trigger },
+              .post_compact => .{ .match = .trigger },
+              .notification => .{ .match = .notification_type },
+              .config_change => .{ .deny = true, .match = .source },

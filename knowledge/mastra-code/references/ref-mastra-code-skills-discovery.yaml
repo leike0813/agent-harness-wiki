@@ -1,0 +1,30 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-discovery
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/workspace/skills/workspace-skills.ts
+  start: 1103
+  end: 1120
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/workspace/skills/workspace-skills.ts"
+excerpt: |-2
+      try {
+        const entries = await this.#source.readdir(skillsPath);
+
+        // Process all skill directories in parallel (each is independent)
+        const results = await Promise.allSettled(
+          entries
+            .filter(entry => entry.type === 'directory')
+            .map(async entry => {
+              const entryPath = this.#joinPath(skillsPath, entry.name);
+              const skillFilePath = this.#joinPath(entryPath, 'SKILL.md');
+
+              if (await this.#source.exists(skillFilePath)) {
+                const skill = await this.#parseSkillFile(skillFilePath, entry.name, source);
+                return skill;
+              }
+              return null;
+            }),
+        );

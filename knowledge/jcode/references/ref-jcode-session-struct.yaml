@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-session-struct
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/session.rs
+  start: 83
+  end: 100
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/session.rs"
+excerpt: |-
+  pub struct Session {
+      pub id: String,
+      /// Set before the first snapshot, never changed by journal updates.
+      /// Even without visible messages the phone needs this session's metadata.
+      #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+      pub created_from_phone: bool,
+      pub parent_id: Option<String>,
+      pub title: Option<String>,
+      #[serde(default, skip_serializing_if = "Option::is_none")]
+      pub custom_title: Option<String>,
+      pub created_at: DateTime<Utc>,
+      pub updated_at: DateTime<Utc>,

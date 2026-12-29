@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-conditions
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 188
+  end: 228
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: '### Conditions
+
+
+  | Condition | Matches | Supported on |
+
+  | --- | --- | --- |
+
+  | `{ type = "always" }` | every invocation (also the default when omitted) | every event |
+
+  | `{ type = "tool_name", name = "bash" }` | exact tool name; `*` globs are supported, e.g. `mcp__*`. The shell tool''s spellings `bash`, `Bash`, and `exec_shell` are aliases: a condition naming any one matches all three | `tool_call_before`, `tool_call_after`, `shell_env`, `on_error` |
+
+  | `{ type = "tool_category", category = "shell" }` | tool category | `tool_call_before`, `tool_call_after`, `shell_env`, `on_error` |
+
+  | `{ type = "mode", mode = "plan" }` | the context''s mode string, case-insensitive | every event **except** `shell_env` |
+
+  '

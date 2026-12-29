@@ -1,0 +1,22 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-hook-input
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/hooks/protocol.zig
+  start: 27
+  end: 37
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/hooks/protocol.zig"
+excerpt: |-
+  fn writeInputObject(json: *std.json.Stringify, ev: event.Event) std.Io.Writer.Error!void {
+      try json.beginObject();
+      try json.objectField("session_id");
+      try json.write(ev.scope.session_id);
+      try json.objectField("transcript_path");
+      try json.write(ev.scope.transcript_path);
+      try json.objectField("cwd");
+      try json.write(ev.scope.cwd);
+      try json.objectField("permission_mode");
+      try json.write(ev.scope.permission_mode);

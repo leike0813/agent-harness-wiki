@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-load
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/protocol.rs
+  start: 684
+  end: 716
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/protocol.rs"
+excerpt: |-
+  fn load_project_locals(project_root: &std::path::Path) -> Self {
+      let mut merged = Self::default();
+      for relative in [".jcode/mcp.json", ".mcp.json", ".claude/mcp.json"] {
+          let path = project_root.join(relative);
+          if path.exists()
+              && let Ok(config) = Self::load_from_file(&path)
+          {
+              Self::merge_servers_preferring_runnable(&mut merged.servers, config.servers);
+          }
+      }
+      merged
+  }

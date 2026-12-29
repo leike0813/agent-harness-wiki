@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-model-usage-doc
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: docs/MODEL_USAGE.md
+  start: 18
+  end: 40
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/docs/MODEL_USAGE.md"
+excerpt: |-
+  ## Units and coverage
+
+  - `count` counts **tracked agent turns with at least one persisted assistant
+    response on this route**. A turn is anchored to a persisted input message.
+    Tool, truncated-answer, and reload continuations count once per route. The
+    session journal preserves the turn identity across handoff and restart. A new
+    input starts a new turn. If a later request fails or is cancelled, earlier
+    persisted responses still constitute use. This does not measure task success.

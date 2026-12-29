@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-stdin-session
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/hooks/types.ts
+  start: 117
+  end: 145
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/hooks/types.ts"
+excerpt: |-2
+  export interface SessionWorktreeInfo {
+    /** Absolute path to the worktree root. */
+    path: string;
+    /** Branch checked out in the worktree, when it can be resolved. */
+    branch?: string;
+    /** Absolute path to the main repository the worktree is linked to. */
+    mainRepoPath?: string;
+  }
+
+  /**
+   * Why SessionStart fired: `startup` when Mastra Code starts, `thread_change` when the
+   * session binds a different thread later (its first message creates one, `/new`, or a
+   * thread is resumed).
+   */
+  export type SessionStartSource = 'startup' | 'thread_change';
+
+  export interface HookStdinSession extends HookStdinBase {
+    hook_event_name: 'SessionStart' | 'SessionEnd';
+    /** Set on SessionStart only. */
+    source?: SessionStartSource;
+    /**

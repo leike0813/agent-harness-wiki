@@ -1,0 +1,29 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-skills-search
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/tool/skill-search.ts
+  start: 33
+  end: 49
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/tool/skill-search.ts"
+excerpt: |2-
+            let agent = yield* agents.get(ctx.agent)
+            let available = yield* skill.modelInvocable(agent)
+            let results = searchSkills(params.query, available)
+            if (results.length === 0) {
+              yield* skill.refresh()
+              agent = yield* agents.get(ctx.agent)
+              available = yield* skill.modelInvocable(agent)
+              results = searchSkills(params.query, available)
+            }
+            if (results.length === 0) {
+              return {
+                title: "No matching skill",
+                output: JSON.stringify({ status: "no_match", results: [], loaded_skill_id: null }, null, 2),
+                metadata: { status: "no_match", loadedSkillID: null as string | null },
+              }
+            }
+            const loaded =

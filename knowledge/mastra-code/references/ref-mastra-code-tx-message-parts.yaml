@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-message-parts
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/agent/message-list/state/types.ts
+  start: 126
+  end: 141
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/agent/message-list/state/types.ts"
+excerpt: |-2
+  export type MastraMessageContentV2 = {
+    format: 2; // format 2 === UIMessage in AI SDK v4
+    parts: MastraMessagePart[];
+    experimental_attachments?: UIMessageV4['experimental_attachments'];
+    content?: UIMessageV4['content'];
+    toolInvocations?: UIMessageV4['toolInvocations'];
+    reasoning?: UIMessageV4['reasoning'];
+    annotations?: UIMessageV4['annotations'];
+    metadata?: Record<string, unknown>;
+    providerMetadata?: MastraProviderMetadata;
+  };
+
+  // maps to AI SDK V4 UIMessage
+  export type MastraDBMessage = MastraMessageShared & {
+    content: MastraMessageContentV2;
+  };

@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-execute
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/executor.ts
+  start: 328
+  end: 395
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/executor.ts
+excerpt: |-
+  export async function executeHooks(
+    hooks: HookCommand[],
+    input: HookInput,
+    workingDirectory: string = process.cwd(),
+  ): Promise<HookExecutionResult> {
+    const results: HookResult[] = [];
+    const feedback: string[] = [];
+    let blocked = false;
+    let errored = false;
+    let updatedInput: Record<string, unknown> | undefined;
+
+    for (const hook of hooks) {
+      const result = await executeHookCommand(hook, input, workingDirectory);
+      results.push(result);
+
+      if (result.exitCode === HookExitCode.ALLOW) {
+        if (result.stdout?.trim()) {
+          if (input.event_type === "PreToolUse" && !updatedInput) {
+            try {
+              const json = JSON.parse(result.stdout.trim());
+              const rewritten = json?.hookSpecificOutput?.updatedInput;
+              if (

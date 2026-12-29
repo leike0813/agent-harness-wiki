@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-piece
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/schema.zig
+  start: 193
+  end: 201
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/schema.zig"
+excerpt: |-
+      pub const Piece = struct {
+          turn: u64,
+          /// fx's name for the piece (`steering`, `tool_call`, ...); checked
+          /// by `validItemType`, never interpreted (D17).
+          type: []const u8,
+          data: []const u8,
+          /// Hashes of the blobs this piece refers to; each exists before the line.
+          blobs: []const []const u8 = &.{},
+      };

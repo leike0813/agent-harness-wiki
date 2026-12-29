@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-stored-message
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-session-types/src/lib.rs
+  start: 281
+  end: 293
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-session-types/src/lib.rs"
+excerpt: |-
+  pub struct StoredMessage {
+      pub id: String,
+      pub role: Role,
+      pub content: SharedContent,
+      #[serde(default, skip_serializing_if = "Option::is_none")]
+      pub display_role: Option<StoredDisplayRole>,
+      #[serde(default, skip_serializing_if = "Option::is_none")]
+      pub timestamp: Option<DateTime<Utc>>,
+      #[serde(default, skip_serializing_if = "Option::is_none")]
+      pub tool_duration_ms: Option<u64>,
+      #[serde(default, skip_serializing_if = "Option::is_none")]
+      pub token_usage: Option<StoredTokenUsage>,
+  }

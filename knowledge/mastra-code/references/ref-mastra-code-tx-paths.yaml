@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-paths
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/utils/project.ts
+  start: 214
+  end: 243
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/utils/project.ts"
+excerpt: |-2
+  /**
+   * Get the database path for mastracode
+   * Can be overridden with the MASTRA_DB_PATH environment variable for debugging.
+   */
+  export function getDatabasePath(): string {
+    if (process.env.MASTRA_DB_PATH) {
+      return process.env.MASTRA_DB_PATH;
+    }
+    return path.join(getAppDataDir(), 'mastra.db');
+  }
+
+  /**
+   * Get the vector database path for mastracode.
+   * Separate from the main DB to avoid bloating it with embedding data.
+   */
+  export function getVectorDatabasePath(): string {
+    return path.join(getAppDataDir(), 'mastra-vectors.db');
+  }
+
+  /**
+   * Get the observability DuckDB database path for mastracode.
+   * Separate from the main DB — DuckDB is used for OLAP-style trace/score/feedback queries.
+   * Can be overridden with the MASTRA_OBSERVABILITY_DB_PATH environment variable.
+   */

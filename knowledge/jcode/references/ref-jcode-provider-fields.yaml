@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-provider-fields
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-config-types/src/lib.rs
+  start: 508
+  end: 540
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-config-types/src/lib.rs"
+excerpt: |-
+  pub struct NamedProviderConfig {
+      #[serde(rename = "type")]
+      pub provider_type: NamedProviderType,
+      pub base_url: String,
+      pub api: Option<String>,
+      pub auth: NamedProviderAuth,
+      pub auth_header: Option<String>,
+      /// Extra HTTP headers sent with every request to this provider.
+      #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+      pub headers: std::collections::BTreeMap<String, String>,
+      pub api_key_env: Option<String>,
+      pub api_key: Option<String>,
+      pub env_file: Option<String>,
+      pub default_model: Option<String>,
+      pub requires_api_key: Option<bool>,

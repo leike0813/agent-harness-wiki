@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-limit
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/provider/provider.ts
+  start: 1477
+  end: 1490
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/provider/provider.ts"
+excerpt: |2-
+                limit: {
+                  context: (() => {
+                    const explicit = model.limit?.context ?? existingModel?.limit?.context
+                    if (explicit !== undefined) return explicit
+                    const key = `${providerID}/${modelID}`
+                    if (!warnedContextDefaults.has(key)) {
+                      warnedContextDefaults.add(key)
+                      log.warn("limit.context not configured and not found in models.dev", {
+                        providerID,
+                        modelID,
+                        defaulting_to: DEFAULT_CONTEXT_WINDOW,
+                        fix: `Set limit.context explicitly in mimocode.json under provider.${providerID}.models.${modelID}`,
+                      })
+                    }

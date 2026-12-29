@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-mcp-merge
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/mcp/config.ts
+  start: 449
+  end: 472
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/mcp/config.ts"
+excerpt: |-2
+  /**
+   * Merge configs: claude (lowest priority) < global < project (highest).
+   * Later configs override earlier by server name.
+   * Skipped entries are accumulated, but if a higher-priority config provides
+   * a valid entry for a skipped name, the skip is removed.
+   */
+  function mergeConfigs(...configs: McpConfig[]): McpConfig {
+    const merged: Record<string, McpServerConfig> = {};
+    const allSkipped: McpSkippedServer[] = [];
+
+    for (const config of configs) {
+      if (config.mcpServers) {
+        for (const [name, server] of Object.entries(config.mcpServers)) {
+          merged[name] = server;
+        }
+      }
+      if (config.skippedServers) {
+        allSkipped.push(...config.skippedServers);
+      }
+    }
+
+    // Remove skipped entries that were resolved by a valid config at any priority

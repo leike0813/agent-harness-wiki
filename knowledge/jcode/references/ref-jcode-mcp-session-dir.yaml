@@ -1,0 +1,20 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-session-dir
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/protocol.rs
+  start: 704
+  end: 712
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/protocol.rs"
+excerpt: |-
+  /// Load from default locations, resolving project-local config
+  /// (`.jcode/mcp.json`, `.mcp.json`, `.claude/mcp.json`, and the per-project
+  /// entries in `~/.claude.json`) against `project_dir` instead of the
+  /// process working directory when provided.
+  ///
+  /// Remote/client sessions run inside a long-lived server whose cwd is
+  /// unrelated to the session's project, so the session working directory
+  /// must be threaded through explicitly (issue #420).

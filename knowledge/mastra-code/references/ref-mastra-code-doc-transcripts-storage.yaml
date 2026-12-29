@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-transcripts-storage
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "Storage"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  ## Storage
+
+  Mastra Code stores threads, messages, state, and observational memory in a database. It uses LibSQL by default with a local file in the operating system's application data directory:
+
+  | Platform | Directory                                   |
+  | -------- | ------------------------------------------- |
+  | macOS    | `~/Library/Application Support/mastracode/` |
+  | Linux    | `~/.local/share/mastracode/`                |
+  | Windows  | `%APPDATA%\mastracode\`                     |
+
+  Credentials and global settings are stored alongside the database. To switch to a remote LibSQL (Turso) or PostgreSQL backend, run `/settings` and select a storage backend. You'll be prompted for a connection URL.

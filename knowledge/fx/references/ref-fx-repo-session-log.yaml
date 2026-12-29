@@ -1,0 +1,17 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-session-log
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/session_manager/log.zig
+  start: 1
+  end: 6
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/session_manager/log.zig"
+excerpt: |-
+  //! L1: one append-only log file.
+  //!
+  //! Owns the line format's frame (the CRC32C field), the seq check, the batch
+  //! append, the torn-tail cut on open, and bounded forward and backward reads.
+  //! It knows nothing of event meanings beyond `v`, `seq`, `kind` and `crc`.

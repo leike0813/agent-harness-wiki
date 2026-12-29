@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-subdirs
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: packages/core/src/workspace/skills/workspace-skills.ts
+  start: 1361
+  end: 1379
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/packages/core/src/workspace/skills/workspace-skills.ts"
+excerpt: |-2
+      // Discover reference, script, and asset files (parallel — independent subdirs)
+      const [references, scripts, assets] = await Promise.all([
+        this.#discoverFilesInSubdir(skillPath, 'references'),
+        this.#discoverFilesInSubdir(skillPath, 'scripts'),
+        this.#discoverFilesInSubdir(skillPath, 'assets'),
+      ]);
+
+      // Build indexable content (instructions + references)
+      const indexableContent = await this.#buildIndexableContent(body, skillPath, references);
+
+      return {
+        ...metadata,
+        instructions: body,
+        source,
+        references,
+        scripts,
+        assets,
+        indexableContent,
+      };

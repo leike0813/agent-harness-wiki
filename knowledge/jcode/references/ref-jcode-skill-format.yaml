@@ -1,0 +1,23 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-skill-format
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/skill.rs
+  start: 552
+  end: 582
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/skill.rs"
+excerpt: |-
+  fn parse_skill_inner(path: &Path) -> Result<Skill> {
+      let content = std::fs::read_to_string(path)?;
+
+      // Parse YAML frontmatter
+      let (frontmatter, body) = Self::parse_frontmatter(&content)?;
+
+      let SkillFrontmatter {
+          name,
+          description,
+          allowed_tools,
+      } = frontmatter;

@@ -1,0 +1,19 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-session-paths
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/session/storage_paths.rs
+  start: 1
+  end: 31
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/session/storage_paths.rs"
+excerpt: |-
+  pub(crate) fn session_path_in_dir(base: &std::path::Path, session_id: &str) -> PathBuf {
+      base.join("sessions").join(format!("{}.json", session_id))
+  }
+  pub(super) use crate::process_memory::estimate_json_bytes;
+  pub(super) fn file_len_or_zero(path: &Path) -> u64 {
+      std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0)
+  }

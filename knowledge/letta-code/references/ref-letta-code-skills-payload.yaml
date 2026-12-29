@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-payload
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/client-skills.ts
+  start: 609
+  end: 726
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/client-skills.ts
+excerpt: |-
+  export async function buildClientSkillsPayload(
+    options: BuildClientSkillsPayloadOptions = {},
+  ): Promise<BuildClientSkillsPayloadResult> {
+    const {
+      workingDirectory,
+      configuredSkillsDirectory,
+      legacySkillsDirectory,
+      primaryProjectSkillsDirectory,
+      extraProjectSkillsDirectories,
+      skillSources,
+      bundledSkills,
+    } = resolveSkillDiscoveryContext(options);
+    const discoverSkillsFn = options.discoverSkillsFn ?? discoverSkills;
+
+    const useCache = !options.discoverSkillsFn;
+
+    const memorySkillsDirs = getMemorySkillsDirs(options.agentId);
+    const sharedMemoryContext = await resolveSharedMemorySkillsContext({
+      agentId: options.agentId,
+      skillSources,
+      attachedRepositories: options.attachedRepositories,
+    });
+    const skillRoots = getSkillRoots({

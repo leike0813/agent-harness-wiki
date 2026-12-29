@@ -1,0 +1,26 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-tx-titles
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/memory.ts
+  start: 354
+  end: 375
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/memory.ts"
+excerpt: |-2
+          // Generate a durable title from the first user message. Every client uses
+          // the same title in its thread list and active-session chrome. Title
+          // generation takes the primary OM model only — its model field does not
+          // accept fallback arrays.
+          generateTitle:
+            process.env.MASTRACODE_DISABLE_TITLE_GENERATION === '1'
+              ? false
+              : {
+                  instructions: TITLE_INSTRUCTIONS,
+                  model: ({ requestContext }) => {
+                    const resolved = getObserverModel({ requestContext });
+                    if (resolved === 'auto') {
+                      return resolveMemoryModel(
+                        resolveAutoOMModelId(getMainModelId(requestContext), providerId =>

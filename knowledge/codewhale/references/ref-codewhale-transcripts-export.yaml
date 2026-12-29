@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-export
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/GUIDE.md
+  start: 890
+  end: 925
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/GUIDE.md
+excerpt: '
+
+  To archive the durable record and its artifacts, run:
+
+
+  ```sh
+
+  codewhale sessions export <id-or-unique-prefix> --output session.tar.xz
+
+  ```
+
+
+  The archive contains `session.json`, a portable `container.json`, a manifest,
+
+  and regular files under `artifacts/`. Use `--skip-artifacts` for the record
+
+  only, `--compression 0` through `9` to choose the xz preset (default `6`),
+
+  and `--force` to replace an existing output. Store the archive outside the
+
+  session store. Symlinks are skipped; linked artifact roots, hard links,
+
+  nonportable filenames, and trees exceeding 64 directory levels or 100,000
+
+  entries fail the export without replacing the destination.
+
+
+  Unlike the sanitized `/export`, these archives retain unredacted
+
+  '

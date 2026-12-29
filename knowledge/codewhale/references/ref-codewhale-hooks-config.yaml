@@ -1,0 +1,44 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-hooks-config
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/HOOKS.md
+  start: 79
+  end: 112
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/HOOKS.md
+excerpt: '## Configuration
+
+
+  ```toml
+
+  [hooks]
+
+  enabled = true                 # global switch; false suppresses every hook
+
+  default_timeout_secs = 30      # see the timeout note below
+
+  working_dir = "/path/to/dir"   # default: the session workspace
+
+
+  [[hooks.hooks]]
+
+  event = "tool_call_before"     # required; one of the 16 names below
+
+  command = "~/.codewhale/hooks/gate.sh"  # required; `sh -c` on Unix, `cmd /C` on Windows
+
+  name = "gate"                  # optional label for /hooks and log lines
+
+  timeout_secs = 30              # optional, default 30
+
+  background = false             # optional; foreground inside the hook worker
+
+  continue_on_error = true       # optional, default true
+
+  condition = { type = "tool_name", name = "bash" }  # optional
+
+  ```
+
+  '

@@ -1,0 +1,36 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-parallel
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/executor.ts
+  start: 396
+  end: 420
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/executor.ts
+excerpt: |-
+  export async function executeHooksParallel(
+    hooks: HookCommand[],
+    input: HookInput,
+    workingDirectory: string = process.cwd(),
+  ): Promise<HookExecutionResult> {
+    const results = await Promise.all(
+      hooks.map((hook) => executeHookCommand(hook, input, workingDirectory)),
+    );
+
+    const feedback: string[] = [];
+    let blocked = false;
+    let errored = false;
+
+    for (let i = 0; i < results.length; i++) {
+      const result = results[i];
+      const hook = hooks[i];
+      if (!result || !hook) continue;
+
+      if (result.exitCode === HookExitCode.ALLOW && result.stdout?.trim()) {
+        try {
+          const json = JSON.parse(result.stdout.trim());
+          const additionalContext =
+            json?.hookSpecificOutput?.additionalContext ||
+            json?.additionalContext;

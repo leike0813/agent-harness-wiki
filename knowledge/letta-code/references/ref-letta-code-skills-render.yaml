@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-render
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/tools/impl/skill.ts
+  start: 266
+  end: 300
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/tools/impl/skill.ts
+excerpt: |-
+  export function renderSkillContent(
+    skillName: string,
+    skillContent: string,
+    skillPath: string,
+    options: RenderSkillContentOptions = {},
+  ): string {
+    const { frontmatter } = parseFrontmatter(skillContent);
+    if (
+      !options.allowDisabledModelInvocation &&
+      getFrontmatterBoolean(frontmatter, "disable-model-invocation") === true
+    ) {
+      throw new Error(
+        `Skill "${skillName}" is marked disable-model-invocation and can only be invoked directly by the user.`,
+      );
+    }
+
+    const skillDir = dirname(skillPath);
+    const withSkillDir = skillContent
+      .replace(/<SKILL_DIR>/g, skillDir)
+      .replace(/\$\{CLAUDE_SKILL_DIR\}/g, skillDir);
+    const resources = listSkillResources(skillPath);
+    const resourceLines = resources.paths.map(

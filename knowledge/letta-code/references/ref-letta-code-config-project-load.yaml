@@ -1,0 +1,32 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-project-load
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/settings-manager.ts
+  start: 642
+  end: 674
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/settings-manager.ts
+excerpt: |2-
+    async loadProjectSettings(
+      workingDirectory: string = process.cwd(),
+      refresh = false,
+    ): Promise<ProjectSettings> {
+      if (blockedProjectSettings(workingDirectory, "project")) return {};
+      workingDirectory = canonicalize(workingDirectory);
+      const cached = this.projectSettings.get(workingDirectory);
+      if (cached && !refresh) return this.getProjectSettings(workingDirectory);
+
+      const settingsPath = projectSettingsPath(workingDirectory, "project");
+      try {
+        if (!settingsPath || !exists(settingsPath)) {
+          this.projectSettings.set(workingDirectory, {});
+          return {};
+        }
+
+        const content = await readFile(settingsPath);
+        const rawSettings = JSON.parse(content) as Record<string, unknown>;
+
+        const projectSettings: ProjectSettings = {

@@ -1,0 +1,38 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-read-order
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/tools/impl/skill.ts
+  start: 147
+  end: 180
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/tools/impl/skill.ts
+excerpt: |-
+  export async function readSkillContent(
+    skillId: string,
+    skillsDir: string,
+    agentId?: string,
+    options: ReadSkillContentOptions = {},
+  ): Promise<{ content: string; path: string }> {
+    const projectSkillsDirs = new Set<string>([
+      join(getCurrentWorkingDirectory(), PROJECT_SKILLS_DIR),
+      skillsDir,
+      ...(getSkillSources().includes("project")
+        ? getCloudProjectSkillDirectories().reverse()
+        : []),
+    ]);
+    for (const projectSkillsDir of projectSkillsDirs) {
+      const result = await readSkillFromRoot(projectSkillsDir, skillId);
+      if (result) {
+        return result;
+      }
+    }
+
+    if (agentId) {
+      const result = await readSkillFromRoot(getAgentSkillsDir(agentId), skillId);
+      if (result) {
+        return result;
+      }
+    }

@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-permission
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/hooks/types.ts
+  start: 166
+  end: 187
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/hooks/types.ts"
+excerpt: |-2
+  export type PermissionKind = 'tool_approval' | 'sandbox_access' | 'plan_approval' | 'ask_question';
+
+  export interface HookStdinPermissionRequest extends HookStdinBase {
+    hook_event_name: 'PermissionRequest';
+    run_id: string;
+    permission_kind: PermissionKind;
+    tool_call_id: string;
+    tool_name: string;
+    tool_input?: unknown;
+  }
+
+  export type PermissionDecision = 'approved' | 'declined' | 'dismissed' | 'answered' | 'auto_approved' | 'auto_declined';
+
+  export interface HookStdinPermissionResult extends HookStdinBase {
+    hook_event_name: 'PermissionResult';
+    run_id: string;
+    permission_kind: PermissionKind;
+    tool_call_id: string;
+    tool_name: string;
+    tool_input?: unknown;
+    decision: PermissionDecision;
+  }

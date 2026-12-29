@@ -1,0 +1,40 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-trust
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/utils/workspace-trust.ts
+  start: 22
+  end: 52
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/utils/workspace-trust.ts
+excerpt: |-
+  export function matchesTrustedWorkspace(
+    workingDirectory: string,
+    trustedWorkspaces: unknown,
+  ): boolean {
+    const trusted = trustedWorkspacePaths(trustedWorkspaces);
+    if (!trusted.length) return false;
+
+    let directory = canonicalize(workingDirectory);
+    if (trusted.includes(pathKey(directory))) return true;
+    while (true) {
+      if (exists(join(directory, ".git")))
+        return trusted.includes(pathKey(directory));
+      const parent = dirname(directory);
+      if (parent === directory) return false;
+      directory = parent;
+    }
+  }
+
+  export function projectView<
+    T extends {
+      hooks?: unknown;
+      permissions?: unknown;
+      trustedWorkspaces?: unknown;
+    },
+  >(settings: T, trusted: boolean): T {
+    const view = { ...settings };
+    delete view.trustedWorkspaces;
+    if (!trusted) {

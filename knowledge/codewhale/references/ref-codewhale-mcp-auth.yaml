@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-mcp-auth
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/MCP.md
+  start: 326
+  end: 365
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/MCP.md
+excerpt: "## Remote HTTP Auth\n\nDirect URL-based MCP servers can use static headers, env-derived headers,\nbearer-token env vars, or OAuth. For plugin remotes, see\n[Plugin-contributed MCP](#plugin-contributed-mcp) for environment-backed\nauthentication and temporary Desktop access. Direct servers apply credentials\nin this order.\n\n1. `headers` and `env_headers` are applied first.\n2. `bearer_token_env_var` adds `Authorization: Bearer <env value>` when no\n   Authorization header was already set.\n3. Stored OAuth credentials are used only when no Authorization header exists.\n\nFor bearer-token auth, prefer env-backed config:\n\n```json\n{\n  \"servers\": {\n    \"remote\": {\n      \"url\": \"https://example.com/mcp\",\n      \"bearer_token_env_var\": \"EXAMPLE_MCP_TOKEN\"\n    }\n  }\n}\n```\n"

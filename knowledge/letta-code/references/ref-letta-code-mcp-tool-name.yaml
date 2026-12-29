@@ -1,0 +1,22 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-tool-name
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mcp-runtime.ts
+  start: 153
+  end: 162
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mcp-runtime.ts
+excerpt: |-
+  export function formatClientMcpToolName(
+    serverName: string,
+    toolName: string,
+  ): string {
+    return `mcp__${normalizeMcpName(serverName)}__${normalizeMcpName(toolName)}`;
+  }
+
+  export function normalizeMcpName(value: string): string {
+    const normalized = value.replace(/[^a-zA-Z0-9_-]/g, "_");
+    return normalized || "tool";

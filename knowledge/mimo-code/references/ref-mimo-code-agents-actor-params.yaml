@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-agents-actor-params
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/tool/actor.ts
+  start: 74
+  end: 88
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/tool/actor.ts"
+excerpt: |2-
+  export function actorParameters(names: string[]) {
+    const launch = {
+      description: z.string().min(1).describe("3–5 word task title."),
+      prompt: z.string().min(1),
+      subagent_type: z.enum(names),
+      model: z.string().min(1).optional().describe("A full provider/model ID or a model group name."),
+      command: z.string().min(1).optional().describe("Command that triggered the task."),
+      task_id: z.string().min(1).optional(),
+      output_schema: z.record(z.string(), z.any()).optional().describe("JSON Schema for one StructuredOutput result."),
+    }
+    return z.strictObject({
+      operation: z.discriminatedUnion("action", [
+        z.strictObject({ action: z.literal("spawn"), ...launch }),
+        z.strictObject({ action: z.literal("run"), ...launch, timeout_ms }),
+        ...controls,

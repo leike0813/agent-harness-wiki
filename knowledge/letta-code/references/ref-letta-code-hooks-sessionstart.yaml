@@ -1,0 +1,34 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-hooks-sessionstart
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/hooks/index.ts
+  start: 309
+  end: 330
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/hooks/index.ts
+excerpt: |-
+  export async function runSessionStartHooks(
+    isNewSession: boolean,
+    agentId?: string,
+    agentName?: string,
+    conversationId?: string,
+    workingDirectory: string = process.cwd(),
+  ): Promise<HookExecutionResult> {
+    const hooks = await getHooksForEvent(
+      "SessionStart",
+      undefined,
+      workingDirectory,
+    );
+    if (hooks.length === 0) {
+      return { blocked: false, errored: false, feedback: [], results: [] };
+    }
+
+    const input: SessionStartHookInput = {
+      event_type: "SessionStart",
+      working_directory: workingDirectory,
+      is_new_session: isNewSession,
+      agent_id: agentId,
+      agent_name: agentName,

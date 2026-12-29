@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-config-load-dirs
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/config.ts
+  start: 841
+  end: 856
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/config.ts"
+excerpt: |2-
+          for (const dir of directories) {
+            if (dir.endsWith(".mimocode") || dir === Flag.MIMOCODE_CONFIG_DIR) {
+              for (const file of ["mimocode.json", "mimocode.jsonc"]) {
+                const source = path.join(dir, file)
+                log.debug(`loading config from ${source}`)
+                yield* merge(source, yield* loadFile(source, modelsOnly))
+                result.agent ??= {}
+                result.mode ??= {}
+                result.plugin ??= []
+              }
+            }
+  
+            if (modelsOnly) continue
+            yield* ensureGitignore(dir).pipe(Effect.orDie)
+  
+            result.command = mergeDeep(result.command ?? {}, yield* Effect.promise(() => ConfigCommand.load(dir)))

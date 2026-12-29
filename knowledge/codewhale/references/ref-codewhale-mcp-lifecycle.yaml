@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-mcp-lifecycle
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/MCP.md
+  start: 757
+  end: 815
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/MCP.md
+excerpt: '## Connection Lifecycle
+
+
+  As a client, Codewhale connects servers through the official MCP SDK (2.4)
+
+  behind its Rust broker by default (`[extension_host] mcp_backend = "host"` in
+
+  your user config; `"rust"` selects the previous Rust client and stays available
+
+  for one release, and a host refusal never falls back to it). Servers that speak
+
+  the 2026-07-28 revision are discovered with `server/discover`. Other stdio and
+
+  HTTP servers, including ones that answer the discovery probe with an error or
+
+  an unrelated result, connect through the legacy `initialize` handshake, and
+
+  configured SSE servers keep theirs. A server that rejects sign-in reports its
+
+  real 401 with the `/mcp login` hint, and one whose command cannot start says
+
+  '

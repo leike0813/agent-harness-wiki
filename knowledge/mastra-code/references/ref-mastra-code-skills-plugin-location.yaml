@@ -1,0 +1,24 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-skills-plugin-location
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/agents/plugin-skill-roots.ts
+  start: 44
+  end: 61
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/agents/plugin-skill-roots.ts"
+excerpt: |-2
+  /**
+   * The location a plugin skill is shown under in the skills catalog: `plugin:<plugin>/<dir>/SKILL.md`.
+   * Returns undefined for a skill outside every plugin root, which keeps the default absolute location.
+   * The `skill` and `skill_read` tools resolve the location to this skill's own folder.
+   */
+  export function formatPluginSkillLocation(skill: Pick<Skill, 'path'>, roots: PluginSkillRoot[]): string | undefined {
+    const skillPath = path.resolve(skill.path);
+    let best: { root: NamedRoot; resolved: string } | undefined;
+    for (const root of nameRoots(roots)) {
+      const resolved = path.resolve(root.path);
+      const relative = path.relative(resolved, skillPath);
+      if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) continue;

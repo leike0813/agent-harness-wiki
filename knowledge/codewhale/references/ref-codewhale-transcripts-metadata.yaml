@@ -1,0 +1,12 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-transcripts-metadata
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: crates/engine/src/session_manager.rs
+  start: 1123
+  end: 1215
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/crates/engine/src/session_manager.rs
+excerpt: "pub struct SessionMetadata {\n    /// Unique session identifier\n    pub id: String,\n    /// Actual host Runtime authority; independent of the conversation id.\n    /// Legacy/imported conversations have no binding until saved by a host.\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub runtime_store: Option<crate::runtime_threads::RuntimeStoreBinding>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub publication_id: Option<String>,\n    #[serde(skip)]\n    pub native_mutation_observation: Option<NativeSessionMutation>,\n    /// Human-readable title (derived from first message)\n    pub title: String,\n    #[serde(default, skip_serializing_if = \"is_false\")]\n    pub title_is_custom: bool,\n    /// When the session was created\n"

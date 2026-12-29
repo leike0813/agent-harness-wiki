@@ -1,0 +1,33 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-local-project
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/settings-manager.ts
+  start: 125
+  end: 145
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/settings-manager.ts
+excerpt: |-
+  export interface ProjectSettings {
+    hooks?: HooksConfig;
+    windowTitle?: WindowTitleConfig;
+  }
+
+  export interface LocalProjectSettings {
+    lastAgent: string | null;
+    lastSession?: SessionRef;
+    permissions?: PermissionRules;
+    hooks?: HooksConfig;
+    windowTitle?: WindowTitleConfig;
+    profiles?: Record<string, string>;
+    memoryReminderInterval?: number | null | "compaction" | "auto-compaction";
+    reflectionTrigger?: ReflectionTrigger;
+    reflectionStepCount?: number;
+    reflectionMerge?: ReflectionMergeMode;
+    reflectionMergeInstructions?: string;
+    reflectionSettingsByAgent?: Record<string, StoredReflectionSettings>;
+    sessionsByServer?: Record<string, SessionRef>;
+    listenerEnvName?: string;
+  }

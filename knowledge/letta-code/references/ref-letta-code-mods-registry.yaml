@@ -1,0 +1,45 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mods-registry
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/mods/package-registry.ts
+  start: 15
+  end: 48
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/mods/package-registry.ts
+excerpt: |
+  export const MOD_PACKAGES_REGISTRY_FILENAME = "packages.json";
+  export const MOD_PACKAGES_DIRECTORY_NAME = "packages";
+
+  export interface ManagedModPackageSource {
+    entries: string[];
+    files: string[];
+    root: string;
+    source: string;
+    version: string;
+  }
+
+  export interface ManagedModPackageDiagnostic {
+    error: Error;
+    path: string;
+  }
+
+  export interface ResolveManagedModPackagesResult {
+    diagnostics: ManagedModPackageDiagnostic[];
+    files: string[];
+    packages: ManagedModPackageSource[];
+  }
+
+  export interface ManagedModPackageListItem {
+    capabilities: LettaPackageCapability[];
+    enabled: boolean;
+    entries: string[];
+    files: string[];
+    registryIndex: number;
+    root: string;
+    rootRelativePath: string;
+    source: string;
+    version: string;
+  }

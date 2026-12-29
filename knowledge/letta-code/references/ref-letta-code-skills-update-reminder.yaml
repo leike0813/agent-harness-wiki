@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-skills-update-reminder
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent/client-skills.ts
+  start: 204
+  end: 264
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent/client-skills.ts
+excerpt: |-
+  export function buildClientSkillsUpdateReminder(
+    previous: BuildClientSkillsPayloadResult["clientSkills"] | undefined,
+    current: BuildClientSkillsPayloadResult["clientSkills"],
+  ): string | null {
+    if (!previous) return null;
+    const previousByName = new Map(previous.map((skill) => [skill.name, skill]));
+    const currentNames = new Set(current.map((skill) => skill.name));
+    const added = current.filter((skill) => !previousByName.has(skill.name));
+    const updated = current.filter((skill) => {
+      const old = previousByName.get(skill.name);
+      return old !== undefined && old.description !== skill.description;
+    });
+    const removed = previous
+      .filter((skill) => !currentNames.has(skill.name))
+      .map((skill) => skill.name);

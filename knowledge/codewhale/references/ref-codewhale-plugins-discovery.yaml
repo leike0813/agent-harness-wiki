@@ -1,0 +1,41 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-plugins-discovery
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/PLUGIN_BUNDLES.md
+  start: 19
+  end: 52
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/PLUGIN_BUNDLES.md
+excerpt: '## Discovery and precedence
+
+
+  Codewhale scans only its own roots, looking in each `<name>/` directory for a
+
+  manifest named `plugin.json` (the native Agent Plugins v1.0.0 format),
+
+  `kimi.plugin.json` (the compatible Kimi Skills/MCP subset), `plugin.toml`
+
+  (the legacy Codewhale format, still fully readable), or
+
+  `.claude-plugin/plugin.json` (the compatible Claude subset):
+
+
+  - User: `~/.codewhale/plugins/<name>/`
+
+  - Workspace: `<workspace>/.codewhale/plugins/<name>/`
+
+
+  A bundle that publishes multiple formats is read through `plugin.json` first,
+
+  then `kimi.plugin.json`, then the legacy `plugin.toml`, then
+
+  `.claude-plugin/plugin.json`.
+
+  Computer Use installs from the first-party catalog as a normal user plugin.
+
+  It updates independently of the Engine and requires review and enablement.
+
+  '

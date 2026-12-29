@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-agents-schema
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/config/agent.ts
+  start: 31
+  end: 43
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/config/agent.ts"
+excerpt: |2-
+  const AgentSchema = Schema.StructWithRest(
+    Schema.Struct({
+      model: Schema.optional(ConfigModelID).annotate({
+        description:
+          "Model for this agent: a literal provider/model (e.g. anthropic/claude-opus-4-8) or a tier/group name (e.g. ultra/standard/lite). Names without a '/' are resolved as model groups, provider-aware, at spawn time.",
+      }),
+      variant: Schema.optional(Schema.String).annotate({
+        description: "Default model variant for this agent (applies only when using the agent's configured model).",
+      }),
+      temperature: Schema.optional(Schema.Number),
+      top_p: Schema.optional(Schema.Number),
+      prompt: Schema.optional(Schema.String),
+      tools: Schema.optional(Schema.Record(Schema.String, Schema.Boolean)).annotate({

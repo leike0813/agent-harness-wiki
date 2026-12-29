@@ -1,0 +1,39 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-doc-custom-modes
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-llms-full
+locator:
+  kind: document_section
+  heading: "Custom modes"
+official_url: "https://code.mastra.ai/llms-full.txt"
+excerpt: |-2
+  ## Custom modes
+
+  Override the default Build/Plan/Explore modes by passing a `modes` array:
+
+  ```typescript title="src/custom-modes.ts"
+  import { createMastraCode } from 'mastracode'
+
+  const { controller } = await createMastraCode({
+    modes: [
+      {
+        id: 'review',
+        name: 'Review',
+        defaultModelId: 'anthropic/claude-sonnet-4-6',
+        metadata: {
+          default: true,
+          color: '#f59e0b',
+        },
+      },
+      {
+        id: 'build',
+        name: 'Build',
+        defaultModelId: 'anthropic/claude-opus-4-6',
+        metadata: {
+          color: '#7c3aed',
+        },
+      },
+    ],
+  })
+  ```

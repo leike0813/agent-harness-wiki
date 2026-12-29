@@ -1,0 +1,40 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-config-paths
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/utils/settings-path.ts
+  start: 5
+  end: 40
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/utils/settings-path.ts
+excerpt: |-
+  export function resolveGlobalConfigDir(
+    env: NodeJS.ProcessEnv = process.env,
+    fallbackHome: string = homedir(),
+  ): string {
+    const override = env.LETTA_CONFIG_DIR?.trim();
+    if (override) {
+      if (!isAbsolute(override)) {
+        throw new Error("LETTA_CONFIG_DIR must be absolute");
+      }
+      return normalize(override);
+    }
+    return join(env.HOME || fallbackHome, ".letta");
+  }
+
+  export function resolveGlobalSettingsPath(
+    env: NodeJS.ProcessEnv = process.env,
+    fallbackHome: string = homedir(),
+  ): string {
+    return join(resolveGlobalConfigDir(env, fallbackHome), "settings.json");
+  }
+
+  export function hasGlobalConfigDirOverride(
+    env: NodeJS.ProcessEnv = process.env,
+  ): boolean {
+    return Boolean(env.LETTA_CONFIG_DIR?.trim());
+  }
+
+  export function resolveGlobalStateDir(

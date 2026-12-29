@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-readme-mcp
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: README.md
+  start: 120
+  end: 132
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/README.md"
+excerpt: |2-
+  To let the agent search the web, either set `MIMOCODE_ENABLE_EXA=1` to enable the built-in `websearch` and `codesearch` tools (backed by Exa; for higher rate limits set `EXA_API_KEY`, created at https://dashboard.exa.ai/api-keys), or add a search MCP server under `mcp` in your config. Keys can come from environment variables through `{env:VAR}`:
+  
+  ```jsonc
+  {
+    "mcp": {
+      // Exa (key optional: create one at https://dashboard.exa.ai/api-keys and append ?exaApiKey=<key> to the URL)
+      "exa": { "type": "remote", "url": "https://mcp.exa.ai/mcp" },
+      // Tavily (API key from https://app.tavily.com)
+      "tavily": {
+        "type": "remote",
+        "url": "https://mcp.tavily.com/mcp/",
+        "headers": { "Authorization": "Bearer {env:TAVILY_API_KEY}" }
+      },

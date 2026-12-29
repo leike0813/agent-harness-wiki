@@ -1,0 +1,43 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mastra-code-hooks-events
+harness_id: mastra-code
+snapshot_id: snapshot-mastra-code-repo
+locator:
+  kind: file_lines
+  file: mastracode/sdk/src/hooks/types.ts
+  start: 9
+  end: 39
+official_url: "https://github.com/mastra-ai/mastra/blob/68c7a7e82556c8a54e1e46b18b69ce93b3707dbb/mastracode/sdk/src/hooks/types.ts"
+excerpt: |-2
+  export type HookEventName =
+    | 'PreToolUse'
+    | 'PostToolUse'
+    | 'Stop'
+    | 'UserPromptSubmit'
+    | 'SessionStart'
+    | 'SessionEnd'
+    | 'Notification'
+    | 'AgentStart'
+    | 'AgentEnd'
+    | 'PermissionRequest'
+    | 'PermissionResult'
+    | 'Interrupt'
+    | 'SubagentStart'
+    | 'SubagentEnd';
+
+  export type BlockingHookEvent = 'PreToolUse' | 'Stop' | 'UserPromptSubmit';
+
+  /** Lifecycle hook events are non-blocking: they observe behavior without changing it. */
+  export type LifecycleHookEvent =
+    | 'AgentStart'
+    | 'AgentEnd'
+    | 'PermissionRequest'
+    | 'PermissionResult'
+    | 'Interrupt'
+    | 'SubagentStart'
+    | 'SubagentEnd';
+
+  export function isBlockingEvent(event: HookEventName): event is BlockingHookEvent {
+    return event === 'PreToolUse' || event === 'Stop' || event === 'UserPromptSubmit';
+  }

@@ -1,0 +1,28 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-fx-repo-skills-walk
+harness_id: fx
+snapshot_id: snapshot-fx-repo
+locator:
+  kind: file_lines
+  file: src/core/skills/skill_runtime.zig
+  start: 682
+  end: 712
+official_url: "https://github.com/vercel-labs/fx/blob/5bd91b89db8c692a7ef906b4c29452e0b617cefe/src/core/skills/skill_runtime.zig"
+excerpt: |-
+      // The walk ends before HOME, which works only when HOME is above the
+      // workspace. Anywhere else, such as a repository under /srv or a process
+      // given its own HOME, it would climb to `/` and load skills from
+      // unrelated folders, so it ends at the nearest repository root instead,
+      // or at the workspace itself outside a repository.
+      const home_above = if (home) |home_root| pathing.pathInside(home_root, workspace_root) else false;
+      const last_dir: ?[]const u8 = if (home_above)
+          null
+      else
+          (try pathing.repositoryRoot(alloc, workspace_root)) orelse workspace_root;
+
+      var current: ?[]const u8 = workspace_root;
+      while (current) |dir| : (current = std.Io.Dir.path.dirname(dir)) {
+          if (home) |home_root| {
+              if (std.mem.eql(u8, dir, home_root)) break;
+          }

@@ -1,0 +1,40 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-hooks-events
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/plugin/index.ts
+  start: 55
+  end: 82
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/plugin/index.ts"
+excerpt: |2-
+        pluginName: z.string(),
+        actorID: z.string(),
+        agentType: z.string(),
+        durationMs: z.number(),
+        outcome: z.enum(["success", "error", "skipped"]),
+        continueRequested: z.boolean(),
+        reasonLength: z.number(),
+      }),
+    ),
+    ReActReentered: BusEvent.define(
+      "hook.react.reentered",
+      z.object({
+        phase: z.enum(["pre", "post"]),
+        actorID: z.string(),
+        agentType: z.string(),
+        iteration: z.number(),
+        triggeredByPlugins: z.array(z.string()),
+        reasonPreview: z.string(),
+      }),
+    ),
+    ReActMaxReached: BusEvent.define(
+      "hook.react.max_reached",
+      z.object({
+        phase: z.enum(["pre", "post"]),
+        actorID: z.string(),
+        agentType: z.string(),
+      }),
+    ),

@@ -1,0 +1,25 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-mcp-agent-settings
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/agent-settings.ts
+  start: 6
+  end: 18
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/agent-settings.ts
+excerpt: |-
+  export interface AgentSettings {
+    clientPreferencesByConversation?: Record<string, ClientPreferences>;
+    agentId: string;
+    baseUrl?: string;
+    pinned?: boolean;
+    memfs?: boolean;
+    toolset?: ToolsetPreference;
+    toolsetsByConversation?: Record<string, Exclude<ToolsetPreference, "auto">>;
+    systemPromptPreset?: string;
+    systemPromptHash?: string;
+    systemPromptVersion?: string;
+    mcpServers?: McpServerConfig[];
+  }

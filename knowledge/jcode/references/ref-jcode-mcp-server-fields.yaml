@@ -1,0 +1,21 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-jcode-mcp-server-fields
+harness_id: jcode
+snapshot_id: snapshot-jcode-repo
+locator:
+  kind: file_lines
+  file: crates/jcode-base/src/mcp/protocol.rs
+  start: 190
+  end: 235
+official_url: "https://github.com/1jehuang/jcode/blob/3cfcccca63d7eb20ec082931964bf35c00a71dd2/crates/jcode-base/src/mcp/protocol.rs"
+excerpt: |-
+  pub struct McpServerConfig {
+      /// Command for stdio servers. Empty for remote (HTTP/SSE) servers, which
+      /// are reached at `url` instead.
+      #[serde(default)]
+      pub command: String,
+      #[serde(default)]
+      pub args: Vec<String>,
+      #[serde(default)]
+      pub env: std::collections::HashMap<String, String>,

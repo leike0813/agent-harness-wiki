@@ -1,0 +1,37 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-agents-debug
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/cli/cmd/debug/agent.ts
+  start: 17
+  end: 41
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/cli/cmd/debug/agent.ts"
+excerpt: |2-
+  
+  export const AgentCommand = cmd({
+    command: "agent <name>",
+    describe: "show agent configuration details",
+    builder: (yargs) =>
+      yargs
+        .positional("name", {
+          type: "string",
+          demandOption: true,
+          description: "Agent name",
+        })
+        .option("tool", {
+          type: "string",
+          description: "Tool id to execute",
+        })
+        .option("params", {
+          type: "string",
+          description: "Tool params as JSON or a JS object literal",
+        }),
+    async handler(args) {
+      await bootstrap(process.cwd(), async () => {
+        const agentName = args.name as string
+        const agent = await AppRuntime.runPromise(Agent.Service.use((svc) => svc.get(agentName)))
+        if (!agent) {
+          process.stderr.write(

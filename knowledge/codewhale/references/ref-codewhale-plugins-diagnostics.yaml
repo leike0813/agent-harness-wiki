@@ -1,0 +1,35 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-codewhale-plugins-diagnostics
+harness_id: codewhale
+snapshot_id: snapshot-codewhale-repo
+locator:
+  kind: file_lines
+  file: docs/EXTENSIONS.md
+  start: 809
+  end: 829
+official_url: https://github.com/codewhale-hq/Codewhale/blob/431c4c6c3d9be1e85d0399f2be1ea8bfedce8110/docs/EXTENSIONS.md
+excerpt: '## Limits
+
+
+  The host process has a 1 GiB memory cap. On Linux it is `RLIMIT_DATA` (or a
+
+  lower hard limit Codewhale itself inherited) and on Windows the Job Object''s
+
+  per-process limit, so an allocation past it fails; both also apply to each
+
+  process a plugin starts. Those two have been tested with a Node host only.
+
+  On macOS the Bun host applies a jetsam limit to itself before any plugin
+
+  loads, and the kernel kills it past the cap; processes it starts are not
+
+  covered. A Node host on macOS has no kernel limit: Codewhale checks its
+
+  resident size at each 3-second heartbeat and kills it past the cap. Under Node
+
+  the JavaScript heap is also limited to 256 MiB. The host has a
+
+  32 MiB frame limit, 256 in-flight request
+
+  '

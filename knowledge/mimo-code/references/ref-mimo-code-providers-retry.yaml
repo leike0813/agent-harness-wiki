@@ -1,0 +1,40 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-retry
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/session/retry.ts
+  start: 60
+  end: 87
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/session/retry.ts"
+excerpt: |2-
+  const DEFAULT_RETRY_CONFIG: ResolvedRetryConfig = {
+    request: {
+      mode: "bounded",
+      maxRetries: REQUEST_MAX_RETRIES,
+      maxElapsedMs: REQUEST_RETRY_DEADLINE_MS,
+      initialDelayMs: REQUEST_INITIAL_DELAY_MS,
+      maxDelayMs: RETRY_MAX_DELAY_NO_HEADERS,
+      jitterRatio: RETRY_JITTER_RATIO,
+    },
+    stream: {
+      mode: "bounded",
+      maxRetries: STREAM_MAX_RETRIES,
+      maxElapsedMs: STREAM_RETRY_DEADLINE_MS,
+      initialDelayMs: RETRY_INITIAL_DELAY,
+      maxDelayMs: RETRY_MAX_DELAY_NO_HEADERS,
+      jitterRatio: RETRY_JITTER_RATIO,
+    },
+    maxCandidate: {
+      mode: "bounded",
+      maxRetries: 3,
+      maxElapsedMs: 3 * 60_000,
+      initialDelayMs: 500,
+      maxDelayMs: RETRY_MAX_DELAY_NO_HEADERS,
+      jitterRatio: RETRY_JITTER_RATIO,
+    },
+    maxJudge: {
+      mode: "bounded",
+      maxRetries: 3,

@@ -1,0 +1,44 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-letta-code-lt-history
+harness_id: letta-code
+snapshot_id: snapshot-letta-code-repo
+locator:
+  kind: file_lines
+  file: src/backend/local/local-transcript-history.ts
+  start: 9
+  end: 60
+official_url: https://github.com/letta-ai/letta-code/blob/a298489ba9cec144b551fbffd3d75b3791bd1db6/src/backend/local/local-transcript-history.ts
+excerpt: |-
+  export const LOCAL_OMITTED_IMAGE_PLACEHOLDER =
+    "[image omitted: not in context]";
+
+  function isImagePart(part: unknown): boolean {
+    return isRecord(part) && part.type === "image";
+  }
+
+  function omitImagesOutsideContext(
+    message: unknown,
+    inContextIds: ReadonlySet<string>,
+  ): unknown {
+    if (
+      !isRecord(message) ||
+      typeof message.id !== "string" ||
+      inContextIds.has(message.id) ||
+      !Array.isArray(message.content) ||
+      !message.content.some(isImagePart)
+    ) {
+      return message;
+    }
+    return {
+      ...message,
+      content: message.content.map((part) =>
+        isImagePart(part)
+          ? { type: "text", text: LOCAL_OMITTED_IMAGE_PLACEHOLDER }
+          : part,
+      ),
+    };
+  }
+
+  export function readLocalTranscriptRowsForHistory(
+    path: string,

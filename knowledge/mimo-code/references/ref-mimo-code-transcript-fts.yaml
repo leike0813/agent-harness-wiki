@@ -1,0 +1,31 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-transcript-fts
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/history/fts.sql.ts
+  start: 3
+  end: 21
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/history/fts.sql.ts"
+excerpt: |2-
+  export const HistoryFtsTable = sqliteTable(
+    "history_fts",
+    {
+      part_id: text().primaryKey(),
+      session_id: text().notNull(),
+      message_id: text().notNull(),
+      project_id: text().notNull(),
+      /** Content classification (`extract` Kind). Consumers may filter; History.search does not accept kind. */
+      kind: text().notNull(),
+      /** Original preview text — display / highlight source (lossless). */
+      body: text().notNull(),
+      /** Search representation: Han isolated for unicode61 phrases (D5/D7). */
+      body_idx: text().notNull(),
+      tool_name: text(),
+      time_created: integer().notNull(),
+    },
+    (t) => [
+      index("history_fts_session_idx").on(t.session_id, t.time_created),
+      index("history_fts_project_idx").on(t.project_id, t.time_created),

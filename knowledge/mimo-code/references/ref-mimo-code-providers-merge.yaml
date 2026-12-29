@@ -1,0 +1,27 @@
+schema_version: 2
+record_kind: production
+reference_id: ref-mimo-code-providers-merge
+harness_id: mimo-code
+snapshot_id: snapshot-mimo-code-repo
+locator:
+  kind: file_lines
+  file: packages/cli/src/provider/provider.ts
+  start: 1398
+  end: 1412
+official_url: "https://github.com/XiaomiMiMo/MiMo-Code/blob/0435afc6d4baa958db409c4d9da2e3957e033e86/packages/cli/src/provider/provider.ts"
+excerpt: |2-
+          for (const [providerID, provider] of configProviders) {
+            const existing = database[providerID]
+            const configModelEntries = Object.entries(provider.models ?? {})
+            const parsedModels: Record<string, Model> =
+              configModelEntries.length > 0 ? { ...(existing?.models ?? {}) } : (existing?.models ?? {})
+            const parsed: Info = {
+              id: ProviderID.make(providerID),
+              name: provider.name ?? existing?.name ?? providerID,
+              env: provider.env ?? existing?.env ?? [],
+              options: mergeDeep(existing?.options ?? {}, provider.options ?? {}),
+              source: "config",
+              models: parsedModels,
+            }
+  
+            for (const [modelID, model] of configModelEntries) {
