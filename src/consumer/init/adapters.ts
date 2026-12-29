@@ -143,6 +143,10 @@ const localEntry: EntryBuilder = (launch) => ({
   type: "local",
   command: [launch.command, ...launch.args],
 });
+const fxEntry: EntryBuilder = (launch) => ({
+  type: "stdio",
+  command: [launch.command, ...launch.args],
+});
 const openhandsEntry: EntryBuilder = (launch) => ({
   ...launch,
   transport: "stdio",
@@ -1411,6 +1415,140 @@ export const adapters: readonly InitAdapter[] = [
         paths: (environment) => [
           envDirectory(environment, "DEEPAGENTS_HOME", ".mcp.json") ??
             atHome(environment, ".deepagents", ".mcp.json"),
+        ],
+      }),
+    ],
+  }),
+
+  // knowledge/letta-code/chapters/letta-code-cli-mcp-v1.md
+  unavailable(
+    "letta-code",
+    "MCP servers are stored per agent under agents[].mcpServers in the global settings file; no single default agent entry is verifiable.",
+  ),
+
+  // knowledge/codewhale/chapters/codewhale-cli-mcp-v1.md
+  supported("codewhale", {
+    project: [
+      jsonMap(["servers"], {
+        paths: (environment) => [
+          atProject(environment, ".codewhale", "mcp.json"),
+        ],
+        notes: ["Loaded only after the workspace and file bytes are approved."],
+      }),
+    ],
+    global: [
+      jsonMap(["servers"], {
+        paths: (environment) => {
+          const configured = environment.env.CODEWHALE_MCP_CONFIG?.trim();
+          return [
+            configured && path.isAbsolute(configured)
+              ? configured
+              : atHome(environment, ".codewhale", "mcp.json"),
+          ];
+        },
+        notes: ["`mcp_config_path` can redirect this file in Codewhale."],
+      }),
+    ],
+  }),
+
+  // knowledge/mastra-code/chapters/mastra-code-cli-mcp-v1.md
+  supported("mastra-code", {
+    project: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [
+          atProject(environment, ".mastracode", "mcp.json"),
+          atProject(environment, ".mcp.json"),
+        ],
+        create: (environment) =>
+          atProject(environment, ".mastracode", "mcp.json"),
+        notes: ["Project MCP files load only after workspace trust."],
+      }),
+    ],
+    global: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [
+          atHome(environment, ".mastracode", "mcp.json"),
+        ],
+        notes: ["A --config-dir override changes this directory."],
+      }),
+    ],
+  }),
+
+  // knowledge/fx/chapters/fx-cli-mcp-v1.md
+  supported("fx", {
+    project: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [atProject(environment, ".mcp.json")],
+        entry: fxEntry,
+        notes: ["Project servers must be approved with `fx mcp approve`."],
+      }),
+    ],
+    global: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [atHome(environment, ".fx", "mcp.json")],
+        entry: fxEntry,
+      }),
+    ],
+  }),
+
+  // knowledge/mimo-code/chapters/mimo-code-cli-mcp-v1.md
+  supported("mimo-code", {
+    project: [
+      jsonMap(["mcp"], {
+        paths: (environment) => [
+          atProject(environment, ".mimocode", "mimocode.jsonc"),
+          atProject(environment, ".mimocode", "mimocode.json"),
+        ],
+        create: (environment) =>
+          atProject(environment, ".mimocode", "mimocode.jsonc"),
+        entry: localEntry,
+        notes: [
+          "Project configuration is skipped when MIMOCODE_DISABLE_PROJECT_CONFIG=true.",
+        ],
+      }),
+    ],
+    global: [
+      jsonMap(["mcp"], {
+        paths: (environment) => {
+          const home = absoluteEnv(environment, "MIMOCODE_HOME");
+          const directory =
+            home !== undefined
+              ? path.join(home, "config")
+              : atConfig(environment, "mimocode");
+          return [
+            path.join(directory, "mimocode.jsonc"),
+            path.join(directory, "mimocode.json"),
+            path.join(directory, "config.json"),
+          ];
+        },
+        create: (environment) => {
+          const home = absoluteEnv(environment, "MIMOCODE_HOME");
+          const directory =
+            home !== undefined
+              ? path.join(home, "config")
+              : atConfig(environment, "mimocode");
+          return path.join(directory, "mimocode.jsonc");
+        },
+        entry: localEntry,
+      }),
+    ],
+  }),
+
+  // knowledge/jcode/chapters/jcode-cli-mcp-v1.md
+  supported("jcode", {
+    project: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [atProject(environment, ".jcode", "mcp.json")],
+        notes: [
+          "Project `.mcp.json` and `.claude/mcp.json` are also read and override same names.",
+        ],
+      }),
+    ],
+    global: [
+      jsonMap(["mcpServers"], {
+        paths: (environment) => [
+          envDirectory(environment, "JCODE_HOME", "mcp.json") ??
+            atHome(environment, ".jcode", "mcp.json"),
         ],
       }),
     ],

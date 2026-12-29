@@ -106,7 +106,7 @@ test("adapters account for every catalog identity exactly once", async () => {
   const products = await loadInitProducts();
   const ids = adapters.map((item) => item.harnessId);
   expect(new Set(ids).size).toBe(ids.length);
-  expect(ids.length).toBe(50);
+  expect(ids.length).toBe(56);
   expect([...ids].sort()).toEqual(
     products.map((product) => product.harness_id).sort(),
   );
